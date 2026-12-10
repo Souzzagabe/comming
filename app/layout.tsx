@@ -19,38 +19,59 @@ const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "Gabriel de Souza (Souzzagabe) | Desenvolvedor Full Stack em Porto Alegre";
+const DESCRIPTION =
+  "Desenvolvedor Full Stack em Porto Alegre, Lead Full Stack na Rezervo e fundador da GSEC. Crio sites, landing pages e sistemas web rápidos com React, Next.js e Node.js.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Gabriel de Souza | Lead Full Stack Developer",
-  description:
-    "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
+  title: TITLE,
+  description: DESCRIPTION,
   applicationName: "Souzzagabe",
+  keywords: [
+    "Gabriel de Souza",
+    "Souzzagabe",
+    "desenvolvedor full stack",
+    "desenvolvedor full stack Porto Alegre",
+    "programador Porto Alegre",
+    "criação de sites Porto Alegre",
+    "landing page",
+    "desenvolvedor React",
+    "desenvolvedor Next.js",
+    "sistemas web",
+    "GSEC",
+  ],
   alternates: { canonical: `${SITE_URL}/` },
   authors: [{ name: "Gabriel de Souza", url: SITE_URL }],
   creator: "Gabriel de Souza",
+  publisher: "Gabriel de Souza",
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: "WlwVS9JQyO8thQQgVCUZnUdM3AD0x5U2xZ8sWCjHbXU",
+  },
   openGraph: {
-    title: "Gabriel de Souza | Lead Full Stack Developer",
-    description:
-      "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: "Souzzagabe",
     type: "website",
     locale: "pt_BR",
-    images: [
-      {
-        url: "/fotosite.png",
-        width: 880,
-        height: 1206,
-        alt: "Retrato de Gabriel de Souza em composição artística",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gabriel de Souza | Lead Full Stack Developer",
-    description:
-      "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
-    images: ["/fotosite.png"],
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
