@@ -9,6 +9,10 @@ type Text = Record<Lang, string>;
 
 type Job = {
   company: string;
+  /** Site da empresa (opcional): o nome vira link. */
+  url?: string;
+  /** Cargo atual: destaca o ponto da linha do tempo. */
+  current?: boolean;
   role: Text;
   period: Text;
   kind: Text;
@@ -21,9 +25,72 @@ type Job = {
 /** Dados locais: nenhuma chamada externa (LinkedIn, API ou CMS). */
 const JOBS: Job[] = [
   {
+    company: "GSEC",
+    url: "https://gsec.online",
+    current: true,
+    role: { pt: "Fundador", en: "Founder" },
+    period: { pt: "dez. 2026 — presente", en: "Dec 2026 — present" },
+    kind: { pt: "Autônomo", en: "Self-employed" },
+    place: { pt: "Porto Alegre · Remoto", en: "Porto Alegre · Remote" },
+    summary: {
+      pt: "Plataforma de segurança para aplicações web e APIs: a pessoa informa o endereço do site e recebe uma vistoria automática, uma nota de 0 a 100 e, para cada falha, uma explicação simples e um prompt pronto para corrigir com IA.",
+      en: "Security platform for web apps and APIs: you enter your site's address and get an automated scan, a 0–100 score and, for each issue, a plain explanation plus a ready-to-use AI prompt to fix it.",
+    },
+    highlights: [
+      {
+        pt: "Produto e arquitetura: monorepo em TypeScript com Next.js, React e Tailwind, worker separado para as vistorias e PostgreSQL com Drizzle.",
+        en: "Product and architecture: TypeScript monorepo with Next.js, React and Tailwind, a separate scan worker and PostgreSQL with Drizzle.",
+      },
+      {
+        pt: "Motor com mais de 20 checagens passivas (cabeçalhos, TLS, cookies, CORS, chaves expostas, Supabase, Firebase, LGPD) e testes ativos que só rodam após a prova de posse do domínio.",
+        en: "Engine with 20+ passive checks (headers, TLS, cookies, CORS, exposed keys, Supabase, Firebase, LGPD) and active tests that only run after domain ownership is verified.",
+      },
+      {
+        pt: "Segurança da própria plataforma: proteção contra SSRF, CSP e HSTS, rate limit e containers endurecidos, com mais de 2.400 testes automatizados.",
+        en: "Platform hardening: SSRF protection, CSP and HSTS, rate limiting and hardened containers, backed by 2,400+ automated tests.",
+      },
+      {
+        pt: "Coordeno agentes de IA especializados em frontend, backend, QA, design e conteúdo, com revisão de código e aprovação antes de cada release.",
+        en: "I coordinate specialized AI agents for frontend, backend, QA, design and content, with code review and approval before every release.",
+      },
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Docker", "Caddy"],
+  },
+  {
+    company: "Rezervo",
+    current: true,
+    role: { pt: "Lead Full Stack Developer", en: "Lead Full Stack Developer" },
+    period: { pt: "nov. 2026 — presente", en: "Nov 2026 — present" },
+    kind: { pt: "Tempo integral", en: "Full-time" },
+    place: { pt: "Porto Alegre · Remoto", en: "Porto Alegre · Remote" },
+    summary: {
+      pt: "Lidero o produto e a tecnologia da Rezervo, administradora de imóveis para aluguel por temporada: o sistema interno que roda a empresa de ponta a ponta e o painel do investidor.",
+      en: "I lead product and technology at Rezervo, a short-term rental management company: the internal system that runs the business end to end and the investor portal.",
+    },
+    highlights: [
+      {
+        pt: "Operação: agenda de limpezas, check-in próprio, vistorias, chamados de manutenção, estoque e plantões da equipe.",
+        en: "Operations: cleaning schedules, self check-in, inspections, maintenance tickets, inventory and team shifts.",
+      },
+      {
+        pt: "Financeiro: repasses aos proprietários, contas a pagar e a receber, nota fiscal, DRE e conciliação bancária e de cartão.",
+        en: "Finance: owner payouts, payables and receivables, invoicing, P&L and bank and card reconciliation.",
+      },
+      {
+        pt: "Integrações com Guesty, Stays, Banco Inter, Asaas, HubSpot, Monday, Google Workspace e Pagar.me.",
+        en: "Integrations with Guesty, Stays, Banco Inter, Asaas, HubSpot, Monday, Google Workspace and Pagar.me.",
+      },
+      {
+        pt: "Defino prioridades e regras de negócio e aprovo cada entrega, o que permite entregar em semanas o que antes levaria meses.",
+        en: "I set priorities and business rules and approve every delivery, shipping in weeks what used to take months.",
+      },
+    ],
+    stack: ["JavaScript", "Vercel Edge Functions", "Cloudflare D1", "APIs REST", "Webhooks"],
+  },
+  {
     company: "Target.IT",
     role: { pt: "Desenvolvedor Front-end", en: "Front-end Developer" },
-    period: { pt: "jan. 2025 — presente", en: "Jan 2025 — present" },
+    period: { pt: "jan. 2025 — nov. 2026", en: "Jan 2025 — Nov 2026" },
     kind: { pt: "Tempo integral", en: "Full-time" },
     place: { pt: "Porto Alegre · Híbrido", en: "Porto Alegre · Hybrid" },
     summary: {
@@ -165,7 +232,7 @@ export default function Experience() {
             >
               <span
                 className="experience-dot"
-                data-current={i === 0 ? "true" : "false"}
+                data-current={job.current ? "true" : "false"}
                 aria-hidden="true"
               >
                 <span />
@@ -180,7 +247,21 @@ export default function Experience() {
                     {job.period[lang]}
                   </p>
                   <h3 className="text-lg font-bold text-[var(--color-foreground)]">
-                    {job.company}
+                    {job.url ? (
+                      <a
+                        href={job.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-[var(--color-primary)] underline-offset-4 transition-colors hover:text-[var(--color-primary)] focus-visible:text-[var(--color-primary)]"
+                      >
+                        {job.company}
+                        <span className="sr-only">
+                          {isPt ? " (abre em nova aba)" : " (opens in a new tab)"}
+                        </span>
+                      </a>
+                    ) : (
+                      job.company
+                    )}
                   </h3>
                   <p className="flex items-center gap-2 text-sm text-[var(--color-foreground)]/80">
                     <Briefcase size={14} aria-hidden="true" />

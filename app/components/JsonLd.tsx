@@ -12,7 +12,7 @@ const data = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Gabriel de Souza — Desenvolvedor Full Stack",
+      name: "Gabriel de Souza — Lead Full Stack Developer",
       inLanguage: "pt-BR",
       publisher: { "@id": `${SITE_URL}/#person` },
     },
@@ -21,16 +21,19 @@ const data = {
       "@id": `${SITE_URL}/#person`,
       name: "Gabriel de Souza",
       url: `${SITE_URL}/`,
-      jobTitle: "Desenvolvedor Full Stack (foco em Front-end)",
+      jobTitle: ["Lead Full Stack Developer", "Fundador da GSEC"],
       description:
-        "Desenvolvedor Full Stack com foco em Front-end. Sites estratégicos, landing pages, sistemas web, e-commerce e aplicações.",
+        "Lead Full Stack Developer na Rezervo e fundador da GSEC. Sites estratégicos, landing pages, sistemas web, e-commerce e aplicações.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Porto Alegre",
         addressRegion: "RS",
         addressCountry: "BR",
       },
-      worksFor: { "@type": "Organization", name: "Target.IT Serviços em Tecnologia" },
+      worksFor: [
+        { "@type": "Organization", name: "Rezervo" },
+        { "@type": "Organization", name: "GSEC", url: "https://gsec.online" },
+      ],
       knowsAbout: [
         "React",
         "Next.js",

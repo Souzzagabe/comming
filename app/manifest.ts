@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Gabriel de Souza — Desenvolvedor Full Stack",
+    name: "Gabriel de Souza — Lead Full Stack Developer",
     short_name: "GS.",
     description:
       "Portfólio de Gabriel de Souza: sites estratégicos, landing pages, sistemas web e aplicações.",

@@ -19,17 +19,17 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Gabriel de Souza | Desenvolvedor Full Stack",
+  title: "Gabriel de Souza | Lead Full Stack Developer",
   description:
-    "Desenvolvedor Full Stack com foco em Front-end. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
+    "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
   applicationName: "Souzzagabe",
   alternates: { canonical: `${SITE_URL}/` },
   authors: [{ name: "Gabriel de Souza", url: SITE_URL }],
   creator: "Gabriel de Souza",
   openGraph: {
-    title: "Gabriel de Souza | Desenvolvedor Full Stack",
+    title: "Gabriel de Souza | Lead Full Stack Developer",
     description:
-      "Desenvolvedor Full Stack com foco em Front-end. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
+      "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
     url: `${SITE_URL}/`,
     siteName: "Souzzagabe",
     type: "website",
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gabriel de Souza | Desenvolvedor Full Stack",
+    title: "Gabriel de Souza | Lead Full Stack Developer",
     description:
-      "Desenvolvedor Full Stack com foco em Front-end. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
+      "Lead Full Stack Developer na Rezervo e fundador da GSEC. Crio sites, landing pages, sistemas web e aplicações com React, Next.js, Angular, Vue, Node.js e PHP.",
     images: ["/fotosite.png"],
   },
 };

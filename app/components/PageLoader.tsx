@@ -223,7 +223,7 @@ export default function PageLoader() {
           <span ref={counterRef}>000</span>
           <small>%</small>
         </div>
-        <span className="page-loader-meta page-loader-role">Frontend · Fullstack</span>
+        <span className="page-loader-meta page-loader-role">Lead Full Stack · Founder</span>
       </div>
 
       <div className="page-loader-bar" aria-hidden="true">

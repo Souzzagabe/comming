@@ -91,6 +91,6 @@ Conventional Commits em português, no imperativo: `feat: adiciona seção de ex
 
 ## Fatos do conteúdo (para não errar)
 
-- Nome: Gabriel de Souza · Porto Alegre, RS · Desenvolvedor Full Stack com foco em Front-end.
+- Nome: Gabriel de Souza · Porto Alegre, RS · Lead Full Stack Developer na Rezervo e fundador da GSEC (gsec.online).
 - Site: https://www.souzzagabe.com.br · GitHub `Souzzagabe` · LinkedIn `gabriel-souza-web` · Instagram `souzzagabe`.
-- Experiência (fonte: `JOBS` em `Experience.tsx`): Target.IT (jan/2025 → atual), Genesis Digital (jun/2024 → jan/2025), Lacrei Saúde (mar/2024 → jun/2024).
+- Experiência (fonte: `JOBS` em `Experience.tsx`): GSEC, fundador (dez/2026 → atual), Rezervo, Lead Full Stack (nov/2026 → atual), Target.IT (jan/2025 → nov/2026), Genesis Digital (jun/2024 → jan/2025), Lacrei Saúde (mar/2024 → jun/2024).
