@@ -6,7 +6,8 @@
     "projects": "Projetos",
     "services": "Soluções",
     "contact": "Contato",
-    "hire": "Vamos conversar"
+    "hire": "Vamos conversar",
+    "login": "Entrar"
   },
   "hero": {
     "available": "Disponível para novos projetos",
@@ -56,6 +57,20 @@
     "view_code": "Ver código",
     "view_demo": "Ver projeto"
   },
+  "case": {
+    "label": "Case · GSEC",
+    "title": "Vistoria de segurança para apps feitos com IA.",
+    "description": "A GSEC é o meu produto: a pessoa cola o endereço do site e, em cerca de um minuto, recebe uma nota de segurança de 0 a 100, a falha mais grave explicada em português e um prompt pronto para corrigir com a IA que já usa.",
+    "point1": "Nota de 0 a 100 e vulnerabilidades separadas por gravidade.",
+    "point2": "Mais de 20 checagens passivas: cabeçalhos, TLS, cookies, CORS, chaves expostas, Supabase, Firebase e LGPD.",
+    "point3": "Prompt de correção pronto para Claude Code, Cursor, Lovable e outras IAs.",
+    "point4": "Plataforma protegida contra SSRF, com CSP, HSTS, rate limit e mais de 2.400 testes automatizados.",
+    "stack_label": "Tecnologias da GSEC",
+    "cta": "Fazer uma vistoria grátis",
+    "new_tab": "(abre em nova aba)",
+    "video_label": "Demonstração da GSEC em vídeo, 30 segundos, sem som",
+    "video_caption": "Demonstração real no gsec.online: colar a URL, receber a nota e o prompt de correção."
+  },
   "services": {
     "label": "03 / Soluções",
     "title": "Tecnologia para levar seu negócio mais longe.",
@@ -94,7 +109,11 @@
     "response_time_label": "Retorno",
     "location_label": "Localização",
     "location": "Porto Alegre, RS · Brasil",
-    "response_time": "Em até 24 horas úteis"
+    "response_time": "Em até 24 horas úteis",
+    "hint": "Ao solicitar orçamento, sua mensagem chega direto no meu e-mail. A verificação antispam é feita pelo Cloudflare Turnstile. O WhatsApp abre seu app com a mensagem pronta.",
+    "captcha_label": "Verificação antispam",
+    "sending_short": "Enviando...",
+    "sent_short": "Mensagem enviada"
   },
   "footer": {
     "rights": "Todos os direitos reservados.",
@@ -103,7 +122,7 @@
   },
   "cookieConsent": {
     "region": "Preferências de cookies",
-    "message": "Usamos recursos de armazenamento do navegador para lembrar suas preferências. Escolha se aceita ou recusa cookies opcionais.",
+    "message": "Usamos o armazenamento do navegador para lembrar suas preferências. Ao aceitar os opcionais, também medimos de forma anônima o desempenho e os erros do site, sem anúncios e sem rastrear você em outros sites.",
     "policy": "Política de Cookies",
     "accept": "Aceitar cookies",
     "reject": "Recusar opcionais",
@@ -117,11 +136,11 @@
     "whatAreTitle": "Cookies e armazenamento do navegador",
     "whatAreBody": "Cookies são pequenos arquivos armazenados pelo navegador. Este site também usa armazenamento local (localStorage) e de sessão (sessionStorage), que são tecnologias diferentes de cookies, mas são descritas aqui para dar transparência sobre o funcionamento do site.",
     "currentUseTitle": "O que usamos atualmente",
-    "currentUseBody": "O localStorage guarda sua escolha no aviso de cookies (aceitar ou recusar), para que ele não apareça novamente em visitas futuras. O sessionStorage registra se a animação de carregamento já foi exibida naquela sessão do navegador. Esses dados são funcionais: não são usados para publicidade, análise de navegação ou rastreamento entre sites. Atualmente, o site não utiliza cookies opcionais de publicidade ou analytics.",
+    "currentUseBody": "O localStorage guarda sua escolha no aviso de cookies (aceitar ou recusar), para que ele não apareça novamente em visitas futuras. O sessionStorage registra se a animação de carregamento já foi exibida naquela sessão do navegador. Esses dois usos são funcionais e não servem para publicidade nem para rastreamento entre sites. O site não usa cookies de publicidade. Se você aceitar os opcionais, o site também registra medições anônimas de uso e desempenho: páginas visitadas, tempos de carregamento, erros de JavaScript, seções vistas, uso do formulário de contato e troca de idioma. Essas medições ficam no banco de dados do site (hospedado na Neon), sem cookies e sem nome, e-mail ou texto de mensagens. O endereço IP é usado apenas para gerar um identificador diário irreversível e não é armazenado.",
     "choicesTitle": "Como gerenciar sua escolha",
-    "choicesBody": "Você pode aceitar ou recusar cookies opcionais no aviso. A escolha fica salva no navegador; como não há cookies opcionais de publicidade ou analytics ativos neste site, ela apenas registra sua preferência e não habilita rastreamento de terceiros. Para apagar ou alterar os dados armazenados, limpe os dados deste site nas configurações do navegador. Se tecnologias opcionais forem adicionadas no futuro, esta política e o aviso serão atualizados antes de seu uso.",
+    "choicesBody": "Você pode aceitar ou recusar os opcionais no aviso. A escolha fica salva no navegador. Se recusar, nenhuma medição de uso é enviada. Se aceitar, as medições anônimas descritas acima são ativadas, sem rastreamento de terceiros. Para apagar ou alterar a escolha, limpe os dados deste site nas configurações do navegador; o aviso voltará a aparecer. Se outras tecnologias opcionais forem adicionadas no futuro, esta política e o aviso serão atualizados antes de seu uso.",
     "thirdPartiesTitle": "Serviços de terceiros",
-    "thirdPartiesBody": "O site pode conter links para serviços externos, como WhatsApp, redes sociais e e-mail. Ao acessá-los, esses serviços podem usar suas próprias tecnologias de armazenamento, regidas pelas respectivas políticas de privacidade. Não controlamos os dados coletados por esses terceiros.",
+    "thirdPartiesBody": "O formulário de contato usa o Cloudflare Turnstile, um serviço de segurança necessário que analisa sinais técnicos do navegador para separar pessoas de robôs, sem anúncios. Ao enviar o formulário, nome, e-mail, assunto e mensagem são entregues no meu e-mail pelo serviço Resend, apenas para responder ao seu contato. O site também contém links para serviços externos, como WhatsApp, redes sociais e e-mail. Esses serviços podem usar suas próprias tecnologias de armazenamento, regidas pelas respectivas políticas de privacidade. Não controlamos os dados coletados por esses terceiros.",
     "contactTitle": "Controlador e contato",
     "contactBody": "O responsável por este site é Gabriel de Souza. Para dúvidas ou solicitações relacionadas a esta política e ao tratamento de dados pessoais, entre em contato pelo e-mail gabweb95@gmail.com.",
     "backToSite": "Voltar ao site",

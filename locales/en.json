@@ -6,7 +6,8 @@
     "projects": "Projects",
     "services": "Solutions",
     "contact": "Contact",
-    "hire": "Let's Talk"
+    "hire": "Let's Talk",
+    "login": "Sign in"
   },
   "hero": {
     "available": "Available for new projects",
@@ -56,6 +57,20 @@
     "view_code": "View Code",
     "view_demo": "Live Preview"
   },
+  "case": {
+    "label": "Case · GSEC",
+    "title": "Security scans for apps built with AI.",
+    "description": "GSEC is my own product: you paste your site address and, in about a minute, get a 0–100 security score, the most serious issue explained in plain language and a ready-to-use prompt to fix it with the AI you already use.",
+    "point1": "A 0–100 score with vulnerabilities grouped by severity.",
+    "point2": "20+ passive checks: headers, TLS, cookies, CORS, exposed keys, Supabase, Firebase and LGPD.",
+    "point3": "A ready-made fix prompt for Claude Code, Cursor, Lovable and other AI tools.",
+    "point4": "A platform hardened against SSRF, with CSP, HSTS, rate limiting and 2,400+ automated tests.",
+    "stack_label": "GSEC technologies",
+    "cta": "Run a free scan",
+    "new_tab": "(opens in a new tab)",
+    "video_label": "GSEC video demo, 30 seconds, no sound",
+    "video_caption": "Real demo on gsec.online (in Portuguese): paste the URL, get the score and the fix prompt."
+  },
   "services": {
     "label": "03 / Solutions",
     "title": "Technology to take your business further.",
@@ -94,7 +109,11 @@
     "response_time_label": "Response Time",
     "location_label": "Location",
     "location": "Porto Alegre, RS · Brazil",
-    "response_time": "Within 24 business hours"
+    "response_time": "Within 24 business hours",
+    "hint": "When you request a quote, your message goes straight to my email. Spam protection is provided by Cloudflare Turnstile. WhatsApp opens your app with the message ready.",
+    "captcha_label": "Spam protection",
+    "sending_short": "Sending...",
+    "sent_short": "Message sent"
   },
   "footer": {
     "rights": "All rights reserved.",
@@ -103,7 +122,7 @@
   },
   "cookieConsent": {
     "region": "Cookie preferences",
-    "message": "We use browser storage to remember your preferences. Choose whether to accept or reject optional cookies.",
+    "message": "We use browser storage to remember your preferences. If you accept the optional ones, we also measure site performance and errors anonymously, with no ads and no tracking across other sites.",
     "policy": "Cookie Policy",
     "accept": "Accept cookies",
     "reject": "Reject optional cookies",
@@ -117,11 +136,11 @@
     "whatAreTitle": "Cookies and browser storage",
     "whatAreBody": "Cookies are small files stored by your browser. This website also uses local storage (localStorage) and session storage (sessionStorage), which are different technologies, but are described here for transparency about how the website works.",
     "currentUseTitle": "What we currently use",
-    "currentUseBody": "localStorage saves your choice in the cookie notice (accept or reject), so it does not appear again on future visits. sessionStorage records whether the loading animation has already appeared during that browser session. This data is functional: it is not used for advertising, browsing analytics, or cross-site tracking. The website currently does not use optional advertising or analytics cookies.",
+    "currentUseBody": "localStorage saves your choice in the cookie notice (accept or reject), so it does not appear again on future visits. sessionStorage records whether the loading animation has already appeared during that browser session. Both uses are functional and are not used for advertising or cross-site tracking. The website does not use advertising cookies. If you accept the optional ones, the website also records anonymous usage and performance measurements: pages visited, load times, JavaScript errors, sections viewed, contact form use, and language switches. These measurements are kept in the website's database (hosted by Neon), without cookies and without names, emails, or message text. Your IP address is only used to generate an irreversible daily identifier and is not stored.",
     "choicesTitle": "Managing your choice",
-    "choicesBody": "You can accept or reject optional cookies in the notice. Your choice is saved in your browser; since this website has no active optional advertising or analytics cookies, it only records your preference and does not enable third-party tracking. To delete or change stored data, clear this website's data in your browser settings. If optional technologies are added in the future, this policy and notice will be updated before they are used.",
+    "choicesBody": "You can accept or reject the optional ones in the notice. Your choice is saved in your browser. If you reject, no usage measurements are sent. If you accept, the anonymous measurements described above are enabled, with no third-party tracking. To delete or change your choice, clear this website's data in your browser settings; the notice will appear again. If other optional technologies are added in the future, this policy and notice will be updated before they are used.",
     "thirdPartiesTitle": "Third-party services",
-    "thirdPartiesBody": "The website may link to external services such as WhatsApp, social networks, and email. When you visit them, those services may use their own storage technologies, governed by their respective privacy policies. We do not control data collected by those third parties.",
+    "thirdPartiesBody": "The contact form uses Cloudflare Turnstile, a necessary security service that checks technical browser signals to tell people from bots, with no ads. When you send the form, your name, email, subject, and message are delivered to my email by the Resend service, only to reply to you. The website also links to external services such as WhatsApp, social networks, and email. Those services may use their own storage technologies, governed by their respective privacy policies. We do not control data collected by those third parties.",
     "contactTitle": "Controller and contact",
     "contactBody": "This website is operated by Gabriel de Souza. For questions or requests related to this policy and the processing of personal data, contact gabweb95@gmail.com.",
     "backToSite": "Back to website",

@@ -20,6 +20,9 @@
 # production
 /build
 
+# observability data (local JSONL files)
+/.data/
+
 # misc
 .DS_Store
 *.pem

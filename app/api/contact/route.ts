@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { increment } from "@/lib/security/ratelimit";
+import { clientIp, isSameOrigin } from "@/lib/security/request";
+
+const MAX_PER_IP = 5;
+const WINDOW_MS = 10 * 60_000;
+const MAX_LENGTH = { name: 120, email: 200, subject: 200, message: 5000 } as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -19,6 +25,16 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!isSameOrigin(req.headers)) {
+    return NextResponse.json({ error: "Origem não permitida." }, { status: 403 });
+  }
+  if ((await increment(`contact:${clientIp(req.headers)}`, WINDOW_MS)) > MAX_PER_IP) {
+    return NextResponse.json(
+      { code: "RATE_LIMITED", error: "Muitas mensagens em pouco tempo. Tente mais tarde." },
+      { status: 429 },
+    );
+  }
+
   let payload: unknown;
   try {
     payload = await req.json();
@@ -50,6 +66,15 @@ export async function POST(req: NextRequest) {
     !message.trim()
   ) {
     return NextResponse.json({ error: "Campos obrigatórios faltando." }, { status: 400 });
+  }
+  if (
+    name.length > MAX_LENGTH.name ||
+    email.length > MAX_LENGTH.email ||
+    subject.length > MAX_LENGTH.subject ||
+    message.length > MAX_LENGTH.message ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+  ) {
+    return NextResponse.json({ error: "Campos inválidos." }, { status: 400 });
   }
 
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
@@ -105,12 +130,20 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Chaves de teste da Cloudflare respondem sem action e com hostname "example.com".
+  // Só aceitas fora de produção (next dev), para testar o formulário localmente.
+  const testingKey =
+    process.env.NODE_ENV !== "production" &&
+    isRecord(verification) &&
+    isRecord(verification.metadata) &&
+    verification.metadata.result_with_testing_key === true;
+
   if (
     !verificationResponse.ok ||
     !isRecord(verification) ||
     verification.success !== true ||
-    verification.hostname !== req.nextUrl.hostname ||
-    verification.action !== "contact"
+    (!testingKey &&
+      (verification.hostname !== req.nextUrl.hostname || verification.action !== "contact"))
   ) {
     return NextResponse.json(
       { code: "CAPTCHA_INVALID", error: "Verificação inválida. Tente novamente." },
@@ -137,7 +170,7 @@ async function sendContactMessage(name: string, email: string, subject: string, 
     from: "Portfolio Contact <onboarding@resend.dev>",
     to: "gabweb95@gmail.com",
     replyTo: email.trim(),
-    subject: `[Portfolio] ${subject.trim()}`,
+    subject: `[Portfolio] ${subject.trim().replace(/[\r\n]+/g, " ")}`,
     text: `Nome: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
     html: `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px">
@@ -153,7 +186,8 @@ async function sendContactMessage(name: string, email: string, subject: string, 
   });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Falha ao enviar contato pelo Resend:", error.message);
+    return NextResponse.json({ code: "SEND_FAILED", error: "Falha ao enviar." }, { status: 502 });
   }
 
   return NextResponse.json({ success: true });

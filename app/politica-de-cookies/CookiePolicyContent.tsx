@@ -31,7 +31,7 @@ export default function CookiePolicyContent() {
           <h1 className="mt-3 text-4xl font-black tracking-tight sm:text-5xl">{policy.title}</h1>
           <p className="mt-5 leading-relaxed text-[var(--color-muted)]">{policy.intro}</p>
           <p className="mt-4 text-sm text-[var(--color-muted)]">
-            {policy.updated}: {locale === "pt" ? "17 de novembro de 2026" : "November 17, 2026"}
+            {policy.updated}: {locale === "pt" ? "10 de dezembro de 2026" : "December 10, 2026"}
           </p>
         </header>
 

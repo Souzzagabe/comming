@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/app/contexts/i18n-context";
-
-const CONSENT_KEY = "gs-cookie-consent-v1";
+import { CONSENT_EVENT, CONSENT_KEY } from "@/lib/telemetry/consent";
 
 export default function CookieConsent() {
   const { t } = useI18n();
@@ -28,6 +27,8 @@ export default function CookieConsent() {
       localStorage.setItem(CONSENT_KEY, choice);
       setVisible(false);
       setStorageError(false);
+      // avisa a coleta de medições (Telemetry): ela só começa depois de "accepted"
+      window.dispatchEvent(new Event(CONSENT_EVENT));
     } catch (error) {
       console.error("Could not save cookie consent preference.", error);
       setStorageError(true);

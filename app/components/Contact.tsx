@@ -1,6 +1,13 @@
 ﻿"use client";
 
-import { useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type PointerEvent,
+} from "react";
 import {
   ArrowUpRight,
   Check,
@@ -12,9 +19,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
+import { track } from "@/lib/telemetry/client";
+import Turnstile, { type TurnstileHandle } from "./Turnstile";
 
 const EMAIL = "gabweb95@gmail.com";
 const WHATSAPP_NUMBER = "5551989125407";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -33,44 +43,50 @@ function trackPointer(event: PointerEvent<HTMLElement>) {
 }
 
 type Draft = { name: string; email: string; subject: string; message: string };
+type Status = "idle" | "sending" | "done" | "error";
 
 /**
- * Contato 100% estático: nenhuma rota /api, nenhum serviço externo.
- * O formulário monta a mensagem e entrega para o app de e-mail ou WhatsApp
- * do visitante. Funciona em qualquer hospedagem (inclusive export estático).
+ * "Solicitar orçamento" envia para /api/contact, que confere o Cloudflare Turnstile no servidor
+ * e entrega a mensagem no e-mail via Resend. O botão de WhatsApp continua abrindo o app do
+ * visitante com a mensagem pronta (não passa pelo servidor). Sem chave do Turnstile configurada
+ * (dev local), o formulário usa a confirmação simples e a rota aceita `humanConfirmed`.
  */
 export default function Contact() {
   const { t, locale } = useI18n();
   const isPt = locale === "pt";
   const formRef = useRef<HTMLFormElement>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [captchaToken, setCaptchaToken] = useState("");
   const [humanConfirmed, setHumanConfirmed] = useState(false);
   const [humanError, setHumanError] = useState("");
+  const [sendError, setSendError] = useState("");
+  const done = status === "done";
+  const sending = status === "sending";
 
   const copy = {
     viaWhatsApp: isPt ? "Enviar pelo WhatsApp" : "Send via WhatsApp",
-    hint: isPt
-      ? "O envio abre seu app de e-mail ou WhatsApp com a mensagem pronta — nada passa por servidores de terceiros."
-      : "Sending opens your email or WhatsApp app with the message ready — nothing goes through third-party servers.",
     wa: isPt
       ? "Olá, gostaria de um orçamento"
       : "Hi, I'd like to request a quote",
   };
+
+  const handleToken = useCallback((token: string) => {
+    setCaptchaToken(token);
+    setHumanError("");
+  }, []);
+  const handleExpire = useCallback(() => setCaptchaToken(""), []);
+  const handleCaptchaError = useCallback(() => {
+    setCaptchaToken("");
+    setHumanError(t.contact.captcha_unavailable);
+  }, [t.contact.captcha_unavailable]);
 
   function readDraft(): Draft | null {
     const form = formRef.current;
     if (!form) return null;
     if (!form.reportValidity()) return null;
     const data = new FormData(form);
-
-    // honeypot: campo invisível que só robôs preenchem
-    if (String(data.get("website") ?? "") !== "") return null;
-
-    if (!humanConfirmed) {
-      setHumanError(t.contact.captcha_required);
-      return null;
-    }
     return {
       name: String(data.get("name") ?? "").trim(),
       email: String(data.get("email") ?? "").trim(),
@@ -79,29 +95,74 @@ export default function Contact() {
     };
   }
 
-  function flagDone() {
-    setDone(true);
-    setHumanConfirmed(false);
-    setHumanError("");
-    formRef.current?.reset();
-    clearTimeout(resetTimer.current);
-    resetTimer.current = setTimeout(() => setDone(false), 5000);
+  /** honeypot: campo invisível que só robôs preenchem */
+  function isBot(): boolean {
+    const form = formRef.current;
+    return Boolean(form && String(new FormData(form).get("website") ?? "") !== "");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function flagDone() {
+    setStatus("done");
+    setHumanConfirmed(false);
+    setHumanError("");
+    setSendError("");
+    setCaptchaToken("");
+    turnstileRef.current?.reset();
+    formRef.current?.reset();
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setStatus("idle"), 6000);
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
     const draft = readDraft();
     if (!draft) return;
+    if (isBot()) {
+      flagDone();
+      return;
+    }
+    if (TURNSTILE_SITE_KEY ? !captchaToken : !humanConfirmed) {
+      setHumanError(t.contact.captcha_required);
+      return;
+    }
 
-    const body = `${draft.message}\n\n—\n${draft.name} <${draft.email}>`;
-    const href = `mailto:${EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
-    flagDone();
+    setStatus("sending");
+    setSendError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...draft,
+          website: "",
+          captchaToken: TURNSTILE_SITE_KEY ? captchaToken : undefined,
+          humanConfirmed: TURNSTILE_SITE_KEY ? undefined : humanConfirmed,
+        }),
+      });
+      if (!response.ok) {
+        const body = (await response.json().catch(() => null)) as { code?: string } | null;
+        throw new Error(body?.code ?? "SEND_FAILED");
+      }
+      track({ k: "cta", a: "email" });
+      flagDone();
+    } catch (error) {
+      const code = error instanceof Error ? error.message : "";
+      // o token do Turnstile vale uma vez só: pede uma nova verificação
+      setCaptchaToken("");
+      turnstileRef.current?.reset();
+      setStatus("error");
+      setSendError(
+        code === "CAPTCHA_UNAVAILABLE" ? t.contact.captcha_unavailable : t.contact.send_error,
+      );
+    }
   }
 
   function handleWhatsApp() {
     const draft = readDraft();
     if (!draft) return;
+    if (isBot()) return;
+    track({ k: "cta", a: "whatsapp" });
 
     const text = `${draft.subject}\n\n${draft.message}\n\n— ${draft.name} (${draft.email})`;
     window.open(
@@ -109,7 +170,6 @@ export default function Contact() {
       "_blank",
       "noopener,noreferrer",
     );
-    flagDone();
   }
 
   return (
@@ -230,27 +290,40 @@ export default function Contact() {
               />
             </div>
 
-            <label className="contact-human flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3">
-              <span className="flex items-center gap-3 text-sm text-[var(--color-foreground)]">
-                <input
-                  type="checkbox"
-                  checked={humanConfirmed}
-                  onChange={(event) => {
-                    setHumanConfirmed(event.target.checked);
-                    if (event.target.checked) setHumanError("");
-                  }}
-                  aria-invalid={Boolean(humanError)}
-                  aria-describedby={humanError ? "human-error" : undefined}
-                  className="size-5 cursor-pointer accent-[var(--color-primary)]"
-                />
-                {t.contact.human_confirmation}
-              </span>
-              <ShieldCheck
-                size={22}
-                aria-hidden="true"
-                className={humanConfirmed ? "text-[var(--color-primary)]" : "text-[var(--color-muted)]"}
+            {TURNSTILE_SITE_KEY ? (
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={TURNSTILE_SITE_KEY}
+                action="contact"
+                language={isPt ? "pt-br" : "en"}
+                label={t.contact.captcha_label}
+                onToken={handleToken}
+                onExpire={handleExpire}
+                onError={handleCaptchaError}
               />
-            </label>
+            ) : (
+              <label className="contact-human flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-4 py-3">
+                <span className="flex items-center gap-3 text-sm text-[var(--color-foreground)]">
+                  <input
+                    type="checkbox"
+                    checked={humanConfirmed}
+                    onChange={(event) => {
+                      setHumanConfirmed(event.target.checked);
+                      if (event.target.checked) setHumanError("");
+                    }}
+                    aria-invalid={Boolean(humanError)}
+                    aria-describedby={humanError ? "human-error" : undefined}
+                    className="size-5 cursor-pointer accent-[var(--color-primary)]"
+                  />
+                  {t.contact.human_confirmation}
+                </span>
+                <ShieldCheck
+                  size={22}
+                  aria-hidden="true"
+                  className={humanConfirmed ? "text-[var(--color-primary)]" : "text-[var(--color-muted)]"}
+                />
+              </label>
+            )}
 
             {humanError && (
               <p id="human-error" className="text-sm text-red-400" role="alert">
@@ -258,20 +331,28 @@ export default function Contact() {
               </p>
             )}
 
-            <p className="text-xs leading-relaxed text-[var(--color-muted)]">{copy.hint}</p>
+            {sendError && (
+              <p className="text-sm text-red-400" role="alert">
+                {sendError}
+              </p>
+            )}
+
+            <p className="text-xs leading-relaxed text-[var(--color-muted)]">{t.contact.hint}</p>
 
             <p className="sr-only" role="status" aria-live="polite">
-              {done ? t.contact.success : ""}
+              {sending ? t.contact.sending : done ? t.contact.success : ""}
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <button
                 type="submit"
-                className={`magnetic-button group relative flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3.5 text-center text-sm font-bold text-black transition-[background-color,box-shadow,transform] hover:shadow-lg hover:shadow-[var(--color-primary)]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] active:scale-[0.98] sm:w-auto sm:px-8 ${
+                disabled={sending}
+                aria-busy={sending}
+                className={`magnetic-button group relative flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-3.5 text-center text-sm font-bold text-black transition-[background-color,box-shadow,transform] hover:shadow-lg hover:shadow-[var(--color-primary)]/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:px-8 ${
                   done ? "bg-[#25d366]" : "bg-[var(--color-primary)]"
                 }`}
               >
-                {done ? t.contact.success : t.contact.send}
+                {done ? t.contact.sent_short : sending ? t.contact.sending_short : t.contact.send}
                 {done ? (
                   <Check size={16} aria-hidden="true" />
                 ) : (

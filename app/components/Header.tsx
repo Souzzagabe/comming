@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, LogIn } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 
-const SECTION_IDS = ["home", "sobre", "experiencia", "servicos", "contato"] as const;
+const SECTION_IDS = ["home", "sobre", "experiencia", "case", "servicos", "contato"] as const;
 const FOCUSABLE = "a[href], button:not([disabled])";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -36,6 +36,7 @@ export default function Header() {
     { href: "#home", label: t.nav.home },
     { href: "#sobre", label: t.nav.about },
     { href: "#experiencia", label: isPt ? "Experiência" : "Experience" },
+    { href: "#case", label: "Case" },
     { href: "#servicos", label: t.nav.services },
     { href: "#contato", label: t.nav.contact },
   ];
@@ -250,6 +251,16 @@ export default function Header() {
               ))}
             </div>
 
+            {/* Rota protegida: sem sessão, o /admin redireciona para a tela de login. */}
+            <a
+              href="/admin"
+              rel="nofollow"
+              className="site-login hidden items-center gap-1.5 sm:inline-flex"
+            >
+              <LogIn size={16} aria-hidden="true" />
+              {t.nav.login}
+            </a>
+
             <a href="#contato" className="site-cta hidden items-center gap-1.5 lg:inline-flex">
               {t.nav.hire}
               <ArrowUpRight size={16} aria-hidden="true" />
@@ -307,6 +318,9 @@ export default function Header() {
           </a>
           <a href="mailto:gabweb95@gmail.com" className="site-menu-mail">
             gabweb95@gmail.com
+          </a>
+          <a href="/admin" rel="nofollow" className="site-menu-mail">
+            {t.nav.login}
           </a>
         </div>
       </nav>

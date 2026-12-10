@@ -5,6 +5,8 @@ import "./globals.css";
 import { I18nProvider } from "./contexts/i18n-context";
 import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
+import SiteOnly from "./components/SiteOnly";
+import Telemetry from "./components/Telemetry";
 import { SITE_URL } from "./seo";
 
 const spaceGrotesk = Space_Grotesk({
@@ -66,8 +68,11 @@ export default function RootLayout({
         <MotionConfig reducedMotion="user">
           <I18nProvider>
             {children}
-            <CookieConsent />
-            <JsonLd />
+            <SiteOnly>
+              <CookieConsent />
+              <JsonLd />
+              <Telemetry />
+            </SiteOnly>
           </I18nProvider>
         </MotionConfig>
       </body>

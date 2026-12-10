@@ -23,20 +23,33 @@ Se o projeto usar pnpm ou yarn, troque `npm run` pelo equivalente.
 
 ```
 app/
-  layout.tsx, page.tsx        # page monta: Header, Hero, About, Experience, Services, Contact, Footer
+  layout.tsx, page.tsx        # page monta: Header, Hero, About, Experience, CaseGsec, Services, Contact, Footer
   globals.css                 # tema (variáveis CSS), animações e estilos por seção
   contexts/i18n-context       # useI18n() → { t, locale, setLocale }
   components/                 # Header, Hero, About, Experience, Services, Contact, Footer,
-                              # PageLoader, StoneField, WhatsAppFab, JsonLd
-  api/contact/                # rota do formulário
-public/                       # imagens, shards/shards.webp, icons/
+                              # PageLoader, StoneField, WhatsAppFab, JsonLd, CaseGsec, Turnstile,
+                              # Telemetry e SiteOnly (só fora do /admin)
+  admin/                      # painel de observabilidade (só PT, login próprio)
+  api/contact/                # formulário: Turnstile + Resend
+  api/telemetry, api/health   # coleta de medições e saúde
+  api/admin/                  # login, logout, metrics
+lib/
+  db/neon.ts                  # Postgres da Neon (ativo com DATABASE_URL)
+  observability/              # tipos, validação, agregação; store.ts escolhe Neon ou arquivos
+  security/                   # mesma origem, IP, rate limit (Neon ou memória)
+  auth/                       # sessão JWT do admin
+  telemetry/                  # coleta no navegador (só com consentimento)
+public/                       # imagens, shards/shards.webp, icons/, cases/ (vídeo e pôster da GSEC)
 ```
 
-Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `servicos`, `contato`.
+Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `case`, `servicos`, `contato`. Ao criar uma seção nova, inclua o id também em `SECTIONS` (`lib/observability/types.ts`) e `SECTION_LABEL` (`app/admin/_components/format.ts`).
 
 ## Decisões de arquitetura (não desfazer sem perguntar)
 
-- **Sem APIs ou serviços externos novos.** Conteúdo é estático e local. Única exceção existente: formulário de contato (`/api/contact` + Cloudflare Turnstile).
+- **Sem APIs ou serviços externos novos.** Conteúdo é estático e local. Exceções existentes: formulário de contato (`/api/contact` + Cloudflare Turnstile + Resend) e o banco Neon do painel admin.
+- **Servidor Node, sem `output: "export"`.** O `/admin` e as rotas `/api` precisam dele. Páginas públicas continuam pré-renderizadas.
+- **Observabilidade só com consentimento.** A coleta (`Telemetry`) só liga depois de "Aceitar" no aviso de cookies; nada de nome, e-mail, texto ou IP gravado. Mudou a coleta? Atualize a política de cookies nos dois idiomas.
+- **Painel admin** é só em PT e fica fora do i18n.
 - **Animações de scroll em CSS puro** (`animation-timeline: view()` / `scroll()`), sempre dentro de `@supports` e com fallback sem animação. Não usar framer-motion em código novo.
 - **Pedras 3D**: `StoneField.tsx` em WebGL2 puro (sem three.js). Sem WebGL2, o CSS mostra os sprites de `shards.webp`.
 - **Tema** via variáveis CSS: `--color-primary` (amarelo), `--color-background`, `--color-surface`, `--color-card`, `--color-border`, `--color-foreground`, `--color-muted`. Não escrever cores soltas quando existir variável.
@@ -74,7 +87,7 @@ Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `ser
 1. `npm run build` e `npm run lint` passam sem erros.
 2. Sem overflow horizontal em **320, 390, 768, 1024, 1440 e 2560 px**, e em celular deitado (844×390).
 3. Teclado: dá para navegar tudo e o foco aparece. Teste também com `prefers-reduced-motion`.
-4. PT/EN alternam; formulário (honeypot + Turnstile) continua funcionando.
+4. PT/EN alternam; formulário (honeypot + Turnstile + envio) continua funcionando; `/admin` abre depois do login.
 5. Se existirem testes, rode-os.
 
 ## Limites
@@ -83,7 +96,7 @@ Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `ser
 
 **Perguntar antes:** adicionar dependência; alterar `/api/contact`; mudar paleta, logo ou identidade; apagar arquivos; mexer em variáveis de ambiente.
 
-**Nunca:** commitar `.env` ou chaves secretas (a `NEXT_PUBLIC_TURNSTILE_SITE_KEY` é pública; a chave secreta fica só no servidor); expor e-mail ou telefone em novos lugares sem pedido; remover recursos de acessibilidade para "limpar" o código.
+**Nunca:** commitar `.env` ou chaves secretas (a `NEXT_PUBLIC_TURNSTILE_SITE_KEY` é pública; `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `ADMIN_*` e `DATABASE_URL` ficam só no servidor); expor e-mail ou telefone em novos lugares sem pedido; remover recursos de acessibilidade para "limpar" o código.
 
 ## Commits (confirmar a convenção)
 
@@ -94,3 +107,13 @@ Conventional Commits em português, no imperativo: `feat: adiciona seção de ex
 - Nome: Gabriel de Souza · Porto Alegre, RS · Lead Full Stack Developer na Rezervo e fundador da GSEC (gsec.online).
 - Site: https://www.souzzagabe.com.br · GitHub `Souzzagabe` · LinkedIn `gabriel-souza-web` · Instagram `souzzagabe`.
 - Experiência (fonte: `JOBS` em `Experience.tsx`): GSEC, fundador (dez/2026 → atual), Rezervo, Lead Full Stack (nov/2026 → atual), Target.IT (jan/2025 → nov/2026), Genesis Digital (jun/2024 → jan/2025), Lacrei Saúde (mar/2024 → jun/2024).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

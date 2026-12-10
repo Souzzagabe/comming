@@ -7,6 +7,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import PageLoader from "./components/PageLoader";
 import Experience from "./components/Experience";
+import CaseGsec from "./components/CaseGsec";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Hero />
         <About />
         <Experience />
+        <CaseGsec />
         <Services />
         <Contact />
       </main>
