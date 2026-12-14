@@ -378,6 +378,10 @@ export default function SitesParaNegociosPage() {
                     Ver exemplo Premium
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
+                  <Link href="/exemplos/premium-bar" className={botaoLinha}>
+                    Exemplo para bar e restaurante
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
               <ul className="relative grid content-start gap-3 text-sm sm:grid-cols-2">

@@ -71,3 +71,18 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 | premium | raia.webp | https://images.unsplash.com/photo-1746698100169-a8e3fc9cd123 |
 | premium | anilhas-azuis.webp | https://images.unsplash.com/photo-1526405098960-78ccf7a1dbd6 |
 | premium | barra.webp | https://images.unsplash.com/photo-1517838277536-f5f99be501cd |
+| premium-bar | hero.webp | https://images.unsplash.com/photo-1758247706694-7830caadea8d |
+| premium-bar | chope.webp | https://images.unsplash.com/photo-1777558578003-e65755409d8e |
+| premium-bar | espuma.webp | https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7 |
+| premium-bar | coquetel.webp | https://images.unsplash.com/photo-1470337458703-46ad1756a187 |
+| premium-bar | coquetel-escuro.webp | https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b |
+| premium-bar | negroni.webp | https://images.unsplash.com/photo-1500217052183-bc01eee1a74e |
+| premium-bar | corte.webp | https://images.unsplash.com/photo-1542365887-1149961dccc7 |
+| premium-bar | grelha.webp | https://images.unsplash.com/photo-1599458253959-5d2d95a60397 |
+| premium-bar | burger.webp | https://images.unsplash.com/photo-1619290463528-d9b976320d87 |
+| premium-bar | musica.webp | https://images.unsplash.com/photo-1779455660544-2024e2cf3319 |
+| premium-bar | cobertura.webp | https://images.unsplash.com/photo-1621275471769-e6aa344546d5 |
+| premium-bar | balcao.webp | https://images.unsplash.com/photo-1772381617906-507db21eba68 |
+| premium-bar | brinde.webp | https://images.unsplash.com/photo-1499186024912-c374ac2e9cb2 |
+
+`premium-bar/vitoria-logo.webp` não é foto do Unsplash: é o logo público do próprio Boteco Vitória, recortado do fundo, usado só na prévia privada `/demo/boteco-vitoria-r8nq` (noindex) para apresentar o site ao bar. Não usar em exemplos públicos.
