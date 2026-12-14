@@ -268,7 +268,7 @@ export default function SitesParaNegociosPage() {
           <p className={rotulo}>Exemplos</p>
           <h2 className={h2}>Veja como pode ficar o seu</h2>
           <p className="mt-4 max-w-2xl text-[var(--color-muted)]">
-            {EXEMPLOS.length} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
+            {EXEMPLOS.length + 1} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {EXEMPLOS.map((s) => (
@@ -302,6 +302,35 @@ export default function SitesParaNegociosPage() {
                 </div>
               </Link>
             ))}
+            <Link
+              href="/exemplos/premium-bar"
+              className="group overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src="/modelos/premium-bar/hero.webp"
+                  alt="Balcão de bar com garrafas e taças sob luz baixa"
+                  width={2200}
+                  height={1467}
+                  sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-black">
+                  Premium
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-3 p-5">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">Bar e restaurante</p>
+                  <p className="mt-1 text-lg font-semibold">Casa Latão</p>
+                </div>
+                <ArrowRight
+                  size={20}
+                  aria-hidden="true"
+                  className="text-[var(--color-primary)] transition-transform group-hover:translate-x-1"
+                />
+              </div>
+            </Link>
           </div>
         </section>
 
