@@ -60,3 +60,14 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 | contabilidade | calculadora.webp | https://images.unsplash.com/photo-1626266061368-46a8f578ddd6 |
 | contabilidade | relatorio.webp | https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd |
 | contabilidade | painel.webp | https://images.unsplash.com/photo-1460925895917-afdab827c52f |
+| premium | hero.webp | https://images.unsplash.com/photo-1778828494354-9b717d36dc99 |
+| premium | deadlift.webp | https://images.unsplash.com/photo-1517836357463-d25dfeac3438 |
+| premium | cordas.webp | https://images.unsplash.com/photo-1599058917212-d750089bc07e |
+| premium | coach.webp | https://images.unsplash.com/photo-1648542036561-e1d66a5ae2b1 |
+| premium | avaliacao.webp | https://images.unsplash.com/photo-1758875570137-8691b7c55033 |
+| premium | costas.webp | https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5 |
+| premium | atleta.webp | https://images.unsplash.com/photo-1550345332-09e3ac987658 |
+| premium | kettlebell.webp | https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3 |
+| premium | raia.webp | https://images.unsplash.com/photo-1746698100169-a8e3fc9cd123 |
+| premium | anilhas-azuis.webp | https://images.unsplash.com/photo-1526405098960-78ccf7a1dbd6 |
+| premium | barra.webp | https://images.unsplash.com/photo-1517838277536-f5f99be501cd |

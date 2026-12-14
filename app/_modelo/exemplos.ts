@@ -300,51 +300,6 @@ export const EXEMPLOS: SiteNegocio[] = [
   }),
 ];
 
-/**
- * Exemplo do pacote Premium (R$ 899): identidade própria (grafite, coral e violeta) com animações.
- * Fica fora de EXEMPLOS para a vitrine continuar com 12 modelos.
- */
-export const EXEMPLO_PREMIUM: SiteNegocio = criarSite("academia", {
-  slug: "premium",
-  tipo: "exemplo",
-  premium: true,
-  nome: "Volt Studio",
-  artigo: "o",
-  chamada: "Studio de treino funcional · Moinhos de Vento",
-  onde: "no Moinhos de Vento",
-  cidade: "Porto Alegre",
-  bairro: "Moinhos de Vento",
-  endereco: "Moinhos de Vento, Porto Alegre - RS",
-  titulo: "Seu melhor treino começa aqui.",
-  subtitulo:
-    "Turmas pequenas, professor do seu lado e treinos que mudam toda semana. Agende a sua aula experimental grátis pelo WhatsApp.",
-  whatsapp: WHATSAPP_GABRIEL,
-  instagram: "souzzagabe",
-  google: { nota: "4,9", avaliacoes: 213 },
-  horarios: [
-    { dias: "Segunda a sexta", horas: "6h às 22h" },
-    { dias: "Sábado", horas: "8h às 13h" },
-  ],
-  servicos: comPrecos("academia", ["R$ 149/mês", "R$ 129/mês", "a partir de R$ 90", "R$ 109/mês", "R$ 60", "Grátis"]),
-  avaliacoes: [
-    { nome: "Bruna S.", texto: "Turma pequena faz toda a diferença. O professor corrige cada movimento." },
-    { nome: "Eduardo L.", texto: "Treino diferente toda semana, nunca fica chato. Perdi 8 kg em 4 meses." },
-    { nome: "Camila R.", texto: "Agendei a aula grátis pelo site e fechei o plano no mesmo dia." },
-  ],
-  tema: {
-    escuro: true,
-    fundo: "#0a0812",
-    superficie: "#13101f",
-    texto: "#f5f3ff",
-    suave: "#aca6c8",
-    destaque: "#ff6a3d",
-    destaque2: "#a855f7",
-    textoNoDestaque: "#14070d",
-    borda: "#2a2440",
-    fonteTitulo: "oswald",
-  },
-});
-
 /** Serviços padrão do segmento com preços fictícios, na mesma ordem. Só para os exemplos. */
 function comPrecos(segmento: SegmentoId, precos: (string | undefined)[]) {
   return SERVICOS[segmento].map((s, i) => (precos[i] ? { ...s, preco: precos[i] } : s));
