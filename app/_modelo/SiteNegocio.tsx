@@ -119,7 +119,7 @@ function Faixa({ site }: { site: Site }) {
   );
 }
 
-/** Premium: cada palavra do título sobe de dentro de uma máscara; a última ganha um sublinhado. */
+/** Premium: cada palavra do título sobe de dentro de uma máscara; a última ganha um degradê com brilho. */
 function TituloAnimado({ texto }: { texto: string }) {
   const palavras = texto.split(" ");
   return (
@@ -128,7 +128,7 @@ function TituloAnimado({ texto }: { texto: string }) {
         <span key={i}>
           <span className="snp-mascara">
             <span
-              className={`snp-palavra ${i === palavras.length - 1 ? "snp-sublinhado" : ""}`}
+              className={`snp-palavra ${i === palavras.length - 1 ? "snp-ultima" : ""}`}
               style={{ "--w": i } as CSSProperties}
             >
               {p}
@@ -175,6 +175,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
     "--sn-texto": tema.texto,
     "--sn-suave": tema.suave,
     "--sn-destaque": tema.destaque,
+    "--sn-destaque-2": tema.destaque2 ?? tema.destaque,
     "--sn-texto-destaque": tema.textoNoDestaque,
     "--sn-borda": tema.borda,
     "--sn-font-titulo": `var(--sn-font-${tema.fonteTitulo})`,
@@ -239,7 +240,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
         <section className="sn-hero">
           {premium && (
             <>
-              <div className="snp-grade" aria-hidden="true" />
+              <div className="snp-aurora" aria-hidden="true" />
               <div className="snp-luz" aria-hidden="true" />
               <span className="snp-orbe snp-orbe-1" aria-hidden="true" />
               <span className="snp-orbe snp-orbe-2" aria-hidden="true" />

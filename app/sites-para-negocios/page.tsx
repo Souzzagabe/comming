@@ -167,7 +167,7 @@ const PERGUNTAS = [
   },
   {
     p: "O que muda no site Premium?",
-    r: "O Premium tem visual exclusivo e animações: o título surge palavra por palavra, as fotos se revelam, há faixas em movimento e efeitos ao rolar e ao passar o mouse, como neste site. Ele continua leve no celular e fica mais calmo para quem desliga as animações no aparelho.",
+    r: "O Premium tem visual exclusivo e animações: o título surge palavra por palavra, as fotos se revelam, há faixas em movimento e efeitos ao rolar e ao passar o mouse. Cores, fontes e efeitos são escolhidos para a sua marca, então nenhum Premium fica igual a outro. Ele continua leve no celular e fica mais calmo para quem desliga as animações no aparelho.",
   },
   {
     p: "Não tenho fotos boas. E agora?",
@@ -361,7 +361,8 @@ export default function SitesParaNegociosPage() {
                   <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">pagamento único</span>
                 </p>
                 <p className="mt-3 max-w-sm text-sm text-[var(--color-muted)]">
-                  Para quem quer chamar atenção: um site com movimento e personalidade, no mesmo estilo deste site.
+                  Para quem quer chamar atenção: um site com movimento e uma identidade só sua, que não parece modelo
+                  pronto.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a

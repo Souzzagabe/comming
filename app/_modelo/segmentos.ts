@@ -11,6 +11,8 @@ export type Tema = {
   textoNoDestaque: string;
   borda: string;
   fonteTitulo: "oswald" | "playfair" | "grotesk";
+  /** Segunda cor dos degradês do Premium. Sem ela, usa o destaque. */
+  destaque2?: string;
 };
 
 /** Textos que mudam conforme o tipo de negócio (agendar, reservar, encomendar...). */

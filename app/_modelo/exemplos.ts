@@ -301,8 +301,8 @@ export const EXEMPLOS: SiteNegocio[] = [
 ];
 
 /**
- * Exemplo do pacote Premium (R$ 899): animações e visual no estilo do site do Gabriel (preto e
- * amarelo). Fica fora de EXEMPLOS para a vitrine continuar com 12 modelos.
+ * Exemplo do pacote Premium (R$ 899): identidade própria (grafite, coral e violeta) com animações.
+ * Fica fora de EXEMPLOS para a vitrine continuar com 12 modelos.
  */
 export const EXEMPLO_PREMIUM: SiteNegocio = criarSite("academia", {
   slug: "premium",
@@ -333,14 +333,15 @@ export const EXEMPLO_PREMIUM: SiteNegocio = criarSite("academia", {
   ],
   tema: {
     escuro: true,
-    fundo: "#000000",
-    superficie: "#0d0d0d",
-    texto: "#f5f5f2",
-    suave: "#a8a8a0",
-    destaque: "#f2c913",
-    textoNoDestaque: "#000000",
-    borda: "#262626",
-    fonteTitulo: "grotesk",
+    fundo: "#0a0812",
+    superficie: "#13101f",
+    texto: "#f5f3ff",
+    suave: "#aca6c8",
+    destaque: "#ff6a3d",
+    destaque2: "#a855f7",
+    textoNoDestaque: "#14070d",
+    borda: "#2a2440",
+    fonteTitulo: "oswald",
   },
 });
 
