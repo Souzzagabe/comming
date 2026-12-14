@@ -2,7 +2,8 @@
  * Prévias PRIVADAS para empresas reais (links /demo/...): não entram no sitemap, têm noindex e
  * só são enviadas uma a uma pelo Gabriel. Usam apenas dados públicos do Google Maps e do
  * Instagram (nome, endereço, telefone, nota). Fotos, serviços e textos são ilustrativos.
- * Fonte: Shared/lp-300/leads-porto-alegre.csv (auditoria de 10/12/2026).
+ * Fonte: Shared/lp-300/leads-porto-alegre.csv (auditoria de 10/12/2026). Sem limite geográfico:
+ * leads de outras cidades entram com o campo `cidade`.
  */
 import { criarSite, whatsappDoCelular } from "./criar";
 import type { SegmentoId, SiteNegocio } from "./tipos";
@@ -14,6 +15,8 @@ type Lead = {
   artigo?: "a" | "o";
   bairro: string;
   onde: string;
+  /** Padrão: Porto Alegre (primeira auditoria). Leads de outras cidades informam a sua. */
+  cidade?: string;
   endereco: string;
   telefone: string;
   instagram: string;
@@ -171,7 +174,8 @@ export const DEMOS: SiteNegocio[] = LEADS.map((l) =>
     nome: l.nome,
     artigo: l.artigo,
     onde: l.onde,
-    chamada: `${ROTULO[l.segmento]} ${l.onde} · Porto Alegre`,
+    cidade: l.cidade ?? "Porto Alegre",
+    chamada: `${ROTULO[l.segmento]} ${l.onde} · ${l.cidade ?? "Porto Alegre"}`,
     bairro: l.bairro,
     endereco: l.endereco,
     telefone: l.telefone,

@@ -7,22 +7,26 @@ import { NOME_SEGMENTO } from "../_modelo/segmentos";
 import { SITE_URL } from "../seo";
 
 const URL = `${SITE_URL}/sites-para-negocios`;
-const TITULO = "Criação de sites para pequenas empresas em Porto Alegre | a partir de R$ 300";
+const TITULO = "Criação de sites para pequenas empresas | a partir de R$ 300, todo o Brasil";
 const DESCRICAO =
-  "Landing page por R$ 300 e site institucional por R$ 400 para barbearias, clínicas de estética, salões e outros pequenos negócios de Porto Alegre. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
+  "Landing page por R$ 300, site institucional por R$ 400 e sistemas sob medida com orçamento online para barbearias, clínicas de estética, salões e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
 
 export const metadata: Metadata = {
   title: TITULO,
   description: DESCRICAO,
   alternates: { canonical: URL },
   keywords: [
+    "criação de sites para pequenas empresas",
     "criação de sites Porto Alegre",
     "site para pequenas empresas",
+    "landing page barata",
     "landing page Porto Alegre",
     "site para barbearia",
     "site para clínica de estética",
     "site para salão de beleza",
     "site barato e profissional",
+    "sistema de orçamento online",
+    "sistema web sob medida",
   ],
   openGraph: {
     title: TITULO,
@@ -85,6 +89,19 @@ const PACOTES = [
   },
 ];
 
+const SISTEMA = {
+  nome: "Sistema sob Medida",
+  tipo: "Site com sistema e banco de dados",
+  itens: [
+    "Orçamento online: seu cliente escolhe o que precisa e recebe o valor na hora",
+    "Painel com login para você e a sua equipe consultarem e aprovarem orçamentos",
+    "Banco de dados com clientes, pedidos e histórico, tudo guardado com segurança",
+    "Cadastro de produtos, serviços e preços que você mesmo atualiza",
+    "Relatórios e exportação para Excel ou PDF",
+    "Agendamento, controle de estoque ou pagamento online, se o seu negócio precisar",
+  ],
+};
+
 const INCLUSO = [
   "Funciona bem no celular, no tablet e no computador",
   "Carrega rápido, mesmo no 4G",
@@ -131,6 +148,14 @@ const PERGUNTAS = [
     r: "Por Pix: 50% para começar e 50% na entrega, antes de o site ir para o ar.",
   },
   {
+    p: "Quanto custa um sistema sob medida?",
+    r: "Depende do que ele precisa fazer. Você me conta como funciona hoje (orçamentos, pedidos, agenda, planilhas) e eu mando um orçamento grátis, com preço e prazo fechados antes de começar.",
+  },
+  {
+    p: "Atende a minha cidade?",
+    r: "Sim. Atendo negócios de todo o Brasil. Tudo é feito pelo WhatsApp e pela internet: você vê a prévia, manda as informações e aprova o site sem sair do seu negócio.",
+  },
+  {
     p: "Atende só barbearia, estética e salão?",
     r: "Não. Esses são os exemplos prontos, mas faço para qualquer pequeno negócio: restaurante, oficina, pet shop, consultório, loja e outros.",
   },
@@ -151,6 +176,7 @@ const jsonLd = {
   offers: [
     { "@type": "Offer", name: "Landing page", price: "300", priceCurrency: "BRL" },
     { "@type": "Offer", name: "Site institucional", price: "400", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Sistema web sob medida com orçamento online e banco de dados" },
     {
       "@type": "Offer",
       name: "Manutenção mensal",
@@ -186,9 +212,9 @@ export default function SitesParaNegociosPage() {
       <main className="mx-auto w-[min(72rem,100%-2.5rem)]">
         {/* topo */}
         <section className="py-16 sm:py-24">
-          <p className={rotulo}>Porto Alegre · sites a partir de R$ 300</p>
+          <p className={rotulo}>Todo o Brasil · sites a partir de R$ 300</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Sites para pequenos negócios de Porto Alegre
+            Sites para pequenos negócios de todo o Brasil
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-[var(--color-muted)]">
             Seu cliente procura no Google e no Instagram antes de marcar. Um site bonito, rápido e com o botão do
@@ -286,6 +312,36 @@ export default function SitesParaNegociosPage() {
                 </a>
               </div>
             ))}
+          </div>
+          <div className="mt-5 grid gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 lg:grid-cols-[1fr_1.6fr] lg:p-9">
+            <div className="flex flex-col">
+              <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{SISTEMA.tipo}</p>
+              <h3 className="mt-1 text-xl font-bold">{SISTEMA.nome}</h3>
+              <p className="mt-5 text-4xl font-bold tracking-tight">
+                Sob orçamento
+              </p>
+              <p className="mt-3 max-w-sm text-sm text-[var(--color-muted)]">
+                Para quem precisa de mais que um site: um sistema completo para receber pedidos, montar orçamentos e
+                organizar o negócio. Orçamento grátis, com preço e prazo fechados antes de começar.
+              </p>
+              <a
+                href={wa(`Olá, Gabriel! Quero um orçamento para um ${SISTEMA.nome}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-8 self-start ${botaoAmarelo}`}
+              >
+                <MessageCircle size={18} aria-hidden="true" />
+                Pedir orçamento grátis
+              </a>
+            </div>
+            <ul className="grid content-start gap-3 text-sm sm:grid-cols-2">
+              {SISTEMA.itens.map((i) => (
+                <li key={i} className="flex gap-2.5">
+                  <Check size={18} aria-hidden="true" className="mt-0.5 flex-none text-[var(--color-primary)]" />
+                  {i}
+                </li>
+              ))}
+            </ul>
           </div>
           <p className="mt-6 text-sm text-[var(--color-muted)]">
             Domínio .com.br à parte: cerca de R$ 40 por ano, pago direto no Registro.br, no seu nome. Pagamento por
@@ -396,7 +452,7 @@ export default function SitesParaNegociosPage() {
             <ArrowLeft size={16} aria-hidden="true" />
             souzzagabe.com.br
           </Link>
-          <span>© {new Date().getFullYear()} Gabriel de Souza · Porto Alegre</span>
+          <span>© {new Date().getFullYear()} Gabriel de Souza · Porto Alegre, atendendo todo o Brasil</span>
           <Link href="/politica-de-cookies" className="hover:text-[var(--color-primary)]">
             Política de cookies
           </Link>

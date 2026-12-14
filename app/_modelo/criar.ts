@@ -7,8 +7,8 @@ type Entrada = Omit<SiteNegocio, keyof ReturnType<typeof padraoDoSegmento> | "se
 
 /** Monta um site a partir dos padrões do segmento: só é preciso passar o que muda. */
 export function criarSite(segmento: SegmentoId, entrada: Entrada): SiteNegocio {
-  const { artigo, onde, ...resto } = entrada;
-  let padrao = padraoDoSegmento(segmento, { nome: entrada.nome, artigo, onde });
+  const { artigo, onde, cidade = "Porto Alegre", ...resto } = entrada;
+  let padrao = padraoDoSegmento(segmento, { nome: entrada.nome, artigo, onde: onde ?? `em ${cidade}` });
   if (!entrada.whatsapp) {
     // Sem WhatsApp (telefone fixo), os textos padrão não podem prometer agendamento por lá.
     const canal = (t: string) => t.replaceAll("pelo WhatsApp", "por telefone");
@@ -18,7 +18,7 @@ export function criarSite(segmento: SegmentoId, entrada: Entrada): SiteNegocio {
       diferenciais: padrao.diferenciais.map((d) => ({ ...d, texto: canal(d.texto) })),
     };
   }
-  return { cidade: "Porto Alegre", ...padrao, ...resto, segmento };
+  return { ...padrao, ...resto, cidade, segmento };
 }
 
 /** "(51) 98478-7032" vira "5551984787032" se for celular; telefone fixo não tem WhatsApp garantido. */
