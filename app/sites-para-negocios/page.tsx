@@ -9,7 +9,7 @@ import { SITE_URL } from "../seo";
 const URL = `${SITE_URL}/sites-para-negocios`;
 const TITULO = "Criação de sites para pequenas empresas | a partir de R$ 399, todo o Brasil";
 const DESCRICAO =
-  "Landing page por R$ 399, site institucional por R$ 499 e sistemas sob medida com orçamento online para restaurantes, clínicas, barbearias, salões, pet shops, academias, oficinas e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
+  "Landing page por R$ 399, site institucional por R$ 499, site Premium com animações por R$ 899 e sistemas sob medida com orçamento online para restaurantes, clínicas, barbearias, salões, pet shops, academias, oficinas e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -33,6 +33,8 @@ export const metadata: Metadata = {
     "site para imobiliária",
     "site para contabilidade",
     "site barato e profissional",
+    "site com animações",
+    "site premium para empresa",
     "sistema de orçamento online",
     "sistema web sob medida",
   ],
@@ -97,6 +99,22 @@ const PACOTES = [
   },
 ];
 
+const PREMIUM = {
+  nome: "Site Premium",
+  tipo: "Site com animações",
+  preco: "R$ 899",
+  itens: [
+    "Visual exclusivo, criado do zero para a sua marca",
+    "Título que surge palavra por palavra e fotos que se revelam",
+    "Efeitos ao rolar a página e ao passar o mouse",
+    "Faixas em movimento, botões interativos e barra de progresso",
+    "Tudo do Site Completo: até 4 páginas, formulário e galeria",
+    "Leve no celular e sem exagero para quem prefere menos movimento",
+    "Pronto em até 10 dias úteis",
+    "3 rodadas de ajustes",
+  ],
+};
+
 const SISTEMA = {
   nome: "Sistema sob Medida",
   tipo: "Site com sistema e banco de dados",
@@ -145,7 +163,11 @@ const PERGUNTAS = [
   },
   {
     p: "Em quanto tempo fica pronto?",
-    r: "A landing page fica pronta em até 3 dias úteis e o site institucional em até 5, contando a partir do dia em que recebo as fotos e as informações.",
+    r: "A landing page fica pronta em até 3 dias úteis, o site institucional em até 5 e o Premium em até 10, contando a partir do dia em que recebo as fotos e as informações.",
+  },
+  {
+    p: "O que muda no site Premium?",
+    r: "O Premium tem visual exclusivo e animações: o título surge palavra por palavra, as fotos se revelam, há faixas em movimento e efeitos ao rolar e ao passar o mouse, como neste site. Ele continua leve no celular e fica mais calmo para quem desliga as animações no aparelho.",
   },
   {
     p: "Não tenho fotos boas. E agora?",
@@ -184,6 +206,7 @@ const jsonLd = {
   offers: [
     { "@type": "Offer", name: "Landing page", price: "399", priceCurrency: "BRL" },
     { "@type": "Offer", name: "Site institucional", price: "499", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Site Premium com animações", price: "899", priceCurrency: "BRL" },
     { "@type": "Offer", name: "Sistema web sob medida com orçamento online e banco de dados" },
     {
       "@type": "Offer",
@@ -320,6 +343,51 @@ export default function SitesParaNegociosPage() {
                 </a>
               </div>
             ))}
+          </div>
+          <div className="premium-card mt-5">
+            <div className="premium-card-inner grid gap-8 p-7 lg:grid-cols-[1fr_1.4fr] lg:p-9">
+              <div className="relative flex flex-col">
+                <p className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                  {PREMIUM.tipo}
+                  <span className="rounded-full bg-[var(--color-primary)] px-2 py-0.5 text-[0.65rem] font-bold tracking-[0.1em] text-black">
+                    Novo
+                  </span>
+                </p>
+                <h3 className="mt-1 text-xl font-bold">
+                  Site <span className="premium-brilho">Premium</span>
+                </h3>
+                <p className="mt-5 text-4xl font-bold tracking-tight">
+                  {PREMIUM.preco}
+                  <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">pagamento único</span>
+                </p>
+                <p className="mt-3 max-w-sm text-sm text-[var(--color-muted)]">
+                  Para quem quer chamar atenção: um site com movimento e personalidade, no mesmo estilo deste site.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={wa(`Olá, Gabriel! Tenho interesse no pacote ${PREMIUM.nome} (${PREMIUM.preco}).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={botaoAmarelo}
+                  >
+                    <MessageCircle size={18} aria-hidden="true" />
+                    Quero o Premium
+                  </a>
+                  <Link href="/exemplos/premium" className={botaoLinha}>
+                    Ver exemplo Premium
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+              <ul className="relative grid content-start gap-3 text-sm sm:grid-cols-2">
+                {PREMIUM.itens.map((i) => (
+                  <li key={i} className="flex gap-2.5">
+                    <Check size={18} aria-hidden="true" className="mt-0.5 flex-none text-[var(--color-primary)]" />
+                    {i}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="mt-5 grid gap-8 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 lg:grid-cols-[1fr_1.6fr] lg:p-9">
             <div className="flex flex-col">

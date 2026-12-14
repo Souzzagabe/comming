@@ -34,6 +34,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
+import EfeitosPremium from "./EfeitosPremium";
 import { dmSans, grotesk, oswald, playfair } from "./fontes";
 import { TEMAS, TEXTOS } from "./segmentos";
 import { WHATSAPP_GABRIEL } from "./exemplos";
@@ -87,16 +88,20 @@ function Estrelas({ tamanho = 16 }: { tamanho?: number }) {
 function Faixa({ site }: { site: Site }) {
   if (site.tipo === "cliente") return null;
   const exemplo = site.tipo === "exemplo";
-  const texto = exemplo
-    ? `Olá, Gabriel! Vi o site de exemplo "${site.nome}" e quero um site assim para o meu negócio.`
-    : `Olá, Gabriel! Vi a prévia do site para ${site.nome} e quero saber mais.`;
+  const premium = exemplo && site.premium;
+  const texto = premium
+    ? `Olá, Gabriel! Vi o site Premium de exemplo "${site.nome}" e quero um site Premium (R$ 899) para o meu negócio.`
+    : exemplo
+      ? `Olá, Gabriel! Vi o site de exemplo "${site.nome}" e quero um site assim para o meu negócio.`
+      : `Olá, Gabriel! Vi a prévia do site para ${site.nome} e quero saber mais.`;
   return (
     <div className="sn-faixa" role="note">
       <div className="sn-wrap">
         <span>
           {exemplo ? (
             <>
-              <strong>Site de exemplo</strong> · empresa fictícia, criado por Gabriel de Souza.
+              <strong>{premium ? "Site Premium de exemplo" : "Site de exemplo"}</strong> · empresa fictícia, criado
+              por Gabriel de Souza.
             </>
           ) : (
             <>
@@ -106,7 +111,7 @@ function Faixa({ site }: { site: Site }) {
           )}
         </span>
         <a href={wa(WHATSAPP_GABRIEL, texto)} target="_blank" rel="noopener noreferrer">
-          {exemplo ? "Quero um assim · a partir de R$ 399" : "Quero este site"}
+          {premium ? "Quero um Premium · R$ 899" : exemplo ? "Quero um assim · a partir de R$ 399" : "Quero este site"}
           <ArrowRight size={14} aria-hidden="true" />
         </a>
       </div>
@@ -114,8 +119,54 @@ function Faixa({ site }: { site: Site }) {
   );
 }
 
+/** Premium: cada palavra do título sobe de dentro de uma máscara; a última ganha um sublinhado. */
+function TituloAnimado({ texto }: { texto: string }) {
+  const palavras = texto.split(" ");
+  return (
+    <h1>
+      {palavras.map((p, i) => (
+        <span key={i}>
+          <span className="snp-mascara">
+            <span
+              className={`snp-palavra ${i === palavras.length - 1 ? "snp-sublinhado" : ""}`}
+              style={{ "--w": i } as CSSProperties}
+            >
+              {p}
+            </span>
+          </span>
+          {i < palavras.length - 1 ? " " : null}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+/** Premium: faixa inclinada que passa com os serviços (decorativa, o conteúdo está na página). */
+function FaixaAnimada({ itens }: { itens: string[] }) {
+  const grupo = (copia: boolean) => (
+    <div className="snp-faixa-grupo" aria-hidden={copia || undefined}>
+      {itens.map((t) => (
+        <span key={t} className="snp-faixa-item">
+          {t}
+          <span className="snp-faixa-ponto" />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="snp-faixa" aria-hidden="true">
+      <div className="snp-faixa-trilho">
+        {grupo(false)}
+        {grupo(true)}
+      </div>
+    </div>
+  );
+}
+
 export default function SiteNegocio({ site }: { site: Site }) {
-  const tema = TEMAS[site.segmento];
+  const tema = { ...TEMAS[site.segmento], ...site.tema };
+  const premium = Boolean(site.premium);
+  const ima = premium ? " snp-ima" : "";
   const textos = TEXTOS[site.segmento];
   const fonteTitulo = FONTES[tema.fonteTitulo];
   const estilo = {
@@ -151,9 +202,15 @@ export default function SiteNegocio({ site }: { site: Site }) {
 
   return (
     <div
-      className={`sn ${dmSans.variable} ${fonteTitulo.variable} sn-tema-${tema.fonteTitulo} ${tema.escuro ? "sn-tema-escuro" : ""}`}
+      className={`sn ${dmSans.variable} ${fonteTitulo.variable} sn-tema-${tema.fonteTitulo} ${tema.escuro ? "sn-tema-escuro" : ""} ${premium ? "sn-premium" : ""}`}
       style={estilo}
     >
+      {premium && (
+        <>
+          <EfeitosPremium />
+          <div className="snp-progresso" aria-hidden="true" />
+        </>
+      )}
       <Faixa site={site} />
 
       <header className="sn-topo">
@@ -180,17 +237,26 @@ export default function SiteNegocio({ site }: { site: Site }) {
       <main id="inicio">
         {/* hero */}
         <section className="sn-hero">
+          {premium && (
+            <>
+              <div className="snp-grade" aria-hidden="true" />
+              <div className="snp-luz" aria-hidden="true" />
+              <span className="snp-orbe snp-orbe-1" aria-hidden="true" />
+              <span className="snp-orbe snp-orbe-2" aria-hidden="true" />
+              <span className="snp-orbe snp-orbe-3" aria-hidden="true" />
+            </>
+          )}
           <div className="sn-wrap">
             <div>
               <span className="sn-chamada">
                 <MapPin size={14} aria-hidden="true" />
                 {site.chamada}
               </span>
-              <h1>{site.titulo}</h1>
+              {premium ? <TituloAnimado texto={site.titulo} /> : <h1>{site.titulo}</h1>}
               <p className="sn-sub">{site.subtitulo}</p>
               <div className="sn-acoes">
                 {contato && (
-                  <a href={contato} {...externo} className="sn-botao sn-botao-cheio">
+                  <a href={contato} {...externo} className={`sn-botao sn-botao-cheio${ima}`}>
                     <IconeContato size={18} aria-hidden="true" />
                     {rotuloContato}
                   </a>
@@ -231,6 +297,8 @@ export default function SiteNegocio({ site }: { site: Site }) {
           </div>
         </section>
 
+        {premium && <FaixaAnimada itens={[...site.servicos.map((s) => s.nome), ...site.diferenciais.map((d) => d.titulo)]} />}
+
         {/* diferenciais */}
         <section className="sn-secao-alt" aria-label="Diferenciais" style={{ paddingBlock: "2.5rem" }}>
           <div className="sn-wrap sn-difs">
@@ -259,8 +327,13 @@ export default function SiteNegocio({ site }: { site: Site }) {
               <h2>{textos.servicosTitulo}</h2>
             </div>
             <div className="sn-servicos">
-              {site.servicos.map((s) => (
+              {site.servicos.map((s, i) => (
                 <article key={s.nome} className="sn-servico">
+                  {premium && (
+                    <span className="snp-numero" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  )}
                   <h3>{s.nome}</h3>
                   <p>{s.descricao}</p>
                   <div className="sn-servico-rodape">
@@ -488,7 +561,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
               <h2>{textos.finalTitulo}</h2>
               <p>{site.whatsapp ? textos.finalWhatsapp : textos.finalTelefone}</p>
               <div className="sn-acoes">
-                <a href={contato} {...externo} className="sn-botao sn-botao-cheio">
+                <a href={contato} {...externo} className={`sn-botao sn-botao-cheio${ima}`}>
                   <IconeContato size={18} aria-hidden="true" />
                   {rotuloContato}
                 </a>

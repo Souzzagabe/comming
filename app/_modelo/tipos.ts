@@ -1,9 +1,12 @@
 /**
- * Modelo-base dos sites de negócio (landing pages de R$ 399 e sites institucionais de R$ 499).
+ * Modelo-base dos sites de negócio (landing pages de R$ 399, sites institucionais de R$ 499 e
+ * sites Premium de R$ 899, com animações).
  *
  * Cada site é só um objeto `SiteNegocio`: nome, contatos, serviços e fotos. O visual vem do
  * segmento (ver segmentos.ts). Para um cliente novo: copie um exemplo, troque os dados e pronto.
  */
+
+import type { Tema } from "./segmentos";
 
 export type SegmentoId =
   | "barbearia"
@@ -92,4 +95,8 @@ export type SiteNegocio = {
   /** Só em exemplos (fictícios, marcados) ou depoimentos reais autorizados pelo cliente. */
   avaliacoes?: Avaliacao[];
   fotos: { hero: Foto; sobre: Foto; galeria: Foto[] };
+  /** Pacote Premium (R$ 899): liga as animações e os efeitos extras do modelo. */
+  premium?: boolean;
+  /** Troca cores ou fonte do tema do segmento (ex.: a identidade do cliente). */
+  tema?: Partial<Tema>;
 };
