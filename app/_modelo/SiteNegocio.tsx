@@ -70,7 +70,7 @@ function Faixa({ site }: { site: Site }) {
           )}
         </span>
         <a href={wa(WHATSAPP_GABRIEL, texto)} target="_blank" rel="noopener noreferrer">
-          {exemplo ? "Quero um assim · a partir de R$ 300" : "Quero este site"}
+          {exemplo ? "Quero um assim · a partir de R$ 399" : "Quero este site"}
           <ArrowRight size={14} aria-hidden="true" />
         </a>
       </div>

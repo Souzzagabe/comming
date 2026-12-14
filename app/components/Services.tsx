@@ -228,7 +228,7 @@ export default function Services() {
             href="/sites-para-negocios"
             className="group inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-7 py-3 text-sm font-bold text-black transition-colors hover:bg-black hover:text-[var(--color-primary)]"
           >
-            {isPt ? "Sites para negócios a partir de R$ 300" : "Small business websites from R$ 300"}
+            {isPt ? "Sites para negócios a partir de R$ 399" : "Small business websites from R$ 399"}
             <ArrowRight
               size={16}
               aria-hidden="true"

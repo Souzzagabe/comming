@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = EXEMPLOS.find((s) => s.slug === segmento);
   if (!site) return {};
   const titulo = `${site.nome}: site de exemplo de ${NOME_SEGMENTO[site.segmento].toLowerCase()} | Souzzagabe`;
-  const descricao = `Exemplo de site para ${NOME_SEGMENTO[site.segmento].toLowerCase()} feito por Gabriel de Souza. Empresa fictícia. Sites a partir de R$ 300 para todo o Brasil.`;
+  const descricao = `Exemplo de site para ${NOME_SEGMENTO[site.segmento].toLowerCase()} feito por Gabriel de Souza. Empresa fictícia. Sites a partir de R$ 399 para todo o Brasil.`;
   const url = `${SITE_URL}/exemplos/${site.slug}`;
   return {
     title: titulo,

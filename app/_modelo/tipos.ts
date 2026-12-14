@@ -1,5 +1,5 @@
 /**
- * Modelo-base dos sites de negócio (landing pages de R$ 300 e sites institucionais de R$ 400).
+ * Modelo-base dos sites de negócio (landing pages de R$ 399 e sites institucionais de R$ 499).
  *
  * Cada site é só um objeto `SiteNegocio`: nome, contatos, serviços e fotos. O visual vem do
  * segmento (ver segmentos.ts). Para um cliente novo: copie um exemplo, troque os dados e pronto.

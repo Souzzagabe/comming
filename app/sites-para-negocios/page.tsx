@@ -7,9 +7,9 @@ import { NOME_SEGMENTO } from "../_modelo/segmentos";
 import { SITE_URL } from "../seo";
 
 const URL = `${SITE_URL}/sites-para-negocios`;
-const TITULO = "Criação de sites para pequenas empresas | a partir de R$ 300, todo o Brasil";
+const TITULO = "Criação de sites para pequenas empresas | a partir de R$ 399, todo o Brasil";
 const DESCRICAO =
-  "Landing page por R$ 300, site institucional por R$ 400 e sistemas sob medida com orçamento online para barbearias, clínicas de estética, salões e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
+  "Landing page por R$ 399, site institucional por R$ 499 e sistemas sob medida com orçamento online para barbearias, clínicas de estética, salões e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -46,7 +46,7 @@ const PACOTES = [
   {
     nome: "Página Pronta",
     tipo: "Landing page",
-    preco: "R$ 300",
+    preco: "R$ 399",
     nota: "pagamento único",
     destaque: false,
     itens: [
@@ -61,7 +61,7 @@ const PACOTES = [
   {
     nome: "Site Completo",
     tipo: "Site institucional",
-    preco: "R$ 400",
+    preco: "R$ 499",
     nota: "pagamento único",
     destaque: true,
     itens: [
@@ -174,8 +174,8 @@ const jsonLd = {
   ],
   provider: { "@type": "Person", name: "Gabriel de Souza", url: SITE_URL },
   offers: [
-    { "@type": "Offer", name: "Landing page", price: "300", priceCurrency: "BRL" },
-    { "@type": "Offer", name: "Site institucional", price: "400", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Landing page", price: "399", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Site institucional", price: "499", priceCurrency: "BRL" },
     { "@type": "Offer", name: "Sistema web sob medida com orçamento online e banco de dados" },
     {
       "@type": "Offer",
@@ -212,7 +212,7 @@ export default function SitesParaNegociosPage() {
       <main className="mx-auto w-[min(72rem,100%-2.5rem)]">
         {/* topo */}
         <section className="py-16 sm:py-24">
-          <p className={rotulo}>Todo o Brasil · sites a partir de R$ 300</p>
+          <p className={rotulo}>Todo o Brasil · sites a partir de R$ 399</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
             Sites para pequenos negócios de todo o Brasil
           </h1>
