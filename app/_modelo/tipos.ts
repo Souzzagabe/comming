@@ -5,7 +5,19 @@
  * segmento (ver segmentos.ts). Para um cliente novo: copie um exemplo, troque os dados e pronto.
  */
 
-export type SegmentoId = "barbearia" | "estetica" | "salao";
+export type SegmentoId =
+  | "barbearia"
+  | "estetica"
+  | "salao"
+  | "restaurante"
+  | "confeitaria"
+  | "petshop"
+  | "odontologia"
+  | "academia"
+  | "advocacia"
+  | "oficina"
+  | "imobiliaria"
+  | "contabilidade";
 
 /** "exemplo" = empresa fictícia na vitrine; "demo" = prévia privada para uma empresa real; "cliente" = site vendido. */
 export type TipoSite = "exemplo" | "demo" | "cliente";
@@ -19,7 +31,24 @@ export type IconeId =
   | "escudo"
   | "coracao"
   | "relogio"
-  | "brilho";
+  | "brilho"
+  | "talheres"
+  | "chef"
+  | "cafe"
+  | "bolo"
+  | "pata"
+  | "sorriso"
+  | "saude"
+  | "haltere"
+  | "raio"
+  | "balanca"
+  | "pasta"
+  | "chave"
+  | "carro"
+  | "casa"
+  | "chaves"
+  | "calculadora"
+  | "grafico";
 
 export type Servico = {
   nome: string;

@@ -3,6 +3,7 @@
  * "site de exemplo" e os botões de WhatsApp vão para o Gabriel, não para um negócio real.
  */
 import { criarSite } from "./criar";
+import { SERVICOS } from "./segmentos";
 import type { SegmentoId, SiteNegocio } from "./tipos";
 
 export const WHATSAPP_GABRIEL = "5551989125407";
@@ -99,7 +100,210 @@ export const EXEMPLOS: SiteNegocio[] = [
       { nome: "Bruna T.", texto: "Faço unha e escova toda semana, sempre impecável." },
     ],
   }),
+  criarSite("restaurante", {
+    slug: "restaurante",
+    tipo: "exemplo",
+    nome: "Bistrô Alecrim",
+    artigo: "o",
+    chamada: "Restaurante em Boa Viagem · Recife",
+    onde: "em Boa Viagem",
+    cidade: "Recife",
+    bairro: "Boa Viagem",
+    endereco: "Boa Viagem, Recife - PE",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,8", avaliacoes: 412 },
+    horarios: [
+      { dias: "Terça a sexta", horas: "12h às 15h · 19h às 23h" },
+      { dias: "Sábado e domingo", horas: "12h às 23h" },
+      { dias: "Segunda", horas: "Fechado" },
+    ],
+    servicos: comPrecos("restaurante", ["R$ 62", "R$ 89", "R$ 98", "R$ 74", "R$ 49", "R$ 32"]),
+    avaliacoes: [
+      { nome: "Marina F.", texto: "O salmão estava perfeito e o atendimento foi de primeira. Já reservamos de novo." },
+      { nome: "Eduardo B.", texto: "Lugar aconchegante, carta de vinhos boa e o risoto é imperdível." },
+      { nome: "Tatiane R.", texto: "Reservei pelo WhatsApp em um minuto. Ótimo para comemorar." },
+    ],
+  }),
+  criarSite("confeitaria", {
+    slug: "confeitaria",
+    tipo: "exemplo",
+    nome: "Doce Flor Confeitaria",
+    chamada: "Café e confeitaria na Lagoa · Florianópolis",
+    onde: "na Lagoa da Conceição",
+    cidade: "Florianópolis",
+    bairro: "Lagoa da Conceição",
+    endereco: "Lagoa da Conceição, Florianópolis - SC",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,9", avaliacoes: 263 },
+    horarios: [
+      { dias: "Terça a sábado", horas: "8h às 19h" },
+      { dias: "Domingo", horas: "8h às 13h" },
+    ],
+    servicos: comPrecos("confeitaria", ["a partir de R$ 180", "R$ 190 o cento", "R$ 12", "R$ 16", "a partir de R$ 7", "a partir de R$ 149"]),
+    avaliacoes: [
+      { nome: "Luana S.", texto: "O bolo do aniversário da minha filha ficou lindo e delicioso." },
+      { nome: "Gustavo P.", texto: "Melhor croissant da ilha. Vou toda semana tomar café." },
+      { nome: "Renata M.", texto: "Encomendei os docinhos do casamento e todo mundo elogiou." },
+    ],
+  }),
+  criarSite("petshop", {
+    slug: "petshop",
+    tipo: "exemplo",
+    nome: "Patinhas Pet Spa",
+    artigo: "o",
+    chamada: "Pet shop no Cambuí · Campinas",
+    onde: "no Cambuí",
+    cidade: "Campinas",
+    bairro: "Cambuí",
+    endereco: "Cambuí, Campinas - SP",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,9", avaliacoes: 318 },
+    horarios: [
+      { dias: "Segunda a sexta", horas: "8h às 18h" },
+      { dias: "Sábado", horas: "8h às 14h" },
+    ],
+    servicos: comPrecos("petshop", ["a partir de R$ 55", "a partir de R$ 85", "R$ 35", "R$ 20", "R$ 15", undefined]),
+    avaliacoes: [
+      { nome: "Carla V.", texto: "O Thor volta cheiroso e tranquilo. Mandam fotos durante o banho!" },
+      { nome: "Henrique L.", texto: "O leva e traz salvou a minha rotina. Muito pontuais." },
+      { nome: "Bianca A.", texto: "Equipe carinhosa, a minha gata que odeia banho saiu calma." },
+    ],
+  }),
+  criarSite("odontologia", {
+    slug: "odontologia",
+    tipo: "exemplo",
+    nome: "Sorriso Prime Odontologia",
+    chamada: "Clínica odontológica no Setor Bueno · Goiânia",
+    onde: "no Setor Bueno",
+    cidade: "Goiânia",
+    bairro: "Setor Bueno",
+    endereco: "Setor Bueno, Goiânia - GO",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "5,0", avaliacoes: 207 },
+    horarios: [
+      { dias: "Segunda a sexta", horas: "8h às 19h" },
+      { dias: "Sábado", horas: "8h às 12h" },
+    ],
+    avaliacoes: [
+      { nome: "Paula C.", texto: "Tinha pavor de dentista e fui atendida com toda a paciência do mundo." },
+      { nome: "Rodrigo N.", texto: "Clareamento com resultado incrível e sem sensibilidade." },
+      { nome: "Simone T.", texto: "Clínica linda, pontual e explicaram tudo antes de começar." },
+    ],
+  }),
+  criarSite("academia", {
+    slug: "academia",
+    tipo: "exemplo",
+    nome: "Pulso Academia",
+    chamada: "Academia na Aldeota · Fortaleza",
+    onde: "na Aldeota",
+    cidade: "Fortaleza",
+    bairro: "Aldeota",
+    endereco: "Aldeota, Fortaleza - CE",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,8", avaliacoes: 529 },
+    horarios: [
+      { dias: "Segunda a sexta", horas: "5h às 23h" },
+      { dias: "Sábado", horas: "7h às 17h" },
+      { dias: "Domingo", horas: "8h às 13h" },
+    ],
+    servicos: comPrecos("academia", ["R$ 119/mês", "R$ 99/mês", "a partir de R$ 70", "R$ 89/mês", "R$ 60", "Grátis"]),
+    avaliacoes: [
+      { nome: "Thiago R.", texto: "Equipamentos novos e professor sempre por perto. Evoluí muito em 3 meses." },
+      { nome: "Larissa M.", texto: "As aulas de funcional são viciantes. Horário ótimo para quem trabalha." },
+      { nome: "Felipe D.", texto: "Fiz a aula experimental e fechei o plano anual no mesmo dia." },
+    ],
+  }),
+  // Advocacia: sem preços, sem depoimentos e sem nota, como pede o Código de Ética da OAB para publicidade.
+  criarSite("advocacia", {
+    slug: "advocacia",
+    tipo: "exemplo",
+    nome: "Moraes & Lima Advocacia",
+    artigo: "o",
+    chamada: "Escritório de advocacia na Asa Sul · Brasília",
+    onde: "na Asa Sul",
+    cidade: "Brasília",
+    bairro: "Asa Sul",
+    endereco: "Asa Sul, Brasília - DF",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    horarios: [{ dias: "Segunda a sexta", horas: "9h às 18h" }],
+  }),
+  criarSite("oficina", {
+    slug: "oficina",
+    tipo: "exemplo",
+    nome: "Torque Centro Automotivo",
+    artigo: "o",
+    chamada: "Oficina mecânica em Navegantes · Porto Alegre",
+    onde: "em Navegantes",
+    cidade: "Porto Alegre",
+    bairro: "Navegantes",
+    endereco: "Navegantes, Porto Alegre - RS",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,9", avaliacoes: 351 },
+    horarios: [
+      { dias: "Segunda a sexta", horas: "8h às 18h" },
+      { dias: "Sábado", horas: "8h às 12h" },
+    ],
+    avaliacoes: [
+      { nome: "Marcelo G.", texto: "Mandaram foto de cada peça antes de trocar. Honestidade rara." },
+      { nome: "Ana Paula S.", texto: "Orçamento justo e o carro ficou pronto no dia combinado." },
+      { nome: "Jorge F.", texto: "Resolveram um barulho que duas oficinas não acharam." },
+    ],
+  }),
+  criarSite("imobiliaria", {
+    slug: "imobiliaria",
+    tipo: "exemplo",
+    nome: "Morada Nova Imóveis",
+    chamada: "Imobiliária na Pituba · Salvador",
+    onde: "na Pituba",
+    cidade: "Salvador",
+    bairro: "Pituba",
+    endereco: "Pituba, Salvador - BA",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "4,8", avaliacoes: 142 },
+    horarios: [
+      { dias: "Segunda a sexta", horas: "8h às 18h" },
+      { dias: "Sábado", horas: "9h às 13h" },
+    ],
+    avaliacoes: [
+      { nome: "Daniela e Paulo", texto: "Encontramos o apartamento certo em duas semanas. Corretora atenciosa demais." },
+      { nome: "Cristiano M.", texto: "Vendi o meu imóvel rápido e com toda a papelada conferida." },
+      { nome: "Elaine R.", texto: "Alugar nunca foi tão simples. Tudo resolvido pelo WhatsApp." },
+    ],
+  }),
+  criarSite("contabilidade", {
+    slug: "contabilidade",
+    tipo: "exemplo",
+    nome: "Prisma Contabilidade",
+    chamada: "Escritório de contabilidade na Praia do Canto · Vitória",
+    onde: "na Praia do Canto",
+    cidade: "Vitória",
+    bairro: "Praia do Canto",
+    endereco: "Praia do Canto, Vitória - ES",
+    whatsapp: WHATSAPP_GABRIEL,
+    instagram: "souzzagabe",
+    google: { nota: "5,0", avaliacoes: 88 },
+    horarios: [{ dias: "Segunda a sexta", horas: "8h às 18h" }],
+    servicos: comPrecos("contabilidade", ["a partir de R$ 490", "a partir de R$ 349/mês", "R$ 89/mês", "a partir de R$ 180", undefined, "Sem custo"]),
+    avaliacoes: [
+      { nome: "Leandro P.", texto: "Troquei de contador e finalmente entendo os números da minha empresa." },
+      { nome: "Mirela K.", texto: "Abriram o meu CNPJ em poucos dias, tudo pelo WhatsApp." },
+      { nome: "Otávio C.", texto: "Respondem rápido e nunca mais paguei multa por atraso." },
+    ],
+  }),
 ];
+
+/** Serviços padrão do segmento com preços fictícios, na mesma ordem. Só para os exemplos. */
+function comPrecos(segmento: SegmentoId, precos: (string | undefined)[]) {
+  return SERVICOS[segmento].map((s, i) => (precos[i] ? { ...s, preco: precos[i] } : s));
+}
 
 export function exemploDoSegmento(segmento: SegmentoId) {
   return EXEMPLOS.find((s) => s.slug === segmento);

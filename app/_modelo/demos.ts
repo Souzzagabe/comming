@@ -29,6 +29,15 @@ const ROTULO: Record<SegmentoId, string> = {
   barbearia: "Barbearia",
   estetica: "Estética",
   salao: "Centro de beleza",
+  restaurante: "Restaurante",
+  confeitaria: "Confeitaria",
+  petshop: "Pet shop",
+  odontologia: "Odontologia",
+  academia: "Academia",
+  advocacia: "Advocacia",
+  oficina: "Oficina mecânica",
+  imobiliaria: "Imobiliária",
+  contabilidade: "Contabilidade",
 };
 
 const LEADS: Lead[] = [

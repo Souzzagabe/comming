@@ -9,7 +9,7 @@ import { SITE_URL } from "../seo";
 const URL = `${SITE_URL}/sites-para-negocios`;
 const TITULO = "Criação de sites para pequenas empresas | a partir de R$ 399, todo o Brasil";
 const DESCRICAO =
-  "Landing page por R$ 399, site institucional por R$ 499 e sistemas sob medida com orçamento online para barbearias, clínicas de estética, salões e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
+  "Landing page por R$ 399, site institucional por R$ 499 e sistemas sob medida com orçamento online para restaurantes, clínicas, barbearias, salões, pet shops, academias, oficinas e outros pequenos negócios de todo o Brasil, com atendimento online. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -24,6 +24,14 @@ export const metadata: Metadata = {
     "site para barbearia",
     "site para clínica de estética",
     "site para salão de beleza",
+    "site para restaurante",
+    "site para pet shop",
+    "site para dentista",
+    "site para academia",
+    "site para advogado",
+    "site para oficina mecânica",
+    "site para imobiliária",
+    "site para contabilidade",
     "site barato e profissional",
     "sistema de orçamento online",
     "sistema web sob medida",
@@ -156,8 +164,8 @@ const PERGUNTAS = [
     r: "Sim. Atendo negócios de todo o Brasil. Tudo é feito pelo WhatsApp e pela internet: você vê a prévia, manda as informações e aprova o site sem sair do seu negócio.",
   },
   {
-    p: "Atende só barbearia, estética e salão?",
-    r: "Não. Esses são os exemplos prontos, mas faço para qualquer pequeno negócio: restaurante, oficina, pet shop, consultório, loja e outros.",
+    p: "Atende só os segmentos dos exemplos?",
+    r: "Não. Os exemplos mostram alguns estilos, mas faço para qualquer pequeno negócio: loja, consultório, escola, estúdio, prestador de serviço e outros. O visual é pensado para o seu ramo.",
   },
 ];
 
@@ -237,9 +245,9 @@ export default function SitesParaNegociosPage() {
           <p className={rotulo}>Exemplos</p>
           <h2 className={h2}>Veja como pode ficar o seu</h2>
           <p className="mt-4 max-w-2xl text-[var(--color-muted)]">
-            Três sites de exemplo, de empresas fictícias. Clique para abrir e navegar como se fosse o seu cliente.
+            {EXEMPLOS.length} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
           </p>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {EXEMPLOS.map((s) => (
               <Link
                 key={s.slug}
@@ -252,7 +260,7 @@ export default function SitesParaNegociosPage() {
                     alt={s.fotos.hero.alt}
                     width={s.fotos.hero.largura}
                     height={s.fotos.hero.altura}
-                    sizes="(min-width: 768px) 24rem, 100vw"
+                    sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

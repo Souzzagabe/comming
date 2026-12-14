@@ -3,22 +3,39 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
   ArrowRight,
+  Briefcase,
+  CakeSlice,
+  Calculator,
   CalendarCheck,
+  Car,
+  ChefHat,
   Clock,
+  Coffee,
+  Dumbbell,
   ExternalLink,
   Heart,
+  HeartPulse,
+  House,
   Instagram,
+  KeyRound,
   Leaf,
   MapPin,
   MessageCircle,
+  PawPrint,
   Phone,
+  Scale,
   Scissors,
   ShieldCheck,
+  Smile,
   Sparkles,
   Star,
+  TrendingUp,
+  UtensilsCrossed,
+  Wrench,
+  Zap,
 } from "lucide-react";
-import { dmSans, oswald, playfair } from "./fontes";
-import { TEMAS } from "./segmentos";
+import { dmSans, grotesk, oswald, playfair } from "./fontes";
+import { TEMAS, TEXTOS } from "./segmentos";
 import { WHATSAPP_GABRIEL } from "./exemplos";
 import type { IconeId, SiteNegocio as Site } from "./tipos";
 import "./modelo.css";
@@ -33,7 +50,26 @@ const ICONES: Record<IconeId, typeof Star> = {
   coracao: Heart,
   relogio: Clock,
   brilho: Sparkles,
+  talheres: UtensilsCrossed,
+  chef: ChefHat,
+  cafe: Coffee,
+  bolo: CakeSlice,
+  pata: PawPrint,
+  sorriso: Smile,
+  saude: HeartPulse,
+  haltere: Dumbbell,
+  raio: Zap,
+  balanca: Scale,
+  pasta: Briefcase,
+  chave: Wrench,
+  carro: Car,
+  casa: House,
+  chaves: KeyRound,
+  calculadora: Calculator,
+  grafico: TrendingUp,
 };
+
+const FONTES = { oswald, playfair, grotesk };
 
 const wa = (numero: string, texto: string) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 
@@ -80,7 +116,8 @@ function Faixa({ site }: { site: Site }) {
 
 export default function SiteNegocio({ site }: { site: Site }) {
   const tema = TEMAS[site.segmento];
-  const fonteTitulo = tema.fonteTitulo === "oswald" ? oswald : playfair;
+  const textos = TEXTOS[site.segmento];
+  const fonteTitulo = FONTES[tema.fonteTitulo];
   const estilo = {
     "--sn-fundo": tema.fundo,
     "--sn-superficie": tema.superficie,
@@ -89,15 +126,15 @@ export default function SiteNegocio({ site }: { site: Site }) {
     "--sn-destaque": tema.destaque,
     "--sn-texto-destaque": tema.textoNoDestaque,
     "--sn-borda": tema.borda,
-    "--sn-font-titulo": `var(${tema.fonteTitulo === "oswald" ? "--sn-font-oswald" : "--sn-font-playfair"})`,
+    "--sn-font-titulo": `var(--sn-font-${tema.fonteTitulo})`,
     colorScheme: tema.escuro ? "dark" : "light",
   } as CSSProperties;
 
   const digitos = (site.telefone ?? "").replace(/\D/g, "");
   const tel = digitos ? `tel:+55${digitos}` : undefined;
-  const msgCliente = "Olá! Vi o site e quero agendar um horário.";
+  const msgCliente = textos.mensagem;
   const contato = site.whatsapp ? wa(site.whatsapp, msgCliente) : tel;
-  const rotuloContato = site.whatsapp ? "Agendar pelo WhatsApp" : "Ligar e agendar";
+  const rotuloContato = site.whatsapp ? textos.acaoLonga : textos.acaoTelefone;
   const IconeContato = site.whatsapp ? MessageCircle : Phone;
   const externo = site.whatsapp ? { target: "_blank", rel: "noopener noreferrer" } : {};
   const temPreco = site.servicos.some((s) => s.preco);
@@ -106,7 +143,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
     : undefined;
 
   const nav = [
-    ["#servicos", "Serviços"],
+    ["#servicos", textos.servicosRotulo],
     ["#sobre", "Sobre"],
     ["#galeria", "Fotos"],
     ["#contato", "Contato"],
@@ -134,7 +171,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
           {contato && (
             <a href={contato} {...externo} className="sn-botao sn-botao-cheio sn-botao-pequeno">
               <IconeContato size={16} aria-hidden="true" />
-              Agendar
+              {textos.acao}
             </a>
           )}
         </div>
@@ -159,7 +196,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
                   </a>
                 )}
                 <a href="#servicos" className="sn-botao sn-botao-linha">
-                  Ver serviços
+                  {textos.verServicos}
                 </a>
               </div>
               {site.google && (
@@ -218,8 +255,8 @@ export default function SiteNegocio({ site }: { site: Site }) {
         <section id="servicos" className="sn-secao">
           <div className="sn-wrap">
             <div className="sn-cabeca">
-              <span className="sn-chamada">Serviços</span>
-              <h2>O que fazemos por você</h2>
+              <span className="sn-chamada">{textos.servicosRotulo}</span>
+              <h2>{textos.servicosTitulo}</h2>
             </div>
             <div className="sn-servicos">
               {site.servicos.map((s) => (
@@ -289,7 +326,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
           <div className="sn-wrap">
             <div className="sn-cabeca">
               <span className="sn-chamada">Fotos</span>
-              <h2>Um pouco do nosso dia a dia</h2>
+              <h2>{textos.galeriaTitulo}</h2>
             </div>
             <div className={`sn-galeria ${site.fotos.galeria.length === 4 ? "sn-galeria-4" : ""}`}>
               {site.fotos.galeria.map((f) => (
@@ -313,7 +350,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
             <div className="sn-wrap">
               <div className="sn-cabeca">
                 <span className="sn-chamada">Avaliações</span>
-                <h2 id="sn-avaliacoes">Quem vem, volta</h2>
+                <h2 id="sn-avaliacoes">{textos.avaliacoesTitulo}</h2>
                 {site.tipo === "exemplo" && site.avaliacoes?.length ? <p>Depoimentos ilustrativos.</p> : null}
               </div>
               {site.avaliacoes?.length ? (
@@ -359,7 +396,7 @@ export default function SiteNegocio({ site }: { site: Site }) {
           <div className="sn-wrap">
             <div className="sn-cabeca">
               <span className="sn-chamada">Contato</span>
-              <h2>Venha nos visitar</h2>
+              <h2>{textos.contatoTitulo}</h2>
             </div>
             <div className="sn-contato">
               <div className="sn-infos">
@@ -448,12 +485,8 @@ export default function SiteNegocio({ site }: { site: Site }) {
         {contato && (
           <section className="sn-secao sn-secao-alt sn-final">
             <div className="sn-wrap">
-              <h2>Bora marcar o seu horário?</h2>
-              <p>
-                {site.whatsapp
-                  ? "Mande uma mensagem no WhatsApp e escolha o melhor dia para você."
-                  : "Ligue para a gente e escolha o melhor dia para você."}
-              </p>
+              <h2>{textos.finalTitulo}</h2>
+              <p>{site.whatsapp ? textos.finalWhatsapp : textos.finalTelefone}</p>
               <div className="sn-acoes">
                 <a href={contato} {...externo} className="sn-botao sn-botao-cheio">
                   <IconeContato size={18} aria-hidden="true" />

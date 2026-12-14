@@ -1,0 +1,62 @@
+# Fotos dos sites de exemplo
+
+As fotos de `public/modelos/<segmento>/` dos segmentos novos vêm do [Unsplash](https://unsplash.com), todas gratuitas (não Plus), sob a [Licença Unsplash](https://unsplash.com/license): uso comercial livre, sem exigência de crédito. Foram convertidas para WebP e recortadas.
+
+Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco marcadas como ilustrativas.
+
+| Segmento | Arquivo | Original |
+|---|---|---|
+| restaurante | hero.webp | https://images.unsplash.com/photo-1744776411221-702f2848b0b2 |
+| restaurante | cozinha.webp | https://images.unsplash.com/photo-1769955817432-641929f613f0 |
+| restaurante | salmao.webp | https://images.unsplash.com/photo-1467003909585-2f8a72700288 |
+| restaurante | molho.webp | https://images.unsplash.com/photo-1663530761401-15eefb544889 |
+| restaurante | finalizacao.webp | https://images.unsplash.com/photo-1775497950071-965cf9e20b2f |
+| restaurante | pratos.webp | https://images.unsplash.com/photo-1763376385238-ba0211a17505 |
+| confeitaria | hero.webp | https://images.unsplash.com/photo-1567880905822-56f8e06fe630 |
+| confeitaria | balcao.webp | https://images.unsplash.com/photo-1778940517341-2cc5c656598c |
+| confeitaria | croissants.webp | https://images.unsplash.com/photo-1623334044303-241021148842 |
+| confeitaria | bolo.webp | https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62 |
+| confeitaria | latte.webp | https://images.unsplash.com/photo-1541167760496-1628856ab772 |
+| confeitaria | festa.webp | https://images.unsplash.com/photo-1621303837174-89787a7d4729 |
+| petshop | hero.webp | https://images.unsplash.com/photo-1772437883387-8076cf660c65 |
+| petshop | tosa.webp | https://images.unsplash.com/photo-1719464454959-9cf304ef4774 |
+| petshop | toalha.webp | https://images.unsplash.com/photo-1611173622933-91942d394b04 |
+| petshop | banho.webp | https://images.unsplash.com/photo-1647002380358-fc70ed2f04e0 |
+| petshop | beagle.webp | https://images.unsplash.com/photo-1543466835-00a7907e9de1 |
+| petshop | correndo.webp | https://images.unsplash.com/photo-1534361960057-19889db9621e |
+| odontologia | hero.webp | https://images.unsplash.com/photo-1629909613654-28e377c37b09 |
+| odontologia | consulta.webp | https://images.unsplash.com/photo-1606811841689-23dfddce3e95 |
+| odontologia | sorriso.webp | https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2 |
+| odontologia | cadeira.webp | https://images.unsplash.com/photo-1598256989800-fe5f95da9787 |
+| odontologia | dentes.webp | https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed |
+| odontologia | espelho.webp | https://images.unsplash.com/photo-1698749778813-ad5f2814e50f |
+| academia | hero.webp | https://images.unsplash.com/photo-1623874514711-0f321325f318 |
+| academia | treinador.webp | https://images.unsplash.com/photo-1758875569414-120ebc62ada3 |
+| academia | levantamento.webp | https://images.unsplash.com/photo-1517836357463-d25dfeac3438 |
+| academia | acompanhamento.webp | https://images.unsplash.com/photo-1758875569256-f37c438cac65 |
+| academia | salto.webp | https://images.unsplash.com/photo-1536922246289-88c42f957773 |
+| academia | halteres.webp | https://images.unsplash.com/photo-1534438327276-14e5300c3a48 |
+| advocacia | hero.webp | https://images.unsplash.com/photo-1779700210487-a01758a3c55a |
+| advocacia | reuniao.webp | https://images.unsplash.com/photo-1758518729912-bf3a84c400e0 |
+| advocacia | justica.webp | https://images.unsplash.com/photo-1589829545856-d10d557cf95f |
+| advocacia | livros.webp | https://images.unsplash.com/photo-1423592707957-3b212afa6733 |
+| advocacia | assinatura.webp | https://images.unsplash.com/photo-1450101499163-c8848c66ca85 |
+| advocacia | sala.webp | https://images.unsplash.com/photo-1431540015161-0bf868a2d407 |
+| oficina | hero.webp | https://images.unsplash.com/photo-1727893119356-1702fe921cf9 |
+| oficina | mecanico.webp | https://images.unsplash.com/photo-1615906655593-ad0386982a0f |
+| oficina | pneu.webp | https://images.unsplash.com/photo-1645445522156-9ac06bc7a767 |
+| oficina | chave.webp | https://images.unsplash.com/photo-1775590766345-c117265f0c1b |
+| oficina | elevador.webp | https://images.unsplash.com/photo-1643700973089-baa86a1ab9ee |
+| oficina | motor.webp | https://images.unsplash.com/photo-1486262715619-67b85e0b08d3 |
+| imobiliaria | hero.webp | https://images.unsplash.com/photo-1748063578185-3d68121b11ff |
+| imobiliaria | chaves.webp | https://images.unsplash.com/photo-1741156386380-0236c72eb6f9 |
+| imobiliaria | piscina.webp | https://images.unsplash.com/photo-1613490493576-7fde63acd811 |
+| imobiliaria | sala.webp | https://images.unsplash.com/photo-1757524503555-b62633f47670 |
+| imobiliaria | living.webp | https://images.unsplash.com/photo-1583847268964-b28dc8f51f92 |
+| imobiliaria | fachada.webp | https://images.unsplash.com/photo-1580587771525-78b9dba3b914 |
+| contabilidade | hero.webp | https://images.unsplash.com/photo-1765371512336-99c2b1c6975f |
+| contabilidade | equipe.webp | https://images.unsplash.com/photo-1758691737082-abb40e6e3d05 |
+| contabilidade | analise.webp | https://images.unsplash.com/photo-1454165804606-c3d57bc86b40 |
+| contabilidade | calculadora.webp | https://images.unsplash.com/photo-1626266061368-46a8f578ddd6 |
+| contabilidade | relatorio.webp | https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd |
+| contabilidade | painel.webp | https://images.unsplash.com/photo-1460925895917-afdab827c52f |
