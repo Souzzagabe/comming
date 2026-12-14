@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import { ArrowRight, BookOpen, Globe, Layout, Link2, Server, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { useI18n } from "@/app/contexts/i18n-context";
 import StoneField from "./StoneField";
 
@@ -209,7 +210,7 @@ export default function Services() {
         </article>
 
         <div
-          className="services-reveal mt-10 flex justify-center sm:mt-14"
+          className="services-reveal mt-10 flex flex-wrap justify-center gap-3 sm:mt-14"
           style={vars({ "--i": 8 })}
         >
           <a
@@ -223,6 +224,17 @@ export default function Services() {
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </a>
+          <Link
+            href="/sites-para-negocios"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-black px-7 py-3 text-sm font-bold text-black transition-colors hover:bg-black hover:text-[var(--color-primary)]"
+          >
+            {isPt ? "Sites para negócios a partir de R$ 300" : "Small business websites from R$ 300"}
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
       </div>
     </section>

@@ -70,6 +70,11 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/sites-para-negocios" className={LINK}>
+                  {isPt ? "Sites para negócios" : "Small business websites"}
+                </Link>
+              </li>
             </ul>
           </nav>
 

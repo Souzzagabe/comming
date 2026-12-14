@@ -1,0 +1,407 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import { EXEMPLOS, WHATSAPP_GABRIEL } from "../_modelo/exemplos";
+import { NOME_SEGMENTO } from "../_modelo/segmentos";
+import { SITE_URL } from "../seo";
+
+const URL = `${SITE_URL}/sites-para-negocios`;
+const TITULO = "Criação de sites para pequenas empresas em Porto Alegre | a partir de R$ 300";
+const DESCRICAO =
+  "Landing page por R$ 300 e site institucional por R$ 400 para barbearias, clínicas de estética, salões e outros pequenos negócios de Porto Alegre. Pronto em poucos dias, com WhatsApp, mapa e avaliações do Google.";
+
+export const metadata: Metadata = {
+  title: TITULO,
+  description: DESCRICAO,
+  alternates: { canonical: URL },
+  keywords: [
+    "criação de sites Porto Alegre",
+    "site para pequenas empresas",
+    "landing page Porto Alegre",
+    "site para barbearia",
+    "site para clínica de estética",
+    "site para salão de beleza",
+    "site barato e profissional",
+  ],
+  openGraph: {
+    title: TITULO,
+    description: DESCRICAO,
+    url: URL,
+    siteName: "Souzzagabe",
+    type: "website",
+    locale: "pt_BR",
+  },
+  twitter: { card: "summary_large_image", title: TITULO, description: DESCRICAO },
+};
+
+const wa = (texto: string) => `https://wa.me/${WHATSAPP_GABRIEL}?text=${encodeURIComponent(texto)}`;
+const WA_GERAL = wa("Olá, Gabriel! Vi a página de sites para negócios e quero um site para a minha empresa.");
+
+const PACOTES = [
+  {
+    nome: "Página Pronta",
+    tipo: "Landing page",
+    preco: "R$ 300",
+    nota: "pagamento único",
+    destaque: false,
+    itens: [
+      "1 página com tudo o que o cliente procura",
+      "Serviços, fotos, avaliações, mapa e horários",
+      "Botão direto para o seu WhatsApp",
+      "Rápida e bonita no celular",
+      "Pronta em até 3 dias úteis",
+      "1 rodada de ajustes",
+    ],
+  },
+  {
+    nome: "Site Completo",
+    tipo: "Site institucional",
+    preco: "R$ 400",
+    nota: "pagamento único",
+    destaque: true,
+    itens: [
+      "Até 4 páginas (início, serviços, sobre e contato)",
+      "Formulário de contato que chega no seu e-mail",
+      "Galeria de fotos maior",
+      "Botão de WhatsApp, mapa e avaliações",
+      "Pronto em até 5 dias úteis",
+      "2 rodadas de ajustes",
+    ],
+  },
+  {
+    nome: "Site no Ar",
+    tipo: "Manutenção (opcional)",
+    preco: "R$ 49",
+    nota: "por mês, cancele quando quiser",
+    destaque: false,
+    itens: [
+      "Hospedagem rápida inclusa",
+      "Cadeado de segurança (https)",
+      "Até 2 alterações por mês",
+      "Suporte pelo WhatsApp",
+      "Sem fidelidade",
+    ],
+  },
+];
+
+const INCLUSO = [
+  "Funciona bem no celular, no tablet e no computador",
+  "Carrega rápido, mesmo no 4G",
+  "Preparado para o Google: título, descrição e dados do negócio",
+  "Mapa com o seu endereço e botão para traçar a rota",
+  "Link do Instagram e avaliações do Google",
+  "Seu domínio próprio (.com.br), no seu nome",
+];
+
+const PASSOS = [
+  {
+    titulo: "Você vê uma prévia grátis",
+    texto: "Monto uma prévia com o nome e o estilo do seu negócio. Se não gostar, não paga nada.",
+  },
+  {
+    titulo: "Você manda fotos e informações",
+    texto: "Serviços, preços, horários e as fotos que quiser (pode ser do Instagram). Eu cuido dos textos.",
+  },
+  {
+    titulo: "Seu site entra no ar",
+    texto: "Em poucos dias, com o seu domínio. Você ajusta o que quiser antes de publicar.",
+  },
+];
+
+const PERGUNTAS = [
+  {
+    p: "Preciso pagar mensalidade?",
+    r: "Não. A mensalidade de R$ 49 é opcional: inclui hospedagem, cadeado de segurança e alterações. Sem ela, você recebe os arquivos do site e hospeda onde preferir.",
+  },
+  {
+    p: "O domínio (www.seunegocio.com.br) fica no meu nome?",
+    r: "Sim. Você registra no Registro.br, no seu nome ou da sua empresa, por cerca de R$ 40 por ano. Eu te ajudo no passo a passo.",
+  },
+  {
+    p: "Em quanto tempo fica pronto?",
+    r: "A landing page fica pronta em até 3 dias úteis e o site institucional em até 5, contando a partir do dia em que recebo as fotos e as informações.",
+  },
+  {
+    p: "Não tenho fotos boas. E agora?",
+    r: "Posso usar as fotos do seu Instagram ou do Google, com a sua autorização, ou fotos de banco de imagens de uso livre até você ter as suas.",
+  },
+  {
+    p: "Como é o pagamento?",
+    r: "Por Pix: 50% para começar e 50% na entrega, antes de o site ir para o ar.",
+  },
+  {
+    p: "Atende só barbearia, estética e salão?",
+    r: "Não. Esses são os exemplos prontos, mas faço para qualquer pequeno negócio: restaurante, oficina, pet shop, consultório, loja e outros.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Criação de sites para pequenas empresas",
+  serviceType: "Criação de sites",
+  url: URL,
+  description: DESCRICAO,
+  areaServed: [
+    { "@type": "City", name: "Porto Alegre" },
+    { "@type": "Country", name: "Brasil" },
+  ],
+  provider: { "@type": "Person", name: "Gabriel de Souza", url: SITE_URL },
+  offers: [
+    { "@type": "Offer", name: "Landing page", price: "300", priceCurrency: "BRL" },
+    { "@type": "Offer", name: "Site institucional", price: "400", priceCurrency: "BRL" },
+    {
+      "@type": "Offer",
+      name: "Manutenção mensal",
+      priceSpecification: { "@type": "UnitPriceSpecification", price: "49", priceCurrency: "BRL", unitCode: "MON" },
+    },
+  ],
+};
+
+const botaoAmarelo =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-bold text-black transition-[background-color,transform] hover:bg-[var(--color-primary-light)] active:scale-[0.98]";
+const botaoLinha =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-foreground)] transition-colors hover:border-[var(--color-primary)]";
+const rotulo = "text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-primary)]";
+const h2 = "heading-flat mt-3 text-3xl font-bold tracking-tight sm:text-4xl";
+
+export default function SitesParaNegociosPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-black/85 backdrop-blur">
+        <div className="mx-auto flex min-h-16 w-[min(72rem,100%-2.5rem)] items-center justify-between gap-4">
+          <Link href="/" className="text-2xl font-bold tracking-[-0.09em]">
+            souzzagabe<span className="text-[var(--color-primary)]">.</span>
+          </Link>
+          <a href={WA_GERAL} target="_blank" rel="noopener noreferrer" className={`${botaoAmarelo} min-h-10 px-4`}>
+            <MessageCircle size={16} aria-hidden="true" />
+            Pedir orçamento
+          </a>
+        </div>
+      </header>
+
+      <main className="mx-auto w-[min(72rem,100%-2.5rem)]">
+        {/* topo */}
+        <section className="py-16 sm:py-24">
+          <p className={rotulo}>Porto Alegre · sites a partir de R$ 300</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Sites para pequenos negócios de Porto Alegre
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-[var(--color-muted)]">
+            Seu cliente procura no Google e no Instagram antes de marcar. Um site bonito, rápido e com o botão do
+            WhatsApp faz ele escolher você. Pronto em poucos dias, por um preço que cabe no bolso.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={WA_GERAL} target="_blank" rel="noopener noreferrer" className={botaoAmarelo}>
+              <MessageCircle size={18} aria-hidden="true" />
+              Quero uma prévia grátis
+            </a>
+            <a href="#exemplos" className={botaoLinha}>
+              Ver exemplos
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+
+        {/* exemplos */}
+        <section id="exemplos" className="scroll-mt-20 border-t border-[var(--color-border)] py-16 sm:py-20">
+          <p className={rotulo}>Exemplos</p>
+          <h2 className={h2}>Veja como pode ficar o seu</h2>
+          <p className="mt-4 max-w-2xl text-[var(--color-muted)]">
+            Três sites de exemplo, de empresas fictícias. Clique para abrir e navegar como se fosse o seu cliente.
+          </p>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {EXEMPLOS.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/exemplos/${s.slug}`}
+                className="group overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={s.fotos.hero.src}
+                    alt={s.fotos.hero.alt}
+                    width={s.fotos.hero.largura}
+                    height={s.fotos.hero.altura}
+                    sizes="(min-width: 768px) 24rem, 100vw"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 p-5">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                      {NOME_SEGMENTO[s.segmento]}
+                    </p>
+                    <p className="mt-1 text-lg font-semibold">{s.nome}</p>
+                  </div>
+                  <ArrowRight
+                    size={20}
+                    aria-hidden="true"
+                    className="text-[var(--color-primary)] transition-transform group-hover:translate-x-1"
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* pacotes */}
+        <section id="precos" className="scroll-mt-20 border-t border-[var(--color-border)] py-16 sm:py-20">
+          <p className={rotulo}>Preços</p>
+          <h2 className={h2}>Preço fechado, sem surpresa</h2>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {PACOTES.map((p) => (
+              <div
+                key={p.nome}
+                className={`flex flex-col rounded-3xl border p-7 ${
+                  p.destaque
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/[0.06]"
+                    : "border-[var(--color-border)] bg-[var(--color-surface)]"
+                }`}
+              >
+                <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{p.tipo}</p>
+                <h3 className="mt-1 text-xl font-bold">{p.nome}</h3>
+                <p className="mt-5 text-4xl font-bold tracking-tight">
+                  {p.preco}
+                  <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">{p.nota}</span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-3 text-sm">
+                  {p.itens.map((i) => (
+                    <li key={i} className="flex gap-2.5">
+                      <Check size={18} aria-hidden="true" className="mt-0.5 flex-none text-[var(--color-primary)]" />
+                      {i}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={wa(`Olá, Gabriel! Tenho interesse no pacote ${p.nome} (${p.preco}).`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-8 ${p.destaque ? botaoAmarelo : botaoLinha}`}
+                >
+                  Quero este
+                </a>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-[var(--color-muted)]">
+            Domínio .com.br à parte: cerca de R$ 40 por ano, pago direto no Registro.br, no seu nome. Pagamento por
+            Pix, 50% para começar e 50% na entrega.
+          </p>
+        </section>
+
+        {/* incluso */}
+        <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
+          <div className="grid gap-10 lg:grid-cols-2">
+            <div>
+              <p className={rotulo}>Em todo site</p>
+              <h2 className={h2}>O que vem incluído</h2>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {INCLUSO.map((i) => (
+                <li key={i} className="flex gap-3 rounded-2xl border border-[var(--color-border)] p-4 text-sm">
+                  <Check size={18} aria-hidden="true" className="mt-0.5 flex-none text-[var(--color-primary)]" />
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* como funciona */}
+        <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
+          <p className={rotulo}>Como funciona</p>
+          <h2 className={h2}>Simples, em 3 passos</h2>
+          <ol className="mt-10 grid gap-5 md:grid-cols-3">
+            {PASSOS.map((p, i) => (
+              <li key={p.titulo} className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-primary)] font-bold text-black">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 text-lg font-bold">{p.titulo}</h3>
+                <p className="mt-2 text-sm text-[var(--color-muted)]">{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* perguntas */}
+        <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
+          <p className={rotulo}>Dúvidas</p>
+          <h2 className={h2}>Perguntas frequentes</h2>
+          <div className="mt-10 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {PERGUNTAS.map((q) => (
+              <details key={q.p} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                  {q.p}
+                  <span
+                    aria-hidden="true"
+                    className="text-2xl leading-none text-[var(--color-primary)] transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-sm text-[var(--color-muted)]">{q.r}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* quem faz + cta */}
+        <section className="border-t border-[var(--color-border)] py-16 sm:py-20">
+          <div className="grid items-center gap-10 rounded-3xl bg-[var(--color-primary)] p-8 text-black sm:p-12 lg:grid-cols-[auto_1fr]">
+            <Image
+              src="/fotosite.png"
+              alt="Gabriel de Souza"
+              width={160}
+              height={160}
+              className="h-32 w-32 rounded-full object-cover ring-4 ring-black/10"
+            />
+            <div>
+              <h2 className="heading-flat text-3xl font-bold tracking-tight sm:text-4xl">
+                Quem faz o seu site: Gabriel de Souza
+              </h2>
+              <p className="mt-3 max-w-2xl">
+                Desenvolvedor full stack em Porto Alegre, Lead Full Stack na Rezervo e fundador da GSEC. Você fala
+                direto comigo, do primeiro contato até o site no ar.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={WA_GERAL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-[var(--color-primary)] transition-transform active:scale-[0.98]"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  Chamar no WhatsApp
+                </a>
+                <Link
+                  href="/"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-black/30 px-6 py-3 text-sm font-semibold"
+                >
+                  Ver meu portfólio
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[var(--color-border)]">
+        <div className="mx-auto flex w-[min(72rem,100%-2.5rem)] flex-wrap items-center justify-between gap-4 py-8 text-sm text-[var(--color-muted)]">
+          <Link href="/" className="inline-flex items-center gap-2 hover:text-[var(--color-primary)]">
+            <ArrowLeft size={16} aria-hidden="true" />
+            souzzagabe.com.br
+          </Link>
+          <span>© {new Date().getFullYear()} Gabriel de Souza · Porto Alegre</span>
+          <Link href="/politica-de-cookies" className="hover:text-[var(--color-primary)]">
+            Política de cookies
+          </Link>
+        </div>
+      </footer>
+    </>
+  );
+}

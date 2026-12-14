@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/api/admin/:path*", headers: privateHeaders },
+      // Prévias privadas para empresas reais: fora do Google, só por link.
+      { source: "/demo/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // Sites de exemplo (empresas fictícias): não devem aparecer no Google como se fossem negócios.
+      { source: "/exemplos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
     ];
   },
 };

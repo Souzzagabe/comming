@@ -1,0 +1,66 @@
+/**
+ * Modelo-base dos sites de negócio (landing pages de R$ 300 e sites institucionais de R$ 400).
+ *
+ * Cada site é só um objeto `SiteNegocio`: nome, contatos, serviços e fotos. O visual vem do
+ * segmento (ver segmentos.ts). Para um cliente novo: copie um exemplo, troque os dados e pronto.
+ */
+
+export type SegmentoId = "barbearia" | "estetica" | "salao";
+
+/** "exemplo" = empresa fictícia na vitrine; "demo" = prévia privada para uma empresa real; "cliente" = site vendido. */
+export type TipoSite = "exemplo" | "demo" | "cliente";
+
+export type IconeId =
+  | "calendario"
+  | "estrela"
+  | "tesoura"
+  | "mapa"
+  | "folha"
+  | "escudo"
+  | "coracao"
+  | "relogio"
+  | "brilho";
+
+export type Servico = {
+  nome: string;
+  descricao: string;
+  /** Sem preço, o site mostra "Consulte". */
+  preco?: string;
+  duracao?: string;
+};
+
+export type Diferencial = { titulo: string; texto: string; icone: IconeId };
+
+export type Avaliacao = { nome: string; texto: string };
+
+export type Foto = { src: string; alt: string; largura: number; altura: number };
+
+export type Horario = { dias: string; horas: string };
+
+export type SiteNegocio = {
+  slug: string;
+  segmento: SegmentoId;
+  tipo: TipoSite;
+  nome: string;
+  /** Rótulo curto acima do título, ex.: "Barbearia no Santana · Porto Alegre". */
+  chamada: string;
+  titulo: string;
+  subtitulo: string;
+  bairro?: string;
+  cidade: string;
+  endereco?: string;
+  /** Telefone para mostrar, ex.: "(51) 98478-7032". */
+  telefone?: string;
+  /** Só dígitos com DDI, ex.: "5551984787032". Sem ele, os botões ligam para o telefone. */
+  whatsapp?: string;
+  /** Sem o @. */
+  instagram?: string;
+  google?: { nota: string; avaliacoes: number; url?: string };
+  horarios?: Horario[];
+  sobre: { titulo: string; paragrafos: string[] };
+  diferenciais: Diferencial[];
+  servicos: Servico[];
+  /** Só em exemplos (fictícios, marcados) ou depoimentos reais autorizados pelo cliente. */
+  avaliacoes?: Avaliacao[];
+  fotos: { hero: Foto; sobre: Foto; galeria: Foto[] };
+};
