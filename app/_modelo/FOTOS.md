@@ -84,5 +84,21 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 | premium-bar | cobertura.webp | https://images.unsplash.com/photo-1621275471769-e6aa344546d5 |
 | premium-bar | balcao.webp | https://images.unsplash.com/photo-1772381617906-507db21eba68 |
 | premium-bar | brinde.webp | https://images.unsplash.com/photo-1499186024912-c374ac2e9cb2 |
+| tattoo | olho.webp | https://images.unsplash.com/photo-1775135436883-56af5c10a476 |
+| tattoo | leao.webp | https://images.unsplash.com/photo-1522687533888-1078974f88ec |
+| tattoo | anjo.webp | https://images.unsplash.com/photo-1540174053853-1cc5d1fa8814 |
+| tattoo | david.webp | https://images.unsplash.com/photo-1585745422697-1b42b98aac14 |
+| tattoo | olhos.webp | https://images.unsplash.com/photo-1706433758051-73c10d1157ca |
+| tattoo | costas.webp | https://images.unsplash.com/photo-1759247943094-38c725526a5d |
+| tattoo | rosto.webp | https://images.unsplash.com/photo-1704345911815-5d9aa04aeb80 |
+| tattoo | escrita.webp | https://images.unsplash.com/photo-1570168983832-8989dae1522e |
+| tattoo | floral.webp | https://images.unsplash.com/photo-1562379825-415aea84ebcf |
+| tattoo | desenho.webp | https://images.unsplash.com/photo-1537209383625-19584677a4d3 |
+| tattoo | caveira.webp | https://images.unsplash.com/photo-1539814858141-928517f6afd3 |
+| tattoo | sessao.webp | https://images.unsplash.com/photo-1552627019-947c3789ffb5 |
+| tattoo | maquina.webp | https://images.unsplash.com/photo-1775134061522-c41e0bf5512f |
+| tattoo | estencil.webp | https://images.unsplash.com/photo-1704345911717-b9c422bf6ef0 |
 
 `premium-bar/vitoria-logo.webp` não é foto do Unsplash: é o logo público do próprio Boteco Vitória, recortado do fundo, usado só na prévia privada `/demo/boteco-vitoria-r8nq` (noindex) para apresentar o site ao bar. Não usar em exemplos públicos.
+
+`tattoo/olho-esboco.webp` não é foto separada: é o `tattoo/olho.webp` transformado em efeito de lápis por script, para o comparador "esboço x pele" da prévia privada `/demo/eduardo-pedde-t7kx`.
