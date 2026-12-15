@@ -48,7 +48,27 @@ export default function SiteTattoo({ d }: { d: TattooDados }) {
   return (
     <div className={`tt ${display.variable} ${serifa.variable} ${texto.variable} ${mono.variable}`}>
       <EfeitosTattoo />
-      <span className="tt-cursor" aria-hidden="true" />
+      <span className="tt-cursor" aria-hidden="true">
+        <span className="tt-caneta">
+          <svg viewBox="0 -16 24 116" width="24" height="116">
+            <defs>
+              <linearGradient id="tt-caneta-corpo" x1="0" x2="1">
+                <stop offset="0" stopColor="#fbf7ef" />
+                <stop offset="0.35" stopColor="#d9d2c4" />
+                <stop offset="1" stopColor="#8a8478" />
+              </linearGradient>
+            </defs>
+            <path d="M12 -1 C12 -8 17 -11 21 -16" fill="none" stroke="#ece6da" strokeOpacity="0.5" strokeWidth="1.6" strokeLinecap="round" />
+            <rect x="8" y="-2" width="8" height="5" rx="1.5" fill="#2a2a2a" stroke="#ece6da" strokeOpacity="0.5" />
+            <rect x="4.5" y="2" width="15" height="46" rx="6" fill="url(#tt-caneta-corpo)" stroke="#0a0a0a" strokeOpacity="0.5" />
+            <rect x="5" y="39" width="14" height="3" fill="#d9ff3d" />
+            <rect x="6" y="48" width="12" height="22" rx="2.5" fill="#151515" stroke="#ece6da" strokeOpacity="0.45" />
+            <path d="M6.6 53h10.8M6.6 57h10.8M6.6 61h10.8M6.6 65h10.8" stroke="#ece6da" strokeOpacity="0.28" strokeWidth="0.8" />
+            <path d="M7 70h10l-3.6 15h-2.8z" fill="#d9ff3d" fillOpacity="0.85" />
+            <path d="M12 85v15" stroke="#d8d8d8" strokeWidth="1.2" strokeLinecap="round" />
+          </svg>
+        </span>
+      </span>
       <div className="tt-grao" aria-hidden="true" />
 
       <header className="tt-topo">

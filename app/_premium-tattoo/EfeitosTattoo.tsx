@@ -100,7 +100,8 @@ export default function EfeitosTattoo() {
       });
     }
 
-    /* cursor de agulha */
+    /* cursor de máquina de tatuagem (caneta): zumbe sobre o que é clicável
+       e deixa um ponto de tinta a cada clique */
     const cursor = raiz.querySelector<HTMLElement>(".tt-cursor");
     if (cursor && fino && !calmo) {
       raiz.setAttribute("data-cursor", "");
@@ -108,16 +109,31 @@ export default function EfeitosTattoo() {
       const mover = (e: PointerEvent) => {
         cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
         cursor.removeAttribute("data-fora");
-        const alvo = e.target instanceof Element ? e.target.closest("a, button, input, textarea, [role=tab]") : null;
+        const alvo = e.target instanceof Element ? e.target.closest("a, button, input, textarea, label, [role=tab]") : null;
         cursor.toggleAttribute("data-alvo", Boolean(alvo));
       };
+      const apertar = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        cursor.setAttribute("data-aperta", "");
+        const tinta = document.createElement("span");
+        tinta.className = "tt-tinta";
+        tinta.style.left = `${e.clientX}px`;
+        tinta.style.top = `${e.clientY}px`;
+        window.setTimeout(() => tinta.remove(), 1000);
+        raiz.appendChild(tinta);
+      };
+      const soltar = () => cursor.removeAttribute("data-aperta");
       const sair = () => cursor.toggleAttribute("data-fora", true);
       const entrar = () => cursor.toggleAttribute("data-fora", false);
       window.addEventListener("pointermove", mover, { passive: true });
+      window.addEventListener("pointerdown", apertar, { passive: true });
+      window.addEventListener("pointerup", soltar, { passive: true });
       document.addEventListener("pointerleave", sair);
       document.addEventListener("pointerenter", entrar);
       limpar.push(() => {
         window.removeEventListener("pointermove", mover);
+        window.removeEventListener("pointerdown", apertar);
+        window.removeEventListener("pointerup", soltar);
         document.removeEventListener("pointerleave", sair);
         document.removeEventListener("pointerenter", entrar);
         raiz.removeAttribute("data-cursor");
