@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Lock } from "lucide-react";
 import { useState } from "react";
 import type { Modelo } from "./dados";
 
@@ -33,11 +34,14 @@ export default function Modelos({ modelos }: { modelos: Modelo[] }) {
             key={m.img}
             src={m.img}
             alt={`Prévia do modelo ${m.nome}, com dados de exemplo`}
-            width={1125}
-            height={1591}
+            width={640}
+            height={905}
             sizes="(min-width: 960px) 520px, 90vw"
             className="cv-folha-img"
           />
+          <span className="cv-cadeado">
+            <Lock size={16} aria-hidden="true" /> Modelo completo e editável no kit
+          </span>
         </div>
         <figcaption>
           <strong>{`${m.nome}:`}</strong> {m.destaque}

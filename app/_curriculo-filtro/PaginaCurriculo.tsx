@@ -8,19 +8,19 @@ import {
   ClipboardPaste,
   Download,
   FileText,
+  Gift,
   GraduationCap,
   ListChecks,
   MessagesSquare,
   Repeat,
   ScanLine,
-  ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
 import CopiarPrompt from "./CopiarPrompt";
 import LeituraRobo from "./LeituraRobo";
 import Modelos from "./Modelos";
-import { CHECKOUT_URL, FAQ, MODELOS, PRECO, PROMPT_GRATIS } from "./dados";
+import { CHECKOUT_URL, FAQ, MODELOS, PRECO, PRECO_DE, PROMPT_GRATIS } from "./dados";
 import "./curriculo.css";
 
 /** Página de vendas do produto low ticket "Currículo que Passa no Filtro". Prévia privada em /demo. */
@@ -154,7 +154,7 @@ export default function PaginaCurriculo() {
                 <Check size={16} aria-hidden="true" /> Acesso na hora, por e-mail
               </li>
               <li>
-                <Check size={16} aria-hidden="true" /> 7 dias para pedir o dinheiro de volta
+                <Check size={16} aria-hidden="true" /> Bônus: Kit Entrevista
               </li>
             </ul>
           </div>
@@ -162,10 +162,10 @@ export default function PaginaCurriculo() {
           <div className="cv-hero-visual" aria-hidden="true">
             <div className="cv-hero-folha">
               <Image
-                src="/modelos/curriculo/modelo-2.png"
+                src="/modelos/curriculo/previa-modelo-2.png"
                 alt=""
-                width={1125}
-                height={1591}
+                width={640}
+                height={905}
                 priority
                 sizes="(min-width: 960px) 420px, 80vw"
                 className="cv-folha-img"
@@ -271,10 +271,10 @@ export default function PaginaCurriculo() {
             </div>
             <div className="cv-bonus-folha" aria-hidden="true">
               <Image
-                src="/modelos/curriculo/kit-entrevista.png"
+                src="/modelos/curriculo/previa-kit-entrevista.png"
                 alt=""
-                width={1125}
-                height={1591}
+                width={640}
+                height={905}
                 sizes="(min-width: 960px) 340px, 70vw"
                 className="cv-folha-img"
               />
@@ -403,11 +403,17 @@ export default function PaginaCurriculo() {
             </div>
             <div className="cv-preco">
               <p className="cv-preco-rot">Pagamento único</p>
+              <p className="cv-preco-de">
+                De <s>R$ {PRECO_DE}</s> por
+              </p>
               <p className="cv-preco-valor">
                 <small>R$</small>
                 {PRECO}
               </p>
               <p className="cv-preco-sub">Pix ou cartão · sem mensalidade</p>
+              <p className="cv-preco-bonus">
+                <Gift size={18} aria-hidden="true" /> + Bônus Kit Entrevista incluso
+              </p>
               {CHECKOUT_URL ? (
                 <BotaoCompra grande />
               ) : (
@@ -420,10 +426,6 @@ export default function PaginaCurriculo() {
                   </p>
                 </>
               )}
-              <p className="cv-garantia">
-                <ShieldCheck size={18} aria-hidden="true" /> 7 dias para pedir o dinheiro de volta,
-                sem perguntas.
-              </p>
             </div>
           </div>
         </section>

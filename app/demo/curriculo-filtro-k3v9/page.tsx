@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: "Currículo que Passa no Filtro",
     type: "website",
     locale: "pt_BR",
-    images: [{ url: "/modelos/curriculo/modelo-2.png", width: 1125, height: 1591 }],
+    images: [{ url: "/modelos/curriculo/previa-modelo-2.png", width: 640, height: 905 }],
   },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRICAO },
 };
