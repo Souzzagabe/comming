@@ -70,7 +70,7 @@ export default function Services() {
       id="servicos"
       ref={sectionRef}
       aria-labelledby="servicos-title"
-      className="services-section relative isolate scroll-reveal overflow-hidden bg-[var(--color-primary)] py-16 text-black sm:py-20 md:py-32"
+      className="services-section relative isolate overflow-hidden bg-[var(--color-primary)] py-16 text-black sm:py-20 md:py-32"
     >
       {["one", "two", "three", "four"].map((name) => (
         <div

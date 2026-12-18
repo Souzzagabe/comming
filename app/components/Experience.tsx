@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import { ArrowRight, Briefcase, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
+import { scrollToY } from "./motion/bridge";
 
 type Lang = "pt" | "en";
 type Text = Record<Lang, string>;
@@ -186,10 +187,6 @@ function trackPointer(event: PointerEvent<HTMLElement>) {
   el.style.setProperty("--my", `${event.clientY - rect.top}px`);
 }
 
-/** Mesma condição do CSS para o modo "trilho horizontal" (telas largas e altas o bastante). */
-const PIN_QUERY =
-  "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
-
 export default function Experience() {
   const { locale } = useI18n();
   const lang: Lang = locale === "pt" ? "pt" : "en";
@@ -199,32 +196,17 @@ export default function Experience() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   /*
-   * Momento 3: em telas largas a seção fica parada e a experiência corre na horizontal
-   * enquanto a pessoa rola na vertical. O movimento é 100% CSS (view-timeline); o JS só
-   * mede quanto o trilho precisa andar (--exp-shift) quando o tamanho muda, e leva a
-   * rolagem até o cartão que recebe foco pelo teclado.
+   * Em telas largas a seção fica parada e a experiência corre na horizontal enquanto a
+   * pessoa rola na vertical. Quem liga o modo (data-pin="on"), mede o trilho e move tudo é
+   * o módulo de movimento (motion/engine.ts). Aqui fica só o teclado: ao focar um link
+   * dentro de um cartão, a rolagem vai até o cartão ficar no centro.
    */
   useEffect(() => {
     const section = sectionRef.current;
     const pin = pinRef.current;
     const track = trackRef.current;
     if (!section || !pin || !track) return;
-    const supported = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
-    if (!supported) return;
-    const query = window.matchMedia(PIN_QUERY);
 
-    const measure = () => {
-      if (!query.matches) {
-        delete section.dataset.pin;
-        section.style.removeProperty("--exp-shift");
-        return;
-      }
-      section.dataset.pin = "on";
-      const shift = Math.max(0, track.scrollWidth - pin.clientWidth);
-      section.style.setProperty("--exp-shift", `${shift}px`);
-    };
-
-    // Teclado: ao focar um link dentro de um cartão, rola até o cartão ficar no centro.
     const onFocus = (event: FocusEvent) => {
       if (section.dataset.pin !== "on") return;
       const card = (event.target as HTMLElement).closest<HTMLElement>("[data-exp-card]");
@@ -235,22 +217,11 @@ export default function Experience() {
       const centered = cardBox.left - trackBox.left - (pin.clientWidth - cardBox.width) / 2;
       const left = Math.min(shift, Math.max(0, centered));
       const pinTop = pin.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: pinTop + left, behavior: "instant" });
+      scrollToY(pinTop + left);
     };
 
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(track);
-    resizeObserver.observe(pin);
-    query.addEventListener("change", measure);
     track.addEventListener("focusin", onFocus);
-    measure();
-    return () => {
-      resizeObserver.disconnect();
-      query.removeEventListener("change", measure);
-      track.removeEventListener("focusin", onFocus);
-      delete section.dataset.pin;
-      section.style.removeProperty("--exp-shift");
-    };
+    return () => track.removeEventListener("focusin", onFocus);
   }, []);
 
   return (

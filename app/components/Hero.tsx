@@ -54,100 +54,6 @@ const PEBBLES = [
 /** Helper para tipar custom properties CSS inline (--w, --i, --t...). */
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/* ── Estilhaços: o hero "se quebra" em lascas pretas ao rolar ──
-   Malha de triângulos fixa (gerada uma vez, sem aleatoriedade em runtime → igual no
-   servidor e no cliente). Cada lasca é um elemento do tamanho do próprio triângulo
-   (camadas pequenas) e chega voando de fora; as de baixo chegam primeiro. */
-type Shard = { style: CSSProperties };
-
-function buildShards(cols: number, rows: number): Shard[] {
-  // ruído determinístico
-  let seed = 7;
-  const rnd = () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-  const pts: [number, number][][] = [];
-  for (let r = 0; r <= rows; r++) {
-    const row: [number, number][] = [];
-    for (let c = 0; c <= cols; c++) {
-      const edgeX = c === 0 || c === cols;
-      const edgeY = r === 0 || r === rows;
-      const x = (c / cols) * 100 + (edgeX ? 0 : (rnd() - 0.5) * (70 / cols));
-      const y = (r / rows) * 100 + (edgeY ? 0 : (rnd() - 0.5) * (70 / rows));
-      row.push([x, y]);
-    }
-    pts.push(row);
-  }
-
-  const tris: [number, number][][] = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const a = pts[r][c];
-      const b = pts[r][c + 1];
-      const d = pts[r + 1][c];
-      const e = pts[r + 1][c + 1];
-      if ((r + c) % 2 === 0) tris.push([a, b, e], [a, e, d]);
-      else tris.push([a, b, d], [b, e, d]);
-    }
-  }
-
-  const f = (n: number) => Number(n.toFixed(2));
-  return tris.map((tri, i) => {
-    const xs = tri.map((p) => p[0]);
-    const ys = tri.map((p) => p[1]);
-    // 0,6% de sobra evita frestas amarelas entre as lascas
-    const minX = Math.max(0, Math.min(...xs) - 0.6);
-    const maxX = Math.min(100, Math.max(...xs) + 0.6);
-    const minY = Math.max(0, Math.min(...ys) - 0.6);
-    const maxY = Math.min(100, Math.max(...ys) + 0.6);
-    const w = maxX - minX;
-    const h = maxY - minY;
-    const cx = xs.reduce((s, v) => s + v, 0) / 3;
-    const cy = ys.reduce((s, v) => s + v, 0) / 3;
-    const poly = tri
-      .map(([x, y]) => {
-        // empurra cada vértice um pouco para fora do centro do triângulo
-        const px = x + (x - cx) * 0.04;
-        const py = y + (y - cy) * 0.04;
-        return `${f(((px - minX) / w) * 100)}% ${f(((py - minY) / h) * 100)}%`;
-      })
-      .join(", ");
-    // direção: do centro do hero para fora, e sempre um pouco de baixo
-    const dx = cx - 50;
-    const dy = cy - 50;
-    const dist = Math.hypot(dx, dy) || 1;
-    const start = (1 - cy / 100) * 46 + rnd() * 10; // de baixo para cima
-    return {
-      style: vars({
-        left: `${f(minX)}%`,
-        top: `${f(minY)}%`,
-        width: `${f(w)}%`,
-        height: `${f(h)}%`,
-        clipPath: `polygon(${poly})`,
-        "--tx": `${f((dx / dist) * 55)}vmax`,
-        "--ty": `${f((dy / dist) * 40 + 35)}vmax`,
-        "--rot": `${f((rnd() - 0.5) * 220)}deg`,
-        "--a": `${f(start)}%`,
-        "--b": `${f(Math.min(100, start + 38))}%`,
-        "--shade": i % 3,
-      }),
-    };
-  });
-}
-
-const SHARDS = buildShards(5, 4);
-
-/** Destino de cada palavra do título quando o hero se desfaz (ângulo áureo). */
-function scatter(index: number) {
-  const angle = index * 2.39996 + 0.6;
-  return vars({
-    "--fx": `${(Math.cos(angle) * 34).toFixed(1)}vw`,
-    "--fy": `${(Math.sin(angle) * 26 - 18).toFixed(1)}svh`,
-    "--fr": `${((index % 2 ? 1 : -1) * (18 + index * 7)).toFixed(0)}deg`,
-  });
-}
-
 /** Quebra o texto em palavras; cada uma sobe de dentro de uma máscara. */
 function TitleWords({
   text,
@@ -163,7 +69,7 @@ function TitleWords({
     <>
       {words.map((word, i) => {
         const mask = (
-          <span className="hero-word-mask" style={scatter(offset + i)}>
+          <span className="hero-word-mask">
             <span className="hero-word" style={vars({ "--w": offset + i })}>
               {word}
             </span>
@@ -234,21 +140,8 @@ function releaseButton(event: PointerEvent<HTMLElement>) {
 export default function Hero() {
   const { t } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
 
   const title1Words = t.hero.title1.split(" ").length;
-
-  // Altura real do hero → CSS calcula onde ele "gruda" (no celular ele é mais alto que a tela).
-  useEffect(() => {
-    const section = sectionRef.current;
-    const pin = pinRef.current;
-    if (!section || !pin) return;
-    const measure = () => pin.style.setProperty("--hero-h", `${section.offsetHeight}px`);
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(section);
-    measure();
-    return () => resizeObserver.disconnect();
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -346,7 +239,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <div ref={pinRef} className="hero-pin">
+    // .hero-pin é só a referência de rolagem da saída do hero (o engine anima a <section> dentro dele)
+    <div className="hero-pin">
       <section id="home" ref={sectionRef} className="hero-section relative isolate overflow-hidden">
         <div className="hero-grid pointer-events-none absolute inset-0" />
         <div className="hero-ambient-glow pointer-events-none absolute" />
@@ -355,7 +249,7 @@ export default function Hero() {
           className="stone-dust hero-dust pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
-        <StoneField variant="hero" exitSelector="[data-hero-exit]" />
+        <StoneField variant="hero" exitSelector="#sobre" />
 
         {PEBBLES.map((className, index) => (
           <div
@@ -399,10 +293,10 @@ export default function Hero() {
             </div>
 
             <h1 className="hero-title">
-              <span className="block">
+              <span className="hero-title-line block">
                 <TitleWords text={t.hero.title1} />
               </span>
-              <span className="hero-title-accent">
+              <span className="hero-title-line hero-title-accent">
                 <TitleWords text={t.hero.title2} offset={title1Words} underlineLast />
               </span>
             </h1>
@@ -480,17 +374,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Momento 1: ao rolar, o hero se quebra em lascas pretas que viram o fundo da
-          próxima seção. Só com scroll-driven animations e sem movimento reduzido. */}
-        <div className="hero-shatter" aria-hidden="true">
-          {SHARDS.map((shard, i) => (
-            <span key={i} className="hero-shard" style={shard.style} />
-          ))}
-          <span className="hero-shatter-seal" />
-        </div>
+        {/* Saída do hero: escurece suavemente enquanto o "Sobre" sobe por cima (só opacidade). */}
+        <div className="hero-dim" aria-hidden="true" />
       </section>
-      {/* Trecho de rolagem em que o hero fica parado enquanto se desfaz */}
-      <div className="hero-pin-spacer" data-hero-exit aria-hidden="true" />
     </div>
   );
 }

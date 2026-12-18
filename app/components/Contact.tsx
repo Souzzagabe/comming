@@ -30,39 +30,20 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
 /**
- * Momento 5: as letras do título chegam espalhadas e se montam com a rolagem (CSS puro).
- * O leitor de tela lê o texto inteiro (sr-only); as letras soltas são só visuais.
- * Deslocamentos fixos (pseudoaleatórios) para o servidor e o navegador baterem.
+ * Título do contato: cada palavra sobe de dentro de uma máscara quando a seção chega
+ * (motion/engine.ts; mesmo gesto do título do hero). O leitor de tela lê o texto inteiro
+ * (sr-only); as palavras soltas são só visuais. Sem o módulo, o título já aparece pronto.
  */
-function AssembleText({ text }: { text: string }) {
-  let n = 0;
+function MaskText({ text }: { text: string }) {
   return (
     <>
       <span className="sr-only">{text}</span>
-      <span className="assemble" aria-hidden="true">
+      <span className="mask-text" aria-hidden="true">
         {text.split(" ").map((word, w) => (
           <Fragment key={`${word}-${w}`}>
             {w > 0 && " "}
-            <span className="assemble-word">
-              {Array.from(word).map((char, c) => {
-                const i = n++;
-                const a = Math.sin(i * 12.9898) * 43758.5453;
-                const r = a - Math.floor(a);
-                return (
-                  <span
-                    key={c}
-                    className="assemble-char"
-                    style={vars({
-                      "--ax": `${((r - 0.5) * 2.4).toFixed(2)}em`,
-                      "--ay": `${(((i * 7) % 5) - 2) * 0.9}em`,
-                      "--ar": `${Math.round((r - 0.5) * 140)}deg`,
-                      "--ad": `${((i % 9) * 2).toFixed(0)}%`,
-                    })}
-                  >
-                    {char}
-                  </span>
-                );
-              })}
+            <span className="mask-word">
+              <span className="mask-word-in">{word}</span>
             </span>
           </Fragment>
         ))}
@@ -217,7 +198,7 @@ export default function Contact() {
     <section
       id="contato"
       aria-labelledby="contato-title"
-      className="section-glow-top relative scroll-reveal overflow-clip py-16 sm:py-20 md:py-32"
+      className="section-glow-top relative overflow-clip py-16 sm:py-20 md:py-32"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
@@ -246,7 +227,7 @@ export default function Contact() {
             className="contact-title title-3d max-w-3xl font-black leading-[1.05] tracking-tight text-balance"
             style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
           >
-            <AssembleText text={t.contact.title} />
+            <MaskText text={t.contact.title} />
           </h2>
           <p className="mt-4 max-w-xl text-[var(--color-muted)]">{t.contact.description}</p>
         </div>

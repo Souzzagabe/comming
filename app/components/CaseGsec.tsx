@@ -43,7 +43,7 @@ export default function CaseGsec() {
     <section
       id="case"
       aria-labelledby="case-title"
-      className="case-section relative scroll-reveal overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
+      className="case-section relative overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
     >
       <div
         className="absolute inset-x-0 top-0 h-px"

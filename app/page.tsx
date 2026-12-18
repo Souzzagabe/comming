@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Services from "./components/Services";
 import Contact from "./components/Contact";
@@ -11,6 +10,7 @@ import Experience from "./components/Experience";
 import CaseGsec from "./components/CaseGsec";
 import SitesNegocios, { type VitrineCard } from "./components/SitesNegocios";
 import { EXEMPLOS } from "./_modelo/exemplos";
+import MotionBoot from "./components/motion/MotionBoot";
 
 /*
  * Vitrine da home: 5 exemplos + o Premium. Os dados saem daqui (componente de servidor) para o
@@ -83,6 +83,9 @@ export default function Home() {
       <Suspense>
         <Footer />
       </Suspense>
+
+      {/* Movimentos de rolagem (GSAP + Lenis): baixados só depois da abertura, sem movimento reduzido */}
+      <MotionBoot />
     </>
   );
 }

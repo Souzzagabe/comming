@@ -506,7 +506,12 @@ export default function StoneField({
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const rocks = variant === "hero" ? HERO : SERVICES;
-    const exitEl = exitSelector ? document.querySelector<HTMLElement>(exitSelector) : null;
+    // a seção de saída pode chegar depois (streaming/Suspense) → procura até achar
+    let exitEl: HTMLElement | null = null;
+    const findExit = () => {
+      if (!exitEl && exitSelector) exitEl = document.querySelector<HTMLElement>(exitSelector);
+      return exitEl;
+    };
 
     /* programa */
     const compile = (type: number, src: string) => {
@@ -628,13 +633,18 @@ export default function StoneField({
 
       const rect = host.getBoundingClientRect();
       const scrollP = Math.max(-1, Math.min(1, -rect.top / H));
-      // Saída (0..1): enquanto o espaçador do hero entra na tela, as pedras se espalham e
-      // passam pela câmera. Sem o espaçador (movimento reduzido / sem suporte) fica 0.
+      // Saída (0..1): enquanto a seção seguinte sobe por cima do hero, as pedras se espalham
+      // e passam pela câmera. Só com os movimentos de rolagem ligados (html.motion-on);
+      // com movimento reduzido ou sem JS de movimento fica 0.
       let exitP = 0;
-      if (animate && exitEl && exitEl.offsetHeight > 0) {
-        const er = exitEl.getBoundingClientRect();
-        exitP = Math.max(0, Math.min(1, (window.innerHeight - er.top) / er.height));
+      const exit = animate && document.documentElement.classList.contains("motion-on") ? findExit() : null;
+      if (exit) {
+        const er = exit.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        exitP = Math.max(0, Math.min(1, (vh - er.top) / vh));
       }
+      // hero já coberto pela seção seguinte: nada visível, não desenha (alivia a rolagem)
+      if (exitP >= 1) return;
       const burst = exitP * exitP;
       const wide = W >= 960;
       const unit = wide

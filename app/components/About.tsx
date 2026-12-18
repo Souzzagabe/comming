@@ -68,26 +68,24 @@ const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const HIGHLIGHT = new Set(["Lead", "Full", "Stack", "Developer", "Rezervo", "GSEC"]);
 
 /**
- * Momento 2: o primeiro parágrafo vira um manifesto que acende palavra por palavra
- * conforme a rolagem (CSS puro, timeline nomeada no próprio parágrafo). O leitor de tela
- * lê a versão inteira (sr-only); a versão quebrada em palavras é só visual.
+ * O primeiro parágrafo vira um manifesto que acende palavra por palavra conforme a
+ * rolagem (motion/engine.ts). O leitor de tela lê a versão inteira (sr-only); a versão
+ * quebrada em palavras é só visual. Sem o módulo de movimento tudo já aparece aceso.
  */
 function Manifesto({ text }: { text: string }) {
   const words = text.split(" ");
-  const total = words.length;
   return (
     <div className="about-manifesto">
       <p className="sr-only">{text}</p>
       <p className="about-manifesto-text" aria-hidden="true">
         {words.map((word, i) => {
           const bare = word.replace(/[.,:;]+$/, "");
+          const mark = HIGHLIGHT.has(bare);
           return (
             <Fragment key={`${word}-${i}`}>
               {i > 0 && " "}
-              <span
-                className={`about-word${HIGHLIGHT.has(bare) ? " about-word-mark" : ""}`}
-                style={vars({ "--p": (i / total).toFixed(4) })}
-              >
+              <span className={`about-word${mark ? " about-word-mark" : ""}`}>
+                {mark && <span className="about-mark-bg" />}
                 {word}
               </span>
             </Fragment>
@@ -161,7 +159,7 @@ export default function About() {
     <section
       id="sobre"
       aria-labelledby="sobre-title"
-      className="relative scroll-reveal overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
+      className="relative overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
     >
       <div
         className="absolute inset-x-0 top-0 h-px"
