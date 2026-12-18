@@ -5,8 +5,9 @@
 import { criarSite } from "./criar";
 import { SERVICOS } from "./segmentos";
 import type { SegmentoId, SiteNegocio } from "./tipos";
+import { WHATSAPP_GABRIEL } from "./contato";
 
-export const WHATSAPP_GABRIEL = "5551989125407";
+export { WHATSAPP_GABRIEL };
 
 export const EXEMPLOS: SiteNegocio[] = [
   criarSite("barbearia", {

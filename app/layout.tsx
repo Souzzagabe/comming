@@ -6,6 +6,7 @@ import CookieConsent from "./components/CookieConsent";
 import JsonLd from "./components/JsonLd";
 import SiteOnly from "./components/SiteOnly";
 import Telemetry from "./components/Telemetry";
+import CampaignTag from "./components/CampaignTag";
 import { SITE_URL } from "./seo";
 
 const spaceGrotesk = Space_Grotesk({
@@ -92,6 +93,7 @@ export default function RootLayout({
             <JsonLd />
             <Telemetry />
           </SiteOnly>
+          <CampaignTag />
         </I18nProvider>
       </body>
     </html>
