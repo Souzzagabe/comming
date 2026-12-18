@@ -78,6 +78,7 @@ export const BROWSER_LABEL: Record<string, string> = {
 
 export const SECTION_LABEL: Record<string, string> = {
   sobre: "Sobre",
+  sites: "Sites p/ negócios",
   experiencia: "Experiência",
   case: "Case GSEC",
   servicos: "Serviços",

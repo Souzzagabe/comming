@@ -8,7 +8,9 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
+import Link from "next/link";
 import HeroPortrait from "./HeroPortrait";
+import { EXEMPLOS_HREF } from "./SitesNegocios";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 import StoneField from "./StoneField";
@@ -442,6 +444,17 @@ export default function Hero() {
               >
                 {t.hero.cta_contact}
               </a>
+            </div>
+
+            {/* Oferta de sites para negócios: leva direto à vitrine de exemplos (destino das campanhas). */}
+            <div className="hero-offer-row hero-enter hero-enter-5 mt-4">
+              <Link href={EXEMPLOS_HREF} className="hero-offer group">
+                <span className="hero-offer-text">{t.hero.offer}</span>
+                <span className="hero-offer-cta">
+                  {t.hero.offer_cta}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </span>
+              </Link>
             </div>
           </div>
         </div>

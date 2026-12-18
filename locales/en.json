@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "home": "Home",
@@ -7,7 +6,8 @@
     "services": "Solutions",
     "contact": "Contact",
     "hire": "Let's Talk",
-    "login": "Sign in"
+    "login": "Sign in",
+    "sites": "Websites"
   },
   "hero": {
     "available": "Available for new projects",
@@ -24,7 +24,9 @@
     "stat2_value": "30+",
     "stat2_label": "Projects developed",
     "stat3_value": "98",
-    "stat3_label": "Lighthouse score"
+    "stat3_label": "Lighthouse score",
+    "offer": "Small business websites from R$ 399",
+    "offer_cta": "See examples"
   },
   "about": {
     "label": "01 / About Me",
@@ -40,6 +42,33 @@
     "card2_desc": "Intuitive interfaces, distinctive visual identities, and a strong focus on user experience.",
     "card3_title": "Performance & Results",
     "card3_desc": "Speed, accessibility, SEO, and technology working together to support business growth."
+  },
+  "sites": {
+    "label": "Small business websites",
+    "title": "Websites for small businesses all over Brazil",
+    "description": "Your customers look you up on Google and Instagram before booking. A beautiful, fast website with a WhatsApp button makes them choose you. Ready in a few days, at a price that fits your budget.",
+    "packages_label": "Packages",
+    "p1_name": "Landing page",
+    "p1_price": "R$ 399",
+    "p2_name": "Business website",
+    "p2_price": "R$ 499",
+    "p3_name": "Premium website with animations",
+    "p3_price": "R$ 899",
+    "once": "one-time payment",
+    "gallery_title": "See how yours could look",
+    "gallery_desc": "{count} example websites for fictional businesses in different fields. Click to open one and browse it like your customer would.",
+    "gallery_note": "The example websites are in Portuguese.",
+    "premium": "Premium",
+    "cta_examples": "See all examples",
+    "cta_prices": "See packages and prices",
+    "segments": {
+      "barbearia": "Barbershop",
+      "estetica": "Beauty clinic",
+      "restaurante": "Restaurant",
+      "petshop": "Pet shop",
+      "academia": "Gym",
+      "bar": "Bar and restaurant"
+    }
   },
   "projects": {
     "label": "02 / Portfolio",

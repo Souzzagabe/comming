@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Link curto para campanhas: souzzagabe.com.br/exemplos abre a vitrine de exemplos.
+  // Temporário (307) para poder mudar o destino depois; os parâmetros (utm_*) seguem junto.
+  async redirects() {
+    return [
+      { source: "/exemplos", destination: "/sites-para-negocios#exemplos", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {
@@ -23,7 +30,10 @@ const nextConfig: NextConfig = {
       },
       { source: "/api/admin/:path*", headers: privateHeaders },
       // Prévias privadas para empresas reais: fora do Google, só por link.
-      { source: "/demo/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      {
+        source: "/demo/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       // Sites de exemplo (empresas fictícias): não devem aparecer no Google como se fossem negócios.
       { source: "/exemplos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
     ];

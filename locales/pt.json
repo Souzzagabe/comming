@@ -1,4 +1,3 @@
-
 {
   "nav": {
     "home": "Início",
@@ -7,7 +6,8 @@
     "services": "Soluções",
     "contact": "Contato",
     "hire": "Vamos conversar",
-    "login": "Entrar"
+    "login": "Entrar",
+    "sites": "Sites"
   },
   "hero": {
     "available": "Disponível para novos projetos",
@@ -24,7 +24,9 @@
     "stat2_value": "30+",
     "stat2_label": "Projetos desenvolvidos",
     "stat3_value": "98",
-    "stat3_label": "Score Lighthouse"
+    "stat3_label": "Score Lighthouse",
+    "offer": "Sites para negócios a partir de R$ 399",
+    "offer_cta": "Ver exemplos"
   },
   "about": {
     "label": "01 / Sobre mim",
@@ -40,6 +42,33 @@
     "card2_desc": "Interfaces intuitivas, identidade visual marcante e foco na experiência do usuário.",
     "card3_title": "Performance e resultados",
     "card3_desc": "Velocidade, acessibilidade, SEO e tecnologia trabalhando a favor do negócio."
+  },
+  "sites": {
+    "label": "Sites para negócios",
+    "title": "Sites para pequenos negócios de todo o Brasil",
+    "description": "Seu cliente procura no Google e no Instagram antes de marcar. Um site bonito, rápido e com o botão do WhatsApp faz ele escolher você. Pronto em poucos dias, por um preço que cabe no bolso.",
+    "packages_label": "Pacotes",
+    "p1_name": "Landing page",
+    "p1_price": "R$ 399",
+    "p2_name": "Site institucional",
+    "p2_price": "R$ 499",
+    "p3_name": "Site Premium com animações",
+    "p3_price": "R$ 899",
+    "once": "pagamento único",
+    "gallery_title": "Veja como pode ficar o seu",
+    "gallery_desc": "{count} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.",
+    "gallery_note": "",
+    "premium": "Premium",
+    "cta_examples": "Ver todos os exemplos",
+    "cta_prices": "Ver pacotes e preços",
+    "segments": {
+      "barbearia": "Barbearia",
+      "estetica": "Clínica de estética",
+      "restaurante": "Restaurante",
+      "petshop": "Pet shop",
+      "academia": "Academia",
+      "bar": "Bar e restaurante"
+    }
   },
   "projects": {
     "label": "02 / Portfólio",

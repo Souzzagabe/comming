@@ -3,7 +3,7 @@
  * Sem dependências: pode ser importado por qualquer camada.
  */
 
-export const SECTIONS = ["sobre", "experiencia", "case", "servicos", "contato"] as const;
+export const SECTIONS = ["sobre", "sites", "experiencia", "case", "servicos", "contato"] as const;
 export type SectionId = (typeof SECTIONS)[number];
 
 export const VITALS = ["LCP", "INP", "CLS", "FCP", "TTFB"] as const;

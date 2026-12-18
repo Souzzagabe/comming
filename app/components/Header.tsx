@@ -4,7 +4,17 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { ArrowUpRight, LogIn } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 
-const SECTION_IDS = ["home", "sobre", "experiencia", "case", "servicos", "contato"] as const;
+const SECTION_IDS = [
+  "home",
+  "sobre",
+  "sites",
+  "experiencia",
+  "case",
+  "servicos",
+  "contato",
+] as const;
+/** Link da oferta de sites: ganha o destaque amarelo no menu (é o destino das campanhas). */
+const OFFER_HREF = "#sites";
 const FOCUSABLE = "a[href], button:not([disabled])";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -35,6 +45,7 @@ export default function Header() {
   const navLinks = [
     { href: "#home", label: t.nav.home },
     { href: "#sobre", label: t.nav.about },
+    { href: OFFER_HREF, label: t.nav.sites },
     { href: "#experiencia", label: isPt ? "Experiência" : "Experience" },
     { href: "#case", label: "Case" },
     { href: "#servicos", label: t.nav.services },
@@ -174,7 +185,7 @@ export default function Header() {
       }
     };
 
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     const onDesktop = () => {
       if (desktop.matches) setMobileOpen(false);
     };
@@ -211,7 +222,7 @@ export default function Header() {
 
           <ul
             ref={listRef}
-            className="site-nav hidden items-center gap-1 md:flex"
+            className="site-nav hidden items-center gap-1 lg:flex"
             onPointerLeave={() => moveIndicator(activeIndexRef.current)}
             onBlur={() => moveIndicator(activeIndexRef.current)}
           >
@@ -225,6 +236,7 @@ export default function Header() {
                   href={link.href}
                   aria-current={active === link.href ? "location" : undefined}
                   className="site-nav-link"
+                  data-offer={link.href === OFFER_HREF ? "true" : undefined}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") moveIndicator(i);
                   }}
@@ -270,7 +282,7 @@ export default function Header() {
               ref={toggleRef}
               type="button"
               onClick={() => setMobileOpen((open) => !open)}
-              className="site-toggle md:hidden"
+              className="site-toggle lg:hidden"
               aria-label={mobileOpen ? labels.close : labels.open}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
@@ -291,7 +303,7 @@ export default function Header() {
         ref={menuRef}
         aria-label={labels.menu}
         data-open={mobileOpen ? "true" : "false"}
-        className="site-menu md:hidden"
+        className="site-menu lg:hidden"
       >
         <ul className="site-menu-list">
           {navLinks.map((link, i) => (
@@ -301,6 +313,7 @@ export default function Header() {
                 aria-current={active === link.href ? "location" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className="site-menu-link"
+                data-offer={link.href === OFFER_HREF ? "true" : undefined}
               >
                 <span className="site-menu-index" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}

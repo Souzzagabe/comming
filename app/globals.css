@@ -1894,7 +1894,8 @@ body.page-ready .site-header {
   text-underline-offset: 4px;
 }
 
-@media (min-width: 768px) {
+/* menu completo só a partir de 1024 px: com 7 links, abaixo disso ele não cabe ao lado dos botões */
+@media (min-width: 1024px) {
   .site-menu,
   .site-toggle {
     display: none;
@@ -2880,5 +2881,269 @@ body.page-ready .site-header {
     opacity: 0;
     color: var(--color-primary);
     transform: translate3d(var(--ax), var(--ay), 0) rotate(var(--ar)) scale(0.6);
+  }
+}
+
+/* ─── Oferta de sites (destaque para campanhas) ───
+   Menu com o link "Sites" em destaque, faixa da oferta no hero e a vitrine de exemplos. */
+.site-nav-link[data-offer="true"] {
+  color: var(--hdr-fg);
+  font-weight: 700;
+}
+
+.site-header[data-theme="dark"] .site-nav-link[data-offer="true"] {
+  color: var(--color-primary);
+}
+
+.site-nav-link[data-offer="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.45rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hdr-dot);
+}
+
+.site-menu-link[data-offer="true"] {
+  opacity: 1;
+}
+
+.site-menu-link[data-offer="true"]::after {
+  content: "";
+  align-self: center;
+  width: 0.6rem;
+  height: 0.6rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* faixa da oferta no hero (fundo amarelo, tinta preta) */
+.hero-offer {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border: 1px dashed rgb(0 0 0 / 38%);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 6%);
+  color: var(--hero-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.hero-offer:hover {
+  border-style: solid;
+  border-color: var(--hero-ink);
+  background: rgb(0 0 0 / 11%);
+}
+
+.hero-offer:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 4px;
+}
+
+.hero-offer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.15rem;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  background: var(--hero-ink);
+  color: var(--hero-yellow);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-offer-cta svg {
+  transition: transform 300ms var(--hero-ease-out);
+}
+
+.hero-offer:hover .hero-offer-cta svg {
+  transform: translateX(3px);
+}
+
+/* vitrine */
+.vitrine-ghost {
+  position: absolute;
+  top: 1.5rem;
+  right: -1rem;
+  z-index: 0;
+  color: transparent;
+  font-size: clamp(5.5rem, 21vw, 19rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-primary) 16%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.vitrine-price {
+  background: var(--color-surface);
+}
+
+.vitrine-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(66vw, 15rem);
+  gap: 1rem;
+  margin-inline: -1rem;
+  padding: 0.25rem 1rem 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.vitrine-item {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .vitrine-shelf {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1280px) {
+  .vitrine-shelf {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.vitrine-card {
+  display: block;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  transition: border-color 250ms ease;
+}
+
+.vitrine-card:hover {
+  border-color: var(--color-primary);
+}
+
+.vitrine-card:focus-visible,
+.vitrine-cta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.vitrine-screen {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--color-card);
+}
+
+.vitrine-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vitrine-card:hover .vitrine-img {
+  transform: scale(1.05);
+}
+
+.vitrine-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #000;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* ─── Momento 6 · Vitrine: o baralho de sites se abre na prateleira ───
+   Os cartões chegam empilhados no centro, girados como um leque, e se espalham até a
+   posição final conforme a rolagem. O "R$ 399" vazado atravessa o fundo.
+   Só com scroll-driven animations, sem movimento reduzido e a partir de 768 px
+   (no celular a prateleira é um carrossel). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    .vitrine-shelf {
+      view-timeline: --vitrine block;
+    }
+
+    .vitrine-item {
+      animation: vitrine-deal-3 linear both;
+      animation-timeline: --vitrine;
+      animation-range: entry 5% cover 42%;
+    }
+
+    .vitrine-ghost {
+      animation: vitrine-ghost linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1280px) {
+    .vitrine-item {
+      animation-name: vitrine-deal-6;
+    }
+  }
+}
+
+@keyframes vitrine-deal-3 {
+  from {
+    transform: translate(calc(var(--k3) * -96%), calc(var(--r3) * -88% + 12%))
+      rotate(calc(var(--k3) * 6deg + var(--r3) * 3deg));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes vitrine-deal-6 {
+  from {
+    transform: translate(calc(var(--k6) * -88%), 14%) rotate(calc(var(--k6) * 5deg));
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes vitrine-ghost {
+  from {
+    transform: translateX(14%);
+  }
+  to {
+    transform: translateX(-10%);
+  }
+}
+
+/* entre 1024 e 1279 px os 7 links ficam mais justos para caber ao lado do botão de contato */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-nav-link {
+    padding-inline: 0.7rem;
   }
 }
