@@ -458,7 +458,6 @@ button:not(:disabled),
   background-color: var(--color-card-hover);
 }
 
-
 /* ─── Hero ─── */
 .hero-section {
   --hero-yellow: #f0cc31;
@@ -542,8 +541,7 @@ button:not(:disabled),
 /* perspective() dentro do próprio transform: o `perspective` no pai não
    alcançava este elemento (neto), então o tilt era só um "achatamento" 2D */
 .hero-image-reveal {
-  transform: perspective(1100px)
-    translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0)
+  transform: perspective(1100px) translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0)
     rotateX(calc(var(--py) * -8deg)) rotateY(calc(var(--px) * 10deg));
   will-change: transform;
 }
@@ -1387,7 +1385,6 @@ body.page-ready .hero-underline::after {
   will-change: transform;
 }
 
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .marquee:hover .animate-marquee,
   .marquee:hover .animate-marquee-slow {
@@ -1424,7 +1421,6 @@ body.page-ready .hero-underline::after {
   );
   pointer-events: none;
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -2317,7 +2313,13 @@ body.page-ready .site-header {
 }
 
 .premium-brilho {
-  background: linear-gradient(100deg, var(--color-primary) 30%, #fff6c2 50%, var(--color-primary) 70%) 0 0 / 250% 100%;
+  background: linear-gradient(
+      100deg,
+      var(--color-primary) 30%,
+      #fff6c2 50%,
+      var(--color-primary) 70%
+    )
+    0 0 / 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

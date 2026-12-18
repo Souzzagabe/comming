@@ -163,10 +163,7 @@ export default function About() {
                 id="sobre-title"
                 className="title-3d font-black leading-[1.05] tracking-tight text-balance"
               >
-                <span
-                  className="block"
-                  style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
-                >
+                <span className="block" style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}>
                   {t.about.title1}
                 </span>
                 {/* text-shadow:none → o `main h2` global desenhava a sombra atrás do

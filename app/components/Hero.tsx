@@ -1,6 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
@@ -107,9 +114,7 @@ function PortoAlegreClock() {
   return (
     <div className="hero-clock hero-enter inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
       <MapPin size={12} aria-hidden="true" />
-      <span>
-        Porto Alegre · {time ?? "--:--"} BRT
-      </span>
+      <span>Porto Alegre · {time ?? "--:--"} BRT</span>
     </div>
   );
 }
@@ -232,15 +237,14 @@ export default function Hero() {
   }, []);
 
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      className="hero-section relative isolate overflow-hidden"
-    >
+    <section id="home" ref={sectionRef} className="hero-section relative isolate overflow-hidden">
       <div className="hero-grid pointer-events-none absolute inset-0" />
       <div className="hero-ambient-glow pointer-events-none absolute" />
       <div className="hero-spotlight pointer-events-none absolute" aria-hidden="true" />
-      <div className="stone-dust hero-dust pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div
+        className="stone-dust hero-dust pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
       <StoneField variant="hero" />
 
       {PEBBLES.map((className, index) => (

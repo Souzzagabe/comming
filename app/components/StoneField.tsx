@@ -47,25 +47,192 @@ interface Rock {
 }
 
 const HERO: Rock[] = [
-  { shape: "gem", wide: [0.5, 0.18], narrow: [0.07, 0.11], size: 132, sizeN: 64, z: 120, seed: 3, spin: [0.22, 0.3, 0.08], delay: 700 },
-  { shape: "shard", wide: [0.93, 0.3], narrow: [0.93, 0.09], size: 156, sizeN: 78, z: 70, seed: 7, spin: [0.1, 0.34, 0.2], delay: 800 },
-  { shape: "rock", wide: [0.66, 0.83], narrow: [0.93, 0.31], size: 138, sizeN: 66, z: 170, seed: 11, spin: [0.18, 0.26, 0.1], delay: 900 },
-  { shape: "oval", wide: [0.455, 0.66], narrow: [0.5, 0.03], size: 84, sizeN: 44, z: -140, seed: 5, spin: [0.2, 0.15, 0.1], soft: true, delay: 1000 },
-  { shape: "rock", wide: [0.89, 0.8], narrow: [0.07, 0.32], size: 118, sizeN: 60, z: 90, seed: 19, spin: [0.15, 0.3, 0.12], gold: true, delay: 1100 },
-  { shape: "shard", wide: [0.37, 0.11], narrow: [0.86, 0.2], size: 108, sizeN: 52, z: -60, seed: 23, spin: [0.28, 0.22, 0.3], delay: 1200 },
-  { shape: "oval", wide: [0.435, 0.86], narrow: [0.04, 0.21], size: 196, sizeN: 86, z: 290, seed: 29, spin: [0.1, 0.14, 0.06], soft: true, delay: 1300 },
-  { shape: "flake", wide: [0.6, 0.07], narrow: [0.27, 0.045], size: 98, sizeN: 48, z: 40, seed: 31, spin: [0.3, 0.36, 0.2], gold: true, delay: 1400 },
-  { shape: "gem", wide: [0.975, 0.58], narrow: [0.97, 0.2], size: 84, sizeN: 42, z: -110, seed: 37, spin: [0.2, 0.25, 0.15], delay: 1500 },
-  { shape: "slab", wide: [0.745, 0.12], narrow: [0.66, 0.045], size: 100, sizeN: 48, z: 30, seed: 41, spin: [0.16, 0.2, 0.26], delay: 1600 },
+  {
+    shape: "gem",
+    wide: [0.5, 0.18],
+    narrow: [0.07, 0.11],
+    size: 132,
+    sizeN: 64,
+    z: 120,
+    seed: 3,
+    spin: [0.22, 0.3, 0.08],
+    delay: 700,
+  },
+  {
+    shape: "shard",
+    wide: [0.93, 0.3],
+    narrow: [0.93, 0.09],
+    size: 156,
+    sizeN: 78,
+    z: 70,
+    seed: 7,
+    spin: [0.1, 0.34, 0.2],
+    delay: 800,
+  },
+  {
+    shape: "rock",
+    wide: [0.66, 0.83],
+    narrow: [0.93, 0.31],
+    size: 138,
+    sizeN: 66,
+    z: 170,
+    seed: 11,
+    spin: [0.18, 0.26, 0.1],
+    delay: 900,
+  },
+  {
+    shape: "oval",
+    wide: [0.455, 0.66],
+    narrow: [0.5, 0.03],
+    size: 84,
+    sizeN: 44,
+    z: -140,
+    seed: 5,
+    spin: [0.2, 0.15, 0.1],
+    soft: true,
+    delay: 1000,
+  },
+  {
+    shape: "rock",
+    wide: [0.89, 0.8],
+    narrow: [0.07, 0.32],
+    size: 118,
+    sizeN: 60,
+    z: 90,
+    seed: 19,
+    spin: [0.15, 0.3, 0.12],
+    gold: true,
+    delay: 1100,
+  },
+  {
+    shape: "shard",
+    wide: [0.37, 0.11],
+    narrow: [0.86, 0.2],
+    size: 108,
+    sizeN: 52,
+    z: -60,
+    seed: 23,
+    spin: [0.28, 0.22, 0.3],
+    delay: 1200,
+  },
+  {
+    shape: "oval",
+    wide: [0.435, 0.86],
+    narrow: [0.04, 0.21],
+    size: 196,
+    sizeN: 86,
+    z: 290,
+    seed: 29,
+    spin: [0.1, 0.14, 0.06],
+    soft: true,
+    delay: 1300,
+  },
+  {
+    shape: "flake",
+    wide: [0.6, 0.07],
+    narrow: [0.27, 0.045],
+    size: 98,
+    sizeN: 48,
+    z: 40,
+    seed: 31,
+    spin: [0.3, 0.36, 0.2],
+    gold: true,
+    delay: 1400,
+  },
+  {
+    shape: "gem",
+    wide: [0.975, 0.58],
+    narrow: [0.97, 0.2],
+    size: 84,
+    sizeN: 42,
+    z: -110,
+    seed: 37,
+    spin: [0.2, 0.25, 0.15],
+    delay: 1500,
+  },
+  {
+    shape: "slab",
+    wide: [0.745, 0.12],
+    narrow: [0.66, 0.045],
+    size: 100,
+    sizeN: 48,
+    z: 30,
+    seed: 41,
+    spin: [0.16, 0.2, 0.26],
+    delay: 1600,
+  },
 ];
 
 const SERVICES: Rock[] = [
-  { shape: "shard", wide: [0.04, 0.2], narrow: [0.06, 0.3], size: 128, sizeN: 70, z: 120, seed: 53, spin: [0.14, 0.3, 0.2], delay: 0 },
-  { shape: "gem", wide: [0.965, 0.12], narrow: [0.92, 0.07], size: 140, sizeN: 74, z: 90, seed: 59, spin: [0.2, 0.26, 0.1], delay: 120 },
-  { shape: "rock", wide: [0.03, 0.62], narrow: [0.95, 0.55], size: 104, sizeN: 62, z: 60, seed: 61, spin: [0.18, 0.24, 0.14], gold: true, delay: 240 },
-  { shape: "slab", wide: [0.97, 0.74], narrow: [0.08, 0.86], size: 130, sizeN: 70, z: 150, seed: 67, spin: [0.12, 0.28, 0.16], delay: 360 },
-  { shape: "oval", wide: [0.3, 0.975], narrow: [0.9, 0.965], size: 116, sizeN: 64, z: 220, seed: 71, spin: [0.1, 0.12, 0.08], soft: true, delay: 480 },
-  { shape: "flake", wide: [0.885, 0.05], narrow: [0.5, 0.012], size: 88, sizeN: 54, z: 40, seed: 73, spin: [0.3, 0.34, 0.2], gold: true, delay: 600 },
+  {
+    shape: "shard",
+    wide: [0.04, 0.2],
+    narrow: [0.06, 0.3],
+    size: 128,
+    sizeN: 70,
+    z: 120,
+    seed: 53,
+    spin: [0.14, 0.3, 0.2],
+    delay: 0,
+  },
+  {
+    shape: "gem",
+    wide: [0.965, 0.12],
+    narrow: [0.92, 0.07],
+    size: 140,
+    sizeN: 74,
+    z: 90,
+    seed: 59,
+    spin: [0.2, 0.26, 0.1],
+    delay: 120,
+  },
+  {
+    shape: "rock",
+    wide: [0.03, 0.62],
+    narrow: [0.95, 0.55],
+    size: 104,
+    sizeN: 62,
+    z: 60,
+    seed: 61,
+    spin: [0.18, 0.24, 0.14],
+    gold: true,
+    delay: 240,
+  },
+  {
+    shape: "slab",
+    wide: [0.97, 0.74],
+    narrow: [0.08, 0.86],
+    size: 130,
+    sizeN: 70,
+    z: 150,
+    seed: 67,
+    spin: [0.12, 0.28, 0.16],
+    delay: 360,
+  },
+  {
+    shape: "oval",
+    wide: [0.3, 0.975],
+    narrow: [0.9, 0.965],
+    size: 116,
+    sizeN: 64,
+    z: 220,
+    seed: 71,
+    spin: [0.1, 0.12, 0.08],
+    soft: true,
+    delay: 480,
+  },
+  {
+    shape: "flake",
+    wide: [0.885, 0.05],
+    narrow: [0.5, 0.012],
+    size: 88,
+    sizeN: 54,
+    z: 40,
+    seed: 73,
+    spin: [0.3, 0.34, 0.2],
+    gold: true,
+    delay: 600,
+  },
 ];
 
 /* ── geometria ─────────────────────────────────────────────────────────── */
@@ -100,16 +267,41 @@ function icosphere(level: number): V3[][] {
   const t = (1 + Math.sqrt(5)) / 2;
   const verts = (
     [
-      [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
-      [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
-      [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+      [-1, t, 0],
+      [1, t, 0],
+      [-1, -t, 0],
+      [1, -t, 0],
+      [0, -1, t],
+      [0, 1, t],
+      [0, -1, -t],
+      [0, 1, -t],
+      [t, 0, -1],
+      [t, 0, 1],
+      [-t, 0, -1],
+      [-t, 0, 1],
     ] as V3[]
   ).map(norm);
   const idx = [
-    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
-    [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
-    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
-    [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+    [0, 11, 5],
+    [0, 5, 1],
+    [0, 1, 7],
+    [0, 7, 10],
+    [0, 10, 11],
+    [1, 5, 9],
+    [5, 11, 4],
+    [11, 10, 2],
+    [10, 7, 6],
+    [7, 1, 8],
+    [3, 9, 4],
+    [3, 4, 2],
+    [3, 2, 6],
+    [3, 6, 8],
+    [3, 8, 9],
+    [4, 9, 5],
+    [2, 4, 11],
+    [6, 2, 10],
+    [8, 6, 7],
+    [9, 8, 1],
   ];
   let faces: V3[][] = idx.map((f) => f.map((i) => verts[i]));
   for (let l = 0; l < level; l++) {
@@ -159,7 +351,11 @@ function buildRock(shape: Shape, seed: number): Float32Array {
     let [a, b, c] = p.map((q): V3 => [q[0] / maxR, q[1] / maxR, q[2] / maxR]);
     let o = orig;
     let n = norm(cross(sub(b, a), sub(c, a)));
-    const centroid: V3 = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+    const centroid: V3 = [
+      (a[0] + b[0] + c[0]) / 3,
+      (a[1] + b[1] + c[1]) / 3,
+      (a[2] + b[2] + c[2]) / 3,
+    ];
     if (dot(n, centroid) < 0) {
       [b, c] = [c, b];
       o = [orig[0], orig[2], orig[1]];
@@ -180,7 +376,24 @@ function buildRock(shape: Shape, seed: number): Float32Array {
 function perspective(fovy: number, aspect: number, near: number, far: number) {
   const f = 1 / Math.tan(fovy / 2);
   const nf = 1 / (near - far);
-  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+  return new Float32Array([
+    f / aspect,
+    0,
+    0,
+    0,
+    0,
+    f,
+    0,
+    0,
+    0,
+    0,
+    (far + near) * nf,
+    -1,
+    0,
+    0,
+    2 * far * near * nf,
+    0,
+  ]);
 }
 
 function viewProj(proj: Float32Array, camDist: number) {
@@ -191,7 +404,14 @@ function viewProj(proj: Float32Array, camDist: number) {
 }
 
 function rotation(rx: number, ry: number, rz: number) {
-  const [cx, sx, cy, sy, cz, sz] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)];
+  const [cx, sx, cy, sy, cz, sz] = [
+    Math.cos(rx),
+    Math.sin(rx),
+    Math.cos(ry),
+    Math.sin(ry),
+    Math.cos(rz),
+    Math.sin(rz),
+  ];
   // R = Rx * Ry * Rz (linha-major)
   const ry_rz = [
     [cy * cz, -cy * sz, sy],
@@ -200,8 +420,16 @@ function rotation(rx: number, ry: number, rz: number) {
   ];
   const R = [
     [ry_rz[0][0], ry_rz[0][1], ry_rz[0][2]],
-    [cx * ry_rz[1][0] - sx * ry_rz[2][0], cx * ry_rz[1][1] - sx * ry_rz[2][1], cx * ry_rz[1][2] - sx * ry_rz[2][2]],
-    [sx * ry_rz[1][0] + cx * ry_rz[2][0], sx * ry_rz[1][1] + cx * ry_rz[2][1], sx * ry_rz[1][2] + cx * ry_rz[2][2]],
+    [
+      cx * ry_rz[1][0] - sx * ry_rz[2][0],
+      cx * ry_rz[1][1] - sx * ry_rz[2][1],
+      cx * ry_rz[1][2] - sx * ry_rz[2][2],
+    ],
+    [
+      sx * ry_rz[1][0] + cx * ry_rz[2][0],
+      sx * ry_rz[1][1] + cx * ry_rz[2][1],
+      sx * ry_rz[1][2] + cx * ry_rz[2][2],
+    ],
   ];
   return R;
 }
@@ -289,8 +517,15 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
 
     const U = (name: string) => gl.getUniformLocation(program, name);
     const uni = {
-      vp: U("uVP"), model: U("uModel"), rot: U("uRot"), cam: U("uCam"), light: U("uLight"),
-      base: U("uBase"), spec: U("uSpec"), soft: U("uSoft"), fade: U("uFade"),
+      vp: U("uVP"),
+      model: U("uModel"),
+      rot: U("uRot"),
+      cam: U("uCam"),
+      light: U("uLight"),
+      base: U("uBase"),
+      spec: U("uSpec"),
+      soft: U("uSoft"),
+      fade: U("uFade"),
     };
 
     /* geometria de cada pedra (uma VAO por pedra) */
@@ -355,7 +590,8 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
       pointer.active = true;
     };
 
-    const isReady = () => (variant === "hero" ? document.body.classList.contains("page-ready") : seen);
+    const isReady = () =>
+      variant === "hero" ? document.body.classList.contains("page-ready") : seen;
 
     const draw = (now: number) => {
       const dt = last ? Math.min(now - last, 64) : 16;
@@ -383,7 +619,9 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
       const rect = host.getBoundingClientRect();
       const scrollP = Math.max(-1, Math.min(1, -rect.top / H));
       const wide = W >= 960;
-      const unit = wide ? Math.max(0.7, Math.min(1.5, W / 1440)) : Math.max(0.8, Math.min(1.9, W / 400));
+      const unit = wide
+        ? Math.max(0.7, Math.min(1.5, W / 1440))
+        : Math.max(0.8, Math.min(1.9, W / 400));
 
       gl.uniformMatrix4fv(uni.vp, false, vp);
       gl.uniform3f(uni.cam, 0, 0, camDist);
@@ -505,10 +743,6 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
   }, [variant]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={`stone-canvas stone-canvas-${variant}`}
-      aria-hidden="true"
-    />
+    <canvas ref={canvasRef} className={`stone-canvas stone-canvas-${variant}`} aria-hidden="true" />
   );
 }

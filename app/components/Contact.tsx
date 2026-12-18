@@ -67,9 +67,7 @@ export default function Contact() {
 
   const copy = {
     viaWhatsApp: isPt ? "Enviar pelo WhatsApp" : "Send via WhatsApp",
-    wa: isPt
-      ? "Olá, gostaria de um orçamento"
-      : "Hi, I'd like to request a quote",
+    wa: isPt ? "Olá, gostaria de um orçamento" : "Hi, I'd like to request a quote",
   };
 
   const handleToken = useCallback((token: string) => {
@@ -320,7 +318,9 @@ export default function Contact() {
                 <ShieldCheck
                   size={22}
                   aria-hidden="true"
-                  className={humanConfirmed ? "text-[var(--color-primary)]" : "text-[var(--color-muted)]"}
+                  className={
+                    humanConfirmed ? "text-[var(--color-primary)]" : "text-[var(--color-muted)]"
+                  }
                 />
               </label>
             )}

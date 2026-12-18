@@ -111,7 +111,10 @@ export default function CaseGsec() {
           </a>
         </div>
 
-        <figure className="about-reveal mx-auto w-full max-w-[300px] sm:max-w-[320px]" style={vars({ "--i": 1 })}>
+        <figure
+          className="about-reveal mx-auto w-full max-w-[300px] sm:max-w-[320px]"
+          style={vars({ "--i": 1 })}
+        >
           <div className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-2xl shadow-black/60">
             <video
               ref={videoRef}
@@ -129,7 +132,10 @@ export default function CaseGsec() {
               aria-describedby="case-video-desc"
             />
           </div>
-          <figcaption id="case-video-desc" className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]">
+          <figcaption
+            id="case-video-desc"
+            className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]"
+          >
             {c.video_caption}
           </figcaption>
         </figure>
