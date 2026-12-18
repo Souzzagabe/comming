@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import type { CSSProperties, PointerEvent } from "react";
+import { Fragment, type CSSProperties, type PointerEvent } from "react";
 import {
   ArrowUpRight,
   Code2,
@@ -63,6 +63,40 @@ const traits: Trait[] = [
 ];
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+/** Palavras do manifesto que ganham o marca-texto amarelo (já existem no texto, PT e EN). */
+const HIGHLIGHT = new Set(["Lead", "Full", "Stack", "Developer", "Rezervo", "GSEC"]);
+
+/**
+ * Momento 2: o primeiro parágrafo vira um manifesto que acende palavra por palavra
+ * conforme a rolagem (CSS puro, timeline nomeada no próprio parágrafo). O leitor de tela
+ * lê a versão inteira (sr-only); a versão quebrada em palavras é só visual.
+ */
+function Manifesto({ text }: { text: string }) {
+  const words = text.split(" ");
+  const total = words.length;
+  return (
+    <div className="about-manifesto">
+      <p className="sr-only">{text}</p>
+      <p className="about-manifesto-text" aria-hidden="true">
+        {words.map((word, i) => {
+          const bare = word.replace(/[.,:;]+$/, "");
+          return (
+            <Fragment key={`${word}-${i}`}>
+              {i > 0 && " "}
+              <span
+                className={`about-word${HIGHLIGHT.has(bare) ? " about-word-mark" : ""}`}
+                style={vars({ "--p": (i / total).toFixed(4) })}
+              >
+                {word}
+              </span>
+            </Fragment>
+          );
+        })}
+      </p>
+    </div>
+  );
+}
 
 /** Luz do hover que segue o cursor dentro do card (só mouse). */
 function trackPointer(event: PointerEvent<HTMLElement>) {
@@ -127,7 +161,7 @@ export default function About() {
     <section
       id="sobre"
       aria-labelledby="sobre-title"
-      className="relative scroll-reveal overflow-hidden bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
+      className="relative scroll-reveal overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
     >
       <div
         className="absolute inset-x-0 top-0 h-px"
@@ -148,40 +182,41 @@ export default function About() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-8 md:px-14">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="about-reveal" style={vars({ "--i": 0 })}>
+          <div className="mb-5 flex items-center gap-3">
+            <div className="h-px w-8 bg-[var(--color-primary)]" aria-hidden="true" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--color-primary)]">
+              {t.about.label}
+            </span>
+          </div>
+
+          <h2
+            id="sobre-title"
+            className="title-3d font-black leading-[1.05] tracking-tight text-balance"
+          >
+            <span className="block" style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}>
+              {t.about.title1}
+            </span>
+            {/* text-shadow:none → o `main h2` global desenhava a sombra atrás do
+                    texto transparente e deixava o gradiente "sujo" */}
+            <span
+              className="title-3d-accent block pb-[0.1em]"
+              style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
+            >
+              {t.about.title2}
+            </span>
+          </h2>
+        </div>
+
+        <Manifesto text={t.about.p1} />
+
+        <div className="mt-14 grid items-start gap-10 sm:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           {/* LEFT */}
           <div>
-            <div className="about-reveal" style={vars({ "--i": 0 })}>
-              <div className="mb-5 flex items-center gap-3">
-                <div className="h-px w-8 bg-[var(--color-primary)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--color-primary)]">
-                  {t.about.label}
-                </span>
-              </div>
-
-              <h2
-                id="sobre-title"
-                className="title-3d font-black leading-[1.05] tracking-tight text-balance"
-              >
-                <span className="block" style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}>
-                  {t.about.title1}
-                </span>
-                {/* text-shadow:none → o `main h2` global desenhava a sombra atrás do
-                    texto transparente e deixava o gradiente "sujo" */}
-                <span
-                  className="title-3d-accent block pb-[0.1em]"
-                  style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
-                >
-                  {t.about.title2}
-                </span>
-              </h2>
-            </div>
-
             <div
-              className="about-reveal mt-8 space-y-4 text-sm leading-relaxed text-[var(--color-muted)] md:text-base"
+              className="about-reveal space-y-4 text-sm leading-relaxed text-[var(--color-muted)] md:text-base"
               style={vars({ "--i": 1 })}
             >
-              <p>{t.about.p1}</p>
               <p>{t.about.p2}</p>
               <p>{t.about.p4}</p>
             </div>

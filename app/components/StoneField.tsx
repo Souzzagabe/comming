@@ -348,7 +348,9 @@ function buildRock(shape: Shape, seed: number): Float32Array {
 
   const data: number[] = [];
   for (const { p, orig } of tris) {
-    let [a, b, c] = p.map((q): V3 => [q[0] / maxR, q[1] / maxR, q[2] / maxR]);
+    const [a, b0, c0] = p.map((q): V3 => [q[0] / maxR, q[1] / maxR, q[2] / maxR]);
+    let b = b0;
+    let c = c0;
     let o = orig;
     let n = norm(cross(sub(b, a), sub(c, a)));
     const centroid: V3 = [
@@ -478,7 +480,14 @@ void main() {
 
 /* ── componente ────────────────────────────────────────────────────────── */
 
-export default function StoneField({ variant = "hero" }: { variant?: Variant }) {
+export default function StoneField({
+  variant = "hero",
+  exitSelector,
+}: {
+  variant?: Variant;
+  /** Elemento cuja entrada na tela marca a "saída" do hero: as pedras voam na direção da câmera. */
+  exitSelector?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -497,6 +506,7 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const rocks = variant === "hero" ? HERO : SERVICES;
+    const exitEl = exitSelector ? document.querySelector<HTMLElement>(exitSelector) : null;
 
     /* programa */
     const compile = (type: number, src: string) => {
@@ -618,6 +628,14 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
 
       const rect = host.getBoundingClientRect();
       const scrollP = Math.max(-1, Math.min(1, -rect.top / H));
+      // Saída (0..1): enquanto o espaçador do hero entra na tela, as pedras se espalham e
+      // passam pela câmera. Sem o espaçador (movimento reduzido / sem suporte) fica 0.
+      let exitP = 0;
+      if (animate && exitEl && exitEl.offsetHeight > 0) {
+        const er = exitEl.getBoundingClientRect();
+        exitP = Math.max(0, Math.min(1, (window.innerHeight - er.top) / er.height));
+      }
+      const burst = exitP * exitP;
       const wide = W >= 960;
       const unit = wide
         ? Math.max(0.7, Math.min(1.5, W / 1440))
@@ -644,11 +662,17 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
         const px = animate ? pointer.x : 0;
         const py = animate ? pointer.y : 0;
 
-        const x = fx * W - px * 46 * depth * unit + bobX;
-        const y = fy * H - py * 34 * depth * unit + bob - scrollP * H * 0.1 * (rock.z / 300);
+        let x = fx * W - px * 46 * depth * unit + bobX;
+        let y = fy * H - py * 34 * depth * unit + bob - scrollP * H * 0.1 * (rock.z / 300);
+        if (burst > 0) {
+          x = W / 2 + (x - W / 2) * (1 + 1.5 * burst);
+          y = H / 2 + (y - H / 2) * (1 + 1.2 * burst);
+        }
 
-        const rx = i * 0.9 + rock.spin[0] * t * (animate ? 1 : 0) + py * 0.5 + scrollP * 0.9;
-        const ry = i * 1.3 + rock.spin[1] * t * (animate ? 1 : 0) + px * 0.7 - scrollP * 0.6;
+        const rx =
+          i * 0.9 + rock.spin[0] * t * (animate ? 1 : 0) + py * 0.5 + scrollP * 0.9 + burst * 4;
+        const ry =
+          i * 1.3 + rock.spin[1] * t * (animate ? 1 : 0) + px * 0.7 - scrollP * 0.6 - burst * 3;
         const rz = i * 0.6 + rock.spin[2] * t * (animate ? 1 : 0);
         const R = rotation(rx, ry, rz);
         const s = size / 2;
@@ -661,7 +685,7 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
         }
         model[12] = x - W / 2;
         model[13] = H / 2 - y;
-        model[14] = rock.z;
+        model[14] = rock.z + burst * camDist * 0.5;
         model[15] = 1;
 
         gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -675,7 +699,7 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
           gl.uniform3f(uni.spec, 0.62, 0.62, 0.68);
         }
         gl.uniform1f(uni.soft, rock.soft ? 1 : 0);
-        gl.uniform1f(uni.fade, Math.min(1, e * 2));
+        gl.uniform1f(uni.fade, Math.min(1, e * 2) * (1 - Math.max(0, exitP - 0.85) / 0.15));
         gl.bindVertexArray(mesh.vao);
         gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
       }
@@ -740,7 +764,7 @@ export default function StoneField({ variant = "hero" }: { variant?: Variant }) 
       meshes.forEach((m) => gl.deleteVertexArray(m.vao));
       gl.deleteProgram(program);
     };
-  }, [variant]);
+  }, [variant, exitSelector]);
 
   return (
     <canvas ref={canvasRef} className={`stone-canvas stone-canvas-${variant}`} aria-hidden="true" />

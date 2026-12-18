@@ -52,6 +52,100 @@ const PEBBLES = [
 /** Helper para tipar custom properties CSS inline (--w, --i, --t...). */
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
+/* ── Estilhaços: o hero "se quebra" em lascas pretas ao rolar ──
+   Malha de triângulos fixa (gerada uma vez, sem aleatoriedade em runtime → igual no
+   servidor e no cliente). Cada lasca é um elemento do tamanho do próprio triângulo
+   (camadas pequenas) e chega voando de fora; as de baixo chegam primeiro. */
+type Shard = { style: CSSProperties };
+
+function buildShards(cols: number, rows: number): Shard[] {
+  // ruído determinístico
+  let seed = 7;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const pts: [number, number][][] = [];
+  for (let r = 0; r <= rows; r++) {
+    const row: [number, number][] = [];
+    for (let c = 0; c <= cols; c++) {
+      const edgeX = c === 0 || c === cols;
+      const edgeY = r === 0 || r === rows;
+      const x = (c / cols) * 100 + (edgeX ? 0 : (rnd() - 0.5) * (70 / cols));
+      const y = (r / rows) * 100 + (edgeY ? 0 : (rnd() - 0.5) * (70 / rows));
+      row.push([x, y]);
+    }
+    pts.push(row);
+  }
+
+  const tris: [number, number][][] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const a = pts[r][c];
+      const b = pts[r][c + 1];
+      const d = pts[r + 1][c];
+      const e = pts[r + 1][c + 1];
+      if ((r + c) % 2 === 0) tris.push([a, b, e], [a, e, d]);
+      else tris.push([a, b, d], [b, e, d]);
+    }
+  }
+
+  const f = (n: number) => Number(n.toFixed(2));
+  return tris.map((tri, i) => {
+    const xs = tri.map((p) => p[0]);
+    const ys = tri.map((p) => p[1]);
+    // 0,6% de sobra evita frestas amarelas entre as lascas
+    const minX = Math.max(0, Math.min(...xs) - 0.6);
+    const maxX = Math.min(100, Math.max(...xs) + 0.6);
+    const minY = Math.max(0, Math.min(...ys) - 0.6);
+    const maxY = Math.min(100, Math.max(...ys) + 0.6);
+    const w = maxX - minX;
+    const h = maxY - minY;
+    const cx = xs.reduce((s, v) => s + v, 0) / 3;
+    const cy = ys.reduce((s, v) => s + v, 0) / 3;
+    const poly = tri
+      .map(([x, y]) => {
+        // empurra cada vértice um pouco para fora do centro do triângulo
+        const px = x + (x - cx) * 0.04;
+        const py = y + (y - cy) * 0.04;
+        return `${f(((px - minX) / w) * 100)}% ${f(((py - minY) / h) * 100)}%`;
+      })
+      .join(", ");
+    // direção: do centro do hero para fora, e sempre um pouco de baixo
+    const dx = cx - 50;
+    const dy = cy - 50;
+    const dist = Math.hypot(dx, dy) || 1;
+    const start = (1 - cy / 100) * 46 + rnd() * 10; // de baixo para cima
+    return {
+      style: vars({
+        left: `${f(minX)}%`,
+        top: `${f(minY)}%`,
+        width: `${f(w)}%`,
+        height: `${f(h)}%`,
+        clipPath: `polygon(${poly})`,
+        "--tx": `${f((dx / dist) * 55)}vmax`,
+        "--ty": `${f((dy / dist) * 40 + 35)}vmax`,
+        "--rot": `${f((rnd() - 0.5) * 220)}deg`,
+        "--a": `${f(start)}%`,
+        "--b": `${f(Math.min(100, start + 38))}%`,
+        "--shade": i % 3,
+      }),
+    };
+  });
+}
+
+const SHARDS = buildShards(5, 4);
+
+/** Destino de cada palavra do título quando o hero se desfaz (ângulo áureo). */
+function scatter(index: number) {
+  const angle = index * 2.39996 + 0.6;
+  return vars({
+    "--fx": `${(Math.cos(angle) * 34).toFixed(1)}vw`,
+    "--fy": `${(Math.sin(angle) * 26 - 18).toFixed(1)}svh`,
+    "--fr": `${((index % 2 ? 1 : -1) * (18 + index * 7)).toFixed(0)}deg`,
+  });
+}
+
 /** Quebra o texto em palavras; cada uma sobe de dentro de uma máscara. */
 function TitleWords({
   text,
@@ -67,7 +161,7 @@ function TitleWords({
     <>
       {words.map((word, i) => {
         const mask = (
-          <span className="hero-word-mask">
+          <span className="hero-word-mask" style={scatter(offset + i)}>
             <span className="hero-word" style={vars({ "--w": offset + i })}>
               {word}
             </span>
@@ -138,8 +232,21 @@ function releaseButton(event: PointerEvent<HTMLElement>) {
 export default function Hero() {
   const { t } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
 
   const title1Words = t.hero.title1.split(" ").length;
+
+  // Altura real do hero → CSS calcula onde ele "gruda" (no celular ele é mais alto que a tela).
+  useEffect(() => {
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    if (!section || !pin) return;
+    const measure = () => pin.style.setProperty("--hero-h", `${section.offsetHeight}px`);
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(section);
+    measure();
+    return () => resizeObserver.disconnect();
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -237,134 +344,147 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" ref={sectionRef} className="hero-section relative isolate overflow-hidden">
-      <div className="hero-grid pointer-events-none absolute inset-0" />
-      <div className="hero-ambient-glow pointer-events-none absolute" />
-      <div className="hero-spotlight pointer-events-none absolute" aria-hidden="true" />
-      <div
-        className="stone-dust hero-dust pointer-events-none absolute inset-0"
-        aria-hidden="true"
-      />
-      <StoneField variant="hero" />
-
-      {PEBBLES.map((className, index) => (
+    <div ref={pinRef} className="hero-pin">
+      <section id="home" ref={sectionRef} className="hero-section relative isolate overflow-hidden">
+        <div className="hero-grid pointer-events-none absolute inset-0" />
+        <div className="hero-ambient-glow pointer-events-none absolute" />
+        <div className="hero-spotlight pointer-events-none absolute" aria-hidden="true" />
         <div
-          key={className}
-          style={vars({ "--depth": 22 + index * 6, "--i": index })}
-          className={`hero-pebble ${className} pointer-events-none absolute`}
+          className="stone-dust hero-dust pointer-events-none absolute inset-0"
           aria-hidden="true"
-        >
-          <span />
-        </div>
-      ))}
+        />
+        <StoneField variant="hero" exitSelector="[data-hero-exit]" />
 
-      <div className="hero-layout relative z-10 mx-auto">
-        <div className="hero-art-frame relative">
-          <div className="hero-art-orbit pointer-events-none absolute inset-0" />
-          <div className="hero-scroll-parallax absolute inset-0">
-            <div className="hero-image-reveal absolute inset-0" aria-hidden="true">
-              <Image
-                src="/Gemini_Generated_Image_.webp"
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 75vw, 48vw"
-                className="hero-art-image object-contain object-center"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-copy">
+        {PEBBLES.map((className, index) => (
           <div
-            style={vars({ "--depth": 36, "--i": 7 })}
-            className="hero-pebble hero-pebble-copy pointer-events-none absolute"
+            key={className}
+            style={vars({ "--depth": 22 + index * 6, "--i": index })}
+            className={`hero-pebble ${className} pointer-events-none absolute`}
             aria-hidden="true"
           >
             <span />
           </div>
+        ))}
 
-          <div className="hero-meta mb-6 flex flex-wrap items-center gap-2">
-            <div className="hero-availability hero-enter hero-enter-1 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
-              <span className="hero-status-dot relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full opacity-50" />
-                <span className="relative inline-flex size-2 rounded-full" />
-              </span>
-              {t.hero.available}
+        <div className="hero-layout relative z-10 mx-auto">
+          <div className="hero-art-frame relative">
+            <div className="hero-art-orbit pointer-events-none absolute inset-0" />
+            <div className="hero-scroll-parallax absolute inset-0">
+              <div className="hero-image-reveal absolute inset-0" aria-hidden="true">
+                <Image
+                  src="/Gemini_Generated_Image_.webp"
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 75vw, 48vw"
+                  className="hero-art-image object-contain object-center"
+                />
+              </div>
             </div>
-            <PortoAlegreClock />
           </div>
 
-          <h1 className="hero-title">
-            <span className="block">
-              <TitleWords text={t.hero.title1} />
-            </span>
-            <span className="hero-title-accent">
-              <TitleWords text={t.hero.title2} offset={title1Words} underlineLast />
-            </span>
-          </h1>
-
-          <p className="hero-role hero-enter hero-enter-2 mt-5 text-xs font-medium uppercase leading-relaxed tracking-[0.12em] sm:text-sm">
-            {t.hero.role}
-          </p>
-          <p className="hero-description hero-enter hero-enter-3 mt-4 text-sm leading-relaxed sm:text-base">
-            {t.hero.description}
-          </p>
-
-          <ul className="hero-tech-list mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
-            {TECHS.map((tech, i) => (
-              <li
-                key={tech}
-                style={vars({ "--t": i })}
-                className="hero-tech rounded-full px-3 py-1.5 font-mono text-[10px]"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-
-          <div className="hero-actions hero-enter hero-enter-5 mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#servicos"
-              onPointerMove={pullButton}
-              onPointerLeave={releaseButton}
-              className="hero-magnetic hero-primary-button inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm font-bold"
+          <div className="hero-copy">
+            <div
+              style={vars({ "--depth": 36, "--i": 7 })}
+              className="hero-pebble hero-pebble-copy pointer-events-none absolute"
+              aria-hidden="true"
             >
-              {t.hero.cta_projects}
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a
-              href="#contato"
-              onPointerMove={pullButton}
-              onPointerLeave={releaseButton}
-              className="hero-magnetic hero-secondary-button inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-            >
-              {t.hero.cta_contact}
-            </a>
-          </div>
-        </div>
-      </div>
+              <span />
+            </div>
 
-      <div className="hero-scroll absolute left-5 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:left-8 lg:left-12">
-        <ArrowDown size={14} aria-hidden="true" />
-        {t.hero.scroll}
-      </div>
-
-      {/* Faixa inclinada: transição visual hero → próxima seção (decorativa) */}
-      <div className="hero-marquee" aria-hidden="true">
-        <div className="hero-marquee-track">
-          {[0, 1].map((group) => (
-            <div key={group} className="hero-marquee-group">
-              {MARQUEE_ROW.map((word, i) => (
-                <span key={`${word}-${i}`} className="hero-marquee-item">
-                  {word}
-                  <span className="hero-marquee-dot" />
+            <div className="hero-meta mb-6 flex flex-wrap items-center gap-2">
+              <div className="hero-availability hero-enter hero-enter-1 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
+                <span className="hero-status-dot relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full opacity-50" />
+                  <span className="relative inline-flex size-2 rounded-full" />
                 </span>
-              ))}
+                {t.hero.available}
+              </div>
+              <PortoAlegreClock />
             </div>
-          ))}
+
+            <h1 className="hero-title">
+              <span className="block">
+                <TitleWords text={t.hero.title1} />
+              </span>
+              <span className="hero-title-accent">
+                <TitleWords text={t.hero.title2} offset={title1Words} underlineLast />
+              </span>
+            </h1>
+
+            <p className="hero-role hero-enter hero-enter-2 mt-5 text-xs font-medium uppercase leading-relaxed tracking-[0.12em] sm:text-sm">
+              {t.hero.role}
+            </p>
+            <p className="hero-description hero-enter hero-enter-3 mt-4 text-sm leading-relaxed sm:text-base">
+              {t.hero.description}
+            </p>
+
+            <ul className="hero-tech-list mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
+              {TECHS.map((tech, i) => (
+                <li
+                  key={tech}
+                  style={vars({ "--t": i })}
+                  className="hero-tech rounded-full px-3 py-1.5 font-mono text-[10px]"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            <div className="hero-actions hero-enter hero-enter-5 mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#servicos"
+                onPointerMove={pullButton}
+                onPointerLeave={releaseButton}
+                className="hero-magnetic hero-primary-button inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm font-bold"
+              >
+                {t.hero.cta_projects}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                href="#contato"
+                onPointerMove={pullButton}
+                onPointerLeave={releaseButton}
+                className="hero-magnetic hero-secondary-button inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+              >
+                {t.hero.cta_contact}
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+
+        <div className="hero-scroll absolute left-5 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:left-8 lg:left-12">
+          <ArrowDown size={14} aria-hidden="true" />
+          {t.hero.scroll}
+        </div>
+
+        {/* Faixa inclinada: transição visual hero → próxima seção (decorativa) */}
+        <div className="hero-marquee" aria-hidden="true">
+          <div className="hero-marquee-track">
+            {[0, 1].map((group) => (
+              <div key={group} className="hero-marquee-group">
+                {MARQUEE_ROW.map((word, i) => (
+                  <span key={`${word}-${i}`} className="hero-marquee-item">
+                    {word}
+                    <span className="hero-marquee-dot" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Momento 1: ao rolar, o hero se quebra em lascas pretas que viram o fundo da
+          próxima seção. Só com scroll-driven animations e sem movimento reduzido. */}
+        <div className="hero-shatter" aria-hidden="true">
+          {SHARDS.map((shard, i) => (
+            <span key={i} className="hero-shard" style={shard.style} />
+          ))}
+          <span className="hero-shatter-seal" />
+        </div>
+      </section>
+      {/* Trecho de rolagem em que o hero fica parado enquanto se desfaz */}
+      <div className="hero-pin-spacer" data-hero-exit aria-hidden="true" />
+    </div>
   );
 }

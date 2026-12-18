@@ -1,7 +1,7 @@
 "use client";
 
-import type { CSSProperties, PointerEvent } from "react";
-import { Briefcase, MapPin } from "lucide-react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
+import { ArrowRight, Briefcase, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 
 type Lang = "pt" | "en";
@@ -186,16 +186,79 @@ function trackPointer(event: PointerEvent<HTMLElement>) {
   el.style.setProperty("--my", `${event.clientY - rect.top}px`);
 }
 
+/** Mesma condição do CSS para o modo "trilho horizontal" (telas largas e altas o bastante). */
+const PIN_QUERY =
+  "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+
 export default function Experience() {
   const { locale } = useI18n();
   const lang: Lang = locale === "pt" ? "pt" : "en";
   const isPt = lang === "pt";
+  const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  /*
+   * Momento 3: em telas largas a seção fica parada e a experiência corre na horizontal
+   * enquanto a pessoa rola na vertical. O movimento é 100% CSS (view-timeline); o JS só
+   * mede quanto o trilho precisa andar (--exp-shift) quando o tamanho muda, e leva a
+   * rolagem até o cartão que recebe foco pelo teclado.
+   */
+  useEffect(() => {
+    const section = sectionRef.current;
+    const pin = pinRef.current;
+    const track = trackRef.current;
+    if (!section || !pin || !track) return;
+    const supported = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+    if (!supported) return;
+    const query = window.matchMedia(PIN_QUERY);
+
+    const measure = () => {
+      if (!query.matches) {
+        delete section.dataset.pin;
+        section.style.removeProperty("--exp-shift");
+        return;
+      }
+      section.dataset.pin = "on";
+      const shift = Math.max(0, track.scrollWidth - pin.clientWidth);
+      section.style.setProperty("--exp-shift", `${shift}px`);
+    };
+
+    // Teclado: ao focar um link dentro de um cartão, rola até o cartão ficar no centro.
+    const onFocus = (event: FocusEvent) => {
+      if (section.dataset.pin !== "on") return;
+      const card = (event.target as HTMLElement).closest<HTMLElement>("[data-exp-card]");
+      if (!card) return;
+      const shift = Math.max(0, track.scrollWidth - pin.clientWidth);
+      const cardBox = card.getBoundingClientRect();
+      const trackBox = track.getBoundingClientRect();
+      const centered = cardBox.left - trackBox.left - (pin.clientWidth - cardBox.width) / 2;
+      const left = Math.min(shift, Math.max(0, centered));
+      const pinTop = pin.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: pinTop + left, behavior: "instant" });
+    };
+
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(track);
+    resizeObserver.observe(pin);
+    query.addEventListener("change", measure);
+    track.addEventListener("focusin", onFocus);
+    measure();
+    return () => {
+      resizeObserver.disconnect();
+      query.removeEventListener("change", measure);
+      track.removeEventListener("focusin", onFocus);
+      delete section.dataset.pin;
+      section.style.removeProperty("--exp-shift");
+    };
+  }, []);
 
   return (
     <section
       id="experiencia"
+      ref={sectionRef}
       aria-labelledby="experiencia-title"
-      className="relative scroll-reveal overflow-hidden bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
+      className="exp-section relative bg-[var(--color-background)]"
     >
       <div
         className="absolute inset-x-0 top-0 h-px"
@@ -206,111 +269,127 @@ export default function Experience() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-8 md:px-14">
-        <div className="about-reveal mb-10 sm:mb-14" style={vars({ "--i": 0 })}>
-          <div className="mb-5 flex items-center gap-3">
-            <div className="h-px w-8 bg-[var(--color-primary)]" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--color-primary)]">
-              {isPt ? "Experiência" : "Experience"}
-            </span>
-          </div>
-          <h2
-            id="experiencia-title"
-            className="title-3d max-w-3xl font-black leading-[1.05] tracking-tight text-balance"
-            style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
+      <div ref={pinRef} className="exp-pin">
+        <div className="exp-sticky relative py-16 sm:py-20 md:py-32">
+          {/* nomes das empresas em letras gigantes, correndo ao contrário (decorativo) */}
+          <p className="exp-ghost" aria-hidden="true">
+            {JOBS.map((job) => job.company).join(" · ")}
+          </p>
+          <div
+            ref={trackRef}
+            className="exp-track relative mx-auto max-w-7xl px-4 sm:px-8 md:px-14"
           >
-            {isPt ? "Onde já entreguei" : "Where I've shipped"}
-          </h2>
-        </div>
-
-        <ol className="experience-list relative space-y-5 sm:space-y-6">
-          {JOBS.map((job, i) => (
-            <li
-              key={job.company}
-              className="about-reveal relative md:pl-12"
-              style={vars({ "--i": i + 1 })}
-            >
-              <span
-                className="experience-dot"
-                data-current={job.current ? "true" : "false"}
-                aria-hidden="true"
+            <div className="exp-intro about-reveal mb-10 sm:mb-14" style={vars({ "--i": 0 })}>
+              <div className="mb-5 flex items-center gap-3">
+                <div className="h-px w-8 bg-[var(--color-primary)]" aria-hidden="true" />
+                <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--color-primary)]">
+                  {isPt ? "Experiência" : "Experience"}
+                </span>
+              </div>
+              <h2
+                id="experiencia-title"
+                className="title-3d max-w-3xl font-black leading-[1.05] tracking-tight text-balance"
+                style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
               >
-                <span />
-              </span>
+                {isPt ? "Onde já entreguei" : "Where I've shipped"}
+              </h2>
+              <ArrowRight size={40} className="exp-intro-arrow" aria-hidden="true" />
+            </div>
 
-              <article
-                onPointerMove={trackPointer}
-                className="about-card grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,15rem)_1fr] lg:gap-10"
-              >
-                <header className="space-y-2">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-primary)]">
-                    {job.period[lang]}
-                  </p>
-                  <h3 className="text-lg font-bold text-[var(--color-foreground)]">
-                    {job.url ? (
-                      <a
-                        href={job.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-[var(--color-primary)] underline-offset-4 transition-colors hover:text-[var(--color-primary)] focus-visible:text-[var(--color-primary)]"
-                      >
-                        {job.company}
-                        <span className="sr-only">
-                          {isPt ? " (abre em nova aba)" : " (opens in a new tab)"}
-                        </span>
-                      </a>
-                    ) : (
-                      job.company
-                    )}
-                  </h3>
-                  <p className="flex items-center gap-2 text-sm text-[var(--color-foreground)]/80">
-                    <Briefcase size={14} aria-hidden="true" />
-                    {job.role[lang]}
-                  </p>
-                  <p className="flex items-center gap-2 text-xs text-[var(--color-muted)]">
-                    <MapPin size={13} aria-hidden="true" />
-                    {job.place[lang]} · {job.kind[lang]}
-                  </p>
-                </header>
-
-                <div className="min-w-0">
-                  <p className="text-sm leading-relaxed text-[var(--color-foreground)] md:text-base">
-                    {job.summary[lang]}
-                  </p>
-
-                  <ul className="mt-4 space-y-2.5">
-                    {job.highlights.map((item) => (
-                      <li
-                        key={item.en}
-                        className="flex gap-3 text-sm leading-relaxed text-[var(--color-muted)]"
-                      >
-                        <span
-                          className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
-                          aria-hidden="true"
-                        />
-                        <span>{item[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <ul
-                    className="mt-5 flex flex-wrap gap-2"
-                    aria-label={isPt ? "Tecnologias" : "Technologies"}
+            <ol className="exp-list relative space-y-5 sm:space-y-6">
+              {JOBS.map((job, i) => (
+                <li
+                  key={job.company}
+                  data-exp-card
+                  className="exp-item about-reveal relative"
+                  style={vars({ "--i": i + 1 })}
+                >
+                  <span
+                    className="experience-dot"
+                    data-current={job.current ? "true" : "false"}
+                    aria-hidden="true"
                   >
-                    {job.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="experience-tech rounded-full border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-1 font-mono text-xs text-[var(--color-muted)]"
+                    <span />
+                  </span>
+
+                  <article
+                    onPointerMove={trackPointer}
+                    className="about-card grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,15rem)_1fr] lg:gap-10"
+                  >
+                    <header className="space-y-2">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-primary)]">
+                        {job.period[lang]}
+                      </p>
+                      <h3 className="text-lg font-bold text-[var(--color-foreground)]">
+                        {job.url ? (
+                          <a
+                            href={job.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-[var(--color-primary)] underline-offset-4 transition-colors hover:text-[var(--color-primary)] focus-visible:text-[var(--color-primary)]"
+                          >
+                            {job.company}
+                            <span className="sr-only">
+                              {isPt ? " (abre em nova aba)" : " (opens in a new tab)"}
+                            </span>
+                          </a>
+                        ) : (
+                          job.company
+                        )}
+                      </h3>
+                      <p className="flex items-center gap-2 text-sm text-[var(--color-foreground)]/80">
+                        <Briefcase size={14} aria-hidden="true" />
+                        {job.role[lang]}
+                      </p>
+                      <p className="flex items-center gap-2 text-xs text-[var(--color-muted)]">
+                        <MapPin size={13} aria-hidden="true" />
+                        {job.place[lang]} · {job.kind[lang]}
+                      </p>
+                    </header>
+
+                    <div className="min-w-0">
+                      <p className="text-sm leading-relaxed text-[var(--color-foreground)] md:text-base">
+                        {job.summary[lang]}
+                      </p>
+
+                      <ul className="mt-4 space-y-2.5">
+                        {job.highlights.map((item) => (
+                          <li
+                            key={item.en}
+                            className="flex gap-3 text-sm leading-relaxed text-[var(--color-muted)]"
+                          >
+                            <span
+                              className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-[var(--color-primary)]"
+                              aria-hidden="true"
+                            />
+                            <span>{item[lang]}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <ul
+                        className="mt-5 flex flex-wrap gap-2"
+                        aria-label={isPt ? "Tecnologias" : "Technologies"}
                       >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ol>
+                        {job.stack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="experience-tech rounded-full border border-[var(--color-border)] bg-[var(--color-background)] px-3 py-1 font-mono text-xs text-[var(--color-muted)]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="exp-progress" aria-hidden="true">
+            <span />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import {
+  Fragment,
   useCallback,
   useRef,
   useState,
@@ -27,6 +28,48 @@ const WHATSAPP_NUMBER = "5551989125407";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
+
+/**
+ * Momento 5: as letras do título chegam espalhadas e se montam com a rolagem (CSS puro).
+ * O leitor de tela lê o texto inteiro (sr-only); as letras soltas são só visuais.
+ * Deslocamentos fixos (pseudoaleatórios) para o servidor e o navegador baterem.
+ */
+function AssembleText({ text }: { text: string }) {
+  let n = 0;
+  return (
+    <>
+      <span className="sr-only">{text}</span>
+      <span className="assemble" aria-hidden="true">
+        {text.split(" ").map((word, w) => (
+          <Fragment key={`${word}-${w}`}>
+            {w > 0 && " "}
+            <span className="assemble-word">
+              {Array.from(word).map((char, c) => {
+                const i = n++;
+                const a = Math.sin(i * 12.9898) * 43758.5453;
+                const r = a - Math.floor(a);
+                return (
+                  <span
+                    key={c}
+                    className="assemble-char"
+                    style={vars({
+                      "--ax": `${((r - 0.5) * 2.4).toFixed(2)}em`,
+                      "--ay": `${(((i * 7) % 5) - 2) * 0.9}em`,
+                      "--ar": `${Math.round((r - 0.5) * 140)}deg`,
+                      "--ad": `${((i % 9) * 2).toFixed(0)}%`,
+                    })}
+                  >
+                    {char}
+                  </span>
+                );
+              })}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </>
+  );
+}
 
 /* text-base no mobile evita o zoom automático do iOS ao focar o campo */
 const FIELD =
@@ -174,7 +217,7 @@ export default function Contact() {
     <section
       id="contato"
       aria-labelledby="contato-title"
-      className="section-glow-top relative scroll-reveal overflow-hidden py-16 sm:py-20 md:py-32"
+      className="section-glow-top relative scroll-reveal overflow-clip py-16 sm:py-20 md:py-32"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
@@ -200,10 +243,10 @@ export default function Contact() {
           </div>
           <h2
             id="contato-title"
-            className="title-3d max-w-3xl font-black leading-[1.05] tracking-tight text-balance"
+            className="contact-title title-3d max-w-3xl font-black leading-[1.05] tracking-tight text-balance"
             style={{ fontSize: "clamp(2rem, 4.6vw, 3.5rem)" }}
           >
-            {t.contact.title}
+            <AssembleText text={t.contact.title} />
           </h2>
           <p className="mt-4 max-w-xl text-[var(--color-muted)]">{t.contact.description}</p>
         </div>

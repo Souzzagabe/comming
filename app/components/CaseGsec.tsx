@@ -43,7 +43,7 @@ export default function CaseGsec() {
     <section
       id="case"
       aria-labelledby="case-title"
-      className="relative scroll-reveal overflow-hidden bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
+      className="case-section relative scroll-reveal overflow-clip bg-[var(--color-background)] py-16 sm:py-20 md:py-32"
     >
       <div
         className="absolute inset-x-0 top-0 h-px"
@@ -111,34 +111,38 @@ export default function CaseGsec() {
           </a>
         </div>
 
-        <figure
-          className="about-reveal mx-auto w-full max-w-[300px] sm:max-w-[320px]"
-          style={vars({ "--i": 1 })}
-        >
-          <div className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-2xl shadow-black/60">
-            <video
-              ref={videoRef}
-              className="block aspect-[9/16] w-full rounded-[1.5rem] bg-black object-cover"
-              src="/cases/gsec-demo.mp4"
-              poster="/cases/gsec-demo-poster.webp"
-              width={720}
-              height={1280}
-              muted
-              loop
-              playsInline
-              controls
-              preload="none"
-              aria-label={c.video_label}
-              aria-describedby="case-video-desc"
-            />
+        {/* Momento 4: um portal amarelo abre atrás do celular, que sobe deitado e se endireita
+            conforme a rolagem; "GSEC" gigante passa ao fundo (decorativo, CSS puro). */}
+        <div className="case-stage relative mx-auto w-full max-w-[300px] sm:max-w-[320px]">
+          <div className="case-portal" aria-hidden="true">
+            <span className="case-ghost">GSEC</span>
           </div>
-          <figcaption
-            id="case-video-desc"
-            className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]"
-          >
-            {c.video_caption}
-          </figcaption>
-        </figure>
+          <figure className="case-phone about-reveal relative w-full" style={vars({ "--i": 1 })}>
+            <div className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-2xl shadow-black/60">
+              <video
+                ref={videoRef}
+                className="block aspect-[9/16] w-full rounded-[1.5rem] bg-black object-cover"
+                src="/cases/gsec-demo.mp4"
+                poster="/cases/gsec-demo-poster.webp"
+                width={720}
+                height={1280}
+                muted
+                loop
+                playsInline
+                controls
+                preload="none"
+                aria-label={c.video_label}
+                aria-describedby="case-video-desc"
+              />
+            </div>
+            <figcaption
+              id="case-video-desc"
+              className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]"
+            >
+              {c.video_caption}
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
