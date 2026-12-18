@@ -28,7 +28,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("pt");
 
   useEffect(() => {
-    document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
+    const lang = locale === "pt" ? "pt-BR" : "en";
+    // Regravar o mesmo valor faz o navegador recalcular o estilo da página inteira.
+    if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {

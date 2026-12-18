@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { I18nProvider } from "./contexts/i18n-context";
 import CookieConsent from "./components/CookieConsent";
@@ -86,16 +85,14 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <MotionConfig reducedMotion="user">
-          <I18nProvider>
-            {children}
-            <SiteOnly>
-              <CookieConsent />
-              <JsonLd />
-              <Telemetry />
-            </SiteOnly>
-          </I18nProvider>
-        </MotionConfig>
+        <I18nProvider>
+          {children}
+          <SiteOnly>
+            <CookieConsent />
+            <JsonLd />
+            <Telemetry />
+          </SiteOnly>
+        </I18nProvider>
       </body>
     </html>
   );

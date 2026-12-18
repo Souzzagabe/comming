@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import HeroPortrait from "./HeroPortrait";
 
 type LoaderPhase = "loading" | "wink" | "exiting" | "done";
 
@@ -195,15 +195,8 @@ export default function PageLoader() {
             />
           </svg>
           <div className="page-loader-portrait">
-            <Image
-              src="/Gemini_Generated_Image_.webp"
-              alt="Gabriel de Souza"
-              fill
-              priority
-              /* mesmo `sizes` do Hero → o navegador baixa UMA versão da imagem e reaproveita */
-              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 75vw, 48vw"
-              className="page-loader-image"
-            />
+            {/* mesmo componente do Hero → o navegador baixa UMA versão da imagem e reaproveita */}
+            <HeroPortrait alt="Gabriel de Souza" className="page-loader-image" />
           </div>
 
           {/* easter egg discreto: ao chegar em 100%, um rostinho de traço fino pisca dentro do anel */}

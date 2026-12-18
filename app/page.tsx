@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
@@ -9,6 +10,11 @@ import PageLoader from "./components/PageLoader";
 import Experience from "./components/Experience";
 import CaseGsec from "./components/CaseGsec";
 
+/*
+ * Cada seção abaixo da dobra fica no seu próprio <Suspense>: o HTML vem pronto do servidor
+ * do mesmo jeito, mas o React "liga" (hidrata) uma seção por vez e devolve o controle ao
+ * navegador entre elas, em vez de travar a página numa tarefa longa só. Não cria elemento no DOM.
+ */
 export default function Home() {
   return (
     <>
@@ -21,14 +27,26 @@ export default function Home() {
 
       <main id="conteudo" className="relative z-10">
         <Hero />
-        <About />
-        <Experience />
-        <CaseGsec />
-        <Services />
-        <Contact />
+        <Suspense>
+          <About />
+        </Suspense>
+        <Suspense>
+          <Experience />
+        </Suspense>
+        <Suspense>
+          <CaseGsec />
+        </Suspense>
+        <Suspense>
+          <Services />
+        </Suspense>
+        <Suspense>
+          <Contact />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense>
+        <Footer />
+      </Suspense>
     </>
   );
 }

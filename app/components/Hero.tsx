@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
-import Image from "next/image";
+import HeroPortrait from "./HeroPortrait";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 import StoneField from "./StoneField";
@@ -371,14 +371,7 @@ export default function Hero() {
             <div className="hero-art-orbit pointer-events-none absolute inset-0" />
             <div className="hero-scroll-parallax absolute inset-0">
               <div className="hero-image-reveal absolute inset-0" aria-hidden="true">
-                <Image
-                  src="/Gemini_Generated_Image_.webp"
-                  alt=""
-                  fill
-                  priority
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 75vw, 48vw"
-                  className="hero-art-image object-contain object-center"
-                />
+                <HeroPortrait alt="" className="hero-art-image object-contain object-center" />
               </div>
             </div>
           </div>
