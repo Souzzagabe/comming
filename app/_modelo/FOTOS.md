@@ -102,3 +102,5 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 `premium-bar/vitoria-logo.webp` não é foto do Unsplash: é o logo público do próprio Boteco Vitória, recortado do fundo, usado só na prévia privada `/demo/boteco-vitoria-r8nq` (noindex) para apresentar o site ao bar. Não usar em exemplos públicos.
 
 `tattoo/olho-esboco.webp` não é foto separada: é o `tattoo/olho.webp` transformado em efeito de lápis por script, para o comparador "esboço x pele" da prévia privada `/demo/eduardo-pedde-t7kx`.
+
+`platinum/` não tem fotos do Unsplash: o logo e as fotos dos carros (Sentra, Argo e Kwid, com os ângulos lateral, traseira e interior recortados das montagens) vêm dos posts públicos do Instagram @platinumselection. Ficam só na prévia privada `/demo/platinum-selection-rkih` (noindex) para apresentar o site à loja. Não usar em exemplos públicos; no site final entram fotos próprias autorizadas.
