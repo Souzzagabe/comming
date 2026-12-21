@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Archivo, Cormorant_Garamond, IBM_Plex_Mono } from "next/font/google";
 import type { AutoDados, Carro } from "./dados";
 import Encomenda from "./Encomenda";
+import Garagem3D from "./Garagem3D";
 import MovimentoAuto from "./MovimentoAuto";
 import Showroom from "./Showroom";
 import "./auto.css";
+import "./garagem.css";
 
 /**
  * Site Premium de curadoria automotiva: grafite, platina e um fio de ouro.
@@ -243,6 +245,7 @@ export default function SiteAuto({ d }: { d: AutoDados }) {
         <nav className="ps-nav" aria-label="Seções">
           <a href="#curadoria">Curadoria</a>
           <a href="#selecao">Seleção</a>
+          <a href="#tempo-real">Em 3D</a>
           <a href="#encomenda">Encomendar</a>
         </nav>
         <a href={contato} {...externo} className="ps-btn ps-btn-ouro ps-topo-btn">
@@ -388,6 +391,9 @@ export default function SiteAuto({ d }: { d: AutoDados }) {
           </p>
         </section>
 
+        {/* 3b. Garagem em tempo real: carro em 3D, ficha oficial e comparativo */}
+        <Garagem3D fotos={Object.fromEntries(d.carros.map((c) => [c.id, c.foto]))} />
+
         {/* 4. Frase que acende palavra por palavra */}
         <section className="ps-frase-sec" aria-label="Transparência">
           <p className="ps-frase">
@@ -402,7 +408,7 @@ export default function SiteAuto({ d }: { d: AutoDados }) {
         {/* 5. Paixão por máquinas: números do feed contam até o valor */}
         <section className="ps-numeros" aria-labelledby="ps-numeros-titulo">
           <div className="ps-numeros-cabeca" data-rv>
-            <p className="ps-num">03 / Paixão por máquinas</p>
+            <p className="ps-num">04 / Paixão por máquinas</p>
             <h2 id="ps-numeros-titulo" className="ps-titulo">
               Antes de vender carro,
               <em>a gente ama carro.</em>
@@ -443,7 +449,7 @@ export default function SiteAuto({ d }: { d: AutoDados }) {
         {/* 6. Encomenda: o pedido sai por um botão de partida */}
         <section id="encomenda" className="ps-encomenda" aria-labelledby="ps-encomenda-titulo">
           <div className="ps-encomenda-cabeca" data-rv>
-            <p className="ps-num">04 / Encomende o seu</p>
+            <p className="ps-num">05 / Encomende o seu</p>
             <h2 id="ps-encomenda-titulo" className="ps-titulo">
               Diga o que procura.
               <em>A gente vai atrás.</em>
@@ -466,7 +472,7 @@ export default function SiteAuto({ d }: { d: AutoDados }) {
             <span className="ps-monograma">PV</span>
           </div>
           <div className="ps-atende-texto" data-rv>
-            <p className="ps-num">05 / Quem atende</p>
+            <p className="ps-num">06 / Quem atende</p>
             <h2 id="ps-atende-titulo" className="ps-titulo ps-titulo-menor">
               {d.atendente.nome}
               <em>{d.atendente.papel}</em>

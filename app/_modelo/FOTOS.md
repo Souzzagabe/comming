@@ -104,3 +104,5 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 `tattoo/olho-esboco.webp` não é foto separada: é o `tattoo/olho.webp` transformado em efeito de lápis por script, para o comparador "esboço x pele" da prévia privada `/demo/eduardo-pedde-t7kx`.
 
 `platinum/` não tem fotos do Unsplash: o logo e as fotos dos carros (Sentra, Argo e Kwid, com os ângulos lateral, traseira e interior recortados das montagens) vêm dos posts públicos do Instagram @platinumselection. Ficam só na prévia privada `/demo/platinum-selection-rkih` (noindex) para apresentar o site à loja. Não usar em exemplos públicos; no site final entram fotos próprias autorizadas.
+
+`platinum/3d/` guarda os modelos 3D da seção "Em tempo real" (Sentra e Argo, CC BY 4.0, do Sketchfab) e as capas tiradas desses modelos. Créditos, mudanças e o ponto de atenção sobre a origem do Sentra estão em `public/modelos/platinum/3d/LICENCAS.md`.

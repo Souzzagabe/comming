@@ -1,0 +1,681 @@
+/* ── 3. Garagem em tempo real: carro em 3D, ficha oficial e comparativo ── */
+.ps-garagem {
+  position: relative;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--borda) clamp(4rem, 8vw, 6.5rem);
+  background:
+    radial-gradient(ellipse 55% 40% at 30% 42%, rgb(231 233 236 / 0.05), transparent 70%),
+    linear-gradient(var(--carbono), #101215 40%, var(--carbono));
+  border-top: 1px solid var(--linha);
+}
+.ps-g-cabeca {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+.ps-g-cabeca .ps-num {
+  margin-bottom: 1.2rem;
+}
+
+/* abas dos carros */
+.ps-g-abas {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ps-g-aba {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 0.1rem;
+  min-height: 48px;
+  padding: 0.55rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--linha);
+  background: rgb(231 233 236 / 0.03);
+  color: var(--prata);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    color 0.3s,
+    background-color 0.3s;
+}
+.ps-g-aba span {
+  font-size: 1.05rem;
+  font-weight: 650;
+  font-stretch: 112%;
+  color: var(--platina);
+}
+.ps-g-aba small {
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ps-g-aba:hover {
+  border-color: rgb(209 166 84 / 0.5);
+}
+.ps-g-aba[aria-selected="true"] {
+  border-color: var(--ouro-vivo);
+  background: rgb(209 166 84 / 0.1);
+  color: var(--ouro-claro);
+}
+
+.ps-g-grade {
+  display: grid;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+.ps-g-coluna {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  min-width: 0;
+}
+
+/* palco: o carro, a capa e os pontos */
+.ps-g-palco {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 260px;
+  max-height: 72vh;
+  width: 100%;
+  border-radius: 22px;
+  border: 1px solid var(--linha);
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 60%, #3a3e46 0%, #1f2227 55%, #121417 100%);
+  outline-offset: 4px;
+}
+.ps-g-palco::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  background: linear-gradient(transparent, rgb(11 12 14 / 0.35));
+  pointer-events: none;
+  z-index: 1;
+}
+.ps-g-palco[data-modo="dentro"] {
+  background: #0d0e10;
+}
+.ps-g-palco[data-modo="dentro"]::after {
+  display: none;
+}
+.ps-g-tela {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+.ps-g-tela:active {
+  cursor: grabbing;
+}
+.ps-g-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  z-index: 2;
+}
+.ps-g-palco[data-fase="carregando"] .ps-g-capa {
+  filter: saturate(0.6) brightness(0.7);
+}
+.ps-g-semmodelo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  background: var(--grafite);
+}
+.ps-g-semmodelo img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+}
+.ps-g-semmodelo figcaption {
+  position: absolute;
+  inset: auto 0.8rem 0.8rem;
+  max-width: 46ch;
+  padding: 0.75rem 0.95rem;
+  border-radius: 14px;
+  background: rgb(11 12 14 / 0.84);
+  border: 1px solid var(--linha);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--platina);
+}
+
+.ps-g-chamada {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding: 1rem;
+  background: linear-gradient(transparent, rgb(11 12 14 / 0.75));
+}
+.ps-g-chamada span {
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--platina);
+}
+.ps-g-carga {
+  position: absolute;
+  inset: auto 1rem 1.1rem;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ps-g-carga-trilho {
+  width: min(320px, 80%);
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(231 233 236 / 0.18);
+  overflow: hidden;
+}
+.ps-g-carga-trilho span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b98d3e, var(--ouro-claro));
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+
+.ps-g-dica {
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  z-index: 3;
+  translate: -50% 0;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(11 12 14 / 0.7);
+  border: 1px solid var(--linha);
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* pontos dourados que andam com o carro */
+.ps-g-pontos {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ps-g-ponto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.ps-g-ponto[data-oculto="1"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.ps-g-ponto-anel {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff3d6;
+  background: var(--ouro-vivo);
+  box-shadow:
+    0 0 0 5px rgb(209 166 84 / 0.28),
+    0 4px 14px rgb(0 0 0 / 0.6);
+  transition: transform 0.35s var(--curva);
+}
+.ps-g-ponto:hover .ps-g-ponto-anel,
+.ps-g-ponto[data-ativo="1"] .ps-g-ponto-anel {
+  transform: scale(1.3);
+  background: var(--ouro-claro);
+}
+.ps-g-ponto-nome {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 4px);
+  translate: -50% 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgb(209 166 84 / 0.6);
+  background: rgb(11 12 14 / 0.88);
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--platina);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.ps-g-ponto:hover .ps-g-ponto-nome,
+.ps-g-ponto[data-ativo="1"] .ps-g-ponto-nome {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-g-ponto-anel::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--ouro-claro);
+    animation: ps-anel 2.4s ease-out infinite;
+  }
+}
+
+.ps-g-legenda {
+  position: absolute;
+  inset: auto 0.75rem 0.75rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.3rem;
+  max-width: 42ch;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgb(209 166 84 / 0.4);
+  background: rgb(11 12 14 / 0.86);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.ps-g-legenda .ps-num {
+  color: var(--ouro-claro);
+}
+.ps-g-legenda .ps-btn {
+  justify-self: start;
+  min-height: 40px;
+  margin-top: 0.3rem;
+  padding: 0.5em 1.1em;
+  font-size: 0.85rem;
+}
+
+/* comandos */
+.ps-g-comandos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.ps-g-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ps-g-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(231 233 236 / 0.22);
+  background: rgb(231 233 236 / 0.03);
+  color: var(--platina);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s;
+}
+.ps-g-chip:hover {
+  border-color: var(--ouro-vivo);
+}
+.ps-g-chip[aria-pressed="true"] {
+  border-color: var(--ouro-vivo);
+  background: rgb(209 166 84 / 0.14);
+  color: var(--ouro-claro);
+}
+.ps-g-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ps-g-icone {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.ps-g-chip-ponto-o {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ouro-vivo);
+  box-shadow: 0 0 0 3px rgb(209 166 84 / 0.25);
+}
+.ps-g-cores {
+  gap: 0.35rem;
+}
+.ps-g-cor {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.ps-g-cor::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.5), transparent 45%), var(--c);
+  border: 1px solid rgb(231 233 236 / 0.35);
+}
+.ps-g-cor[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--ouro-vivo);
+}
+.ps-g-cores-nota {
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--prata);
+}
+.ps-g-sair {
+  min-height: 44px;
+}
+.ps-g-credito {
+  font-size: 0.68rem;
+}
+.ps-g-credito a {
+  color: var(--platina);
+}
+
+/* ficha técnica */
+.ps-g-ficha {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem);
+  border-radius: 22px;
+  border: 1px solid var(--linha);
+  background: rgb(21 23 26 / 0.75);
+  outline-offset: 3px;
+}
+.ps-g-ficha-nome {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  font-stretch: 114%;
+  line-height: 1.1;
+}
+.ps-g-ficha-nome em {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--ps-serifa), Georgia, serif;
+  font-weight: 500;
+  font-stretch: normal;
+  color: var(--ouro-claro);
+}
+.ps-g-bloco {
+  padding: 0.8rem 0.85rem;
+  margin-inline: -0.85rem;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition:
+    border-color 0.35s,
+    background-color 0.35s;
+}
+.ps-g-bloco[data-aceso="1"] {
+  border-color: rgb(209 166 84 / 0.45);
+  background: rgb(209 166 84 / 0.07);
+}
+.ps-g-bloco h4 {
+  margin: 0 0 0.45rem;
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+.ps-g-bloco dl {
+  display: grid;
+  margin: 0;
+}
+.ps-g-bloco dl > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 38%) 1fr;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid rgb(231 233 236 / 0.07);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.ps-g-bloco dl > div[data-aceso="1"] dd {
+  color: var(--ouro-claro);
+}
+.ps-g-bloco dt {
+  color: var(--prata);
+}
+.ps-g-bloco dd {
+  margin: 0;
+  color: var(--platina);
+}
+.ps-g-bloco dd small {
+  color: var(--prata);
+}
+.ps-g-ref {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  margin-left: 0.35em;
+  border-radius: 6px;
+  background: rgb(231 233 236 / 0.08);
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.68em;
+  text-decoration: none;
+  vertical-align: 0.15em;
+  color: var(--prata) !important;
+}
+.ps-g-ref:hover {
+  background: rgb(209 166 84 / 0.25);
+  color: var(--ouro-claro) !important;
+}
+.ps-g-fontes {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0.9rem 0 0 1.3rem;
+  list-style: decimal;
+  border-top: 1px solid var(--linha);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--prata);
+}
+.ps-g-fontes a {
+  color: var(--platina);
+  overflow-wrap: anywhere;
+}
+.ps-g-tipo {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 5px;
+  border: 1px solid rgb(209 166 84 / 0.4);
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ouro-claro);
+}
+.ps-g-ficha-nota {
+  margin-top: 0.8rem;
+  font-size: 0.74rem;
+  color: var(--prata);
+}
+
+/* comparativo */
+.ps-g-cmp {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  min-width: 0;
+}
+.ps-g-cmp-rolo {
+  overflow-x: auto;
+  border-radius: 22px;
+  border: 1px solid var(--linha);
+  background: rgb(21 23 26 / 0.6);
+  outline-offset: 3px;
+}
+.ps-g-cmp table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.ps-g-cmp caption {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.2rem 1.2rem 0.6rem;
+  text-align: left;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 680;
+  font-stretch: 112%;
+}
+.ps-g-cmp th,
+.ps-g-cmp td {
+  padding: 0.7rem 1.2rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid rgb(231 233 236 / 0.07);
+}
+.ps-g-cmp thead th {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--platina);
+}
+.ps-g-cmp thead th small {
+  display: block;
+  font-family: var(--ps-mono), monospace;
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--prata);
+}
+.ps-g-cmp thead th:first-child,
+.ps-g-cmp tbody th {
+  width: 30%;
+  font-weight: 400;
+  color: var(--prata);
+}
+.ps-g-cmp-val {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--platina);
+}
+.ps-g-cmp-val small {
+  color: var(--prata);
+}
+.ps-g-barra {
+  display: block;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 4px;
+  background: rgb(231 233 236 / 0.08);
+  overflow: hidden;
+}
+.ps-g-barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(231 233 236 / 0.45);
+}
+.ps-g-cmp td[data-vence] .ps-g-cmp-val {
+  color: var(--ouro-claro);
+}
+.ps-g-cmp td[data-vence] .ps-g-barra span {
+  background: linear-gradient(90deg, #b98d3e, var(--ouro-claro));
+}
+
+@media (max-width: 599px) {
+  .ps-g-palco {
+    aspect-ratio: 1 / 1;
+    max-height: 70vh;
+  }
+  /* capa 16:10 inteira no palco quadrado, com o carro do mesmo tamanho do 3D */
+  .ps-g-capa {
+    object-fit: contain;
+  }
+  .ps-g-bloco dl > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+  .ps-g-legenda {
+    font-size: 0.82rem;
+  }
+}
+@media (min-width: 1000px) {
+  .ps-g-cabeca {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+  }
+  .ps-g-grade {
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    align-items: start;
+  }
+  .ps-g-ficha {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(209 166 84 / 0.45) transparent;
+  }
+}
+@media (min-width: 2200px) {
+  .ps-g-palco {
+    max-height: 64vh;
+  }
+}
+@media (max-width: 359px) {
+  /* as três abas cabem inteiras nos celulares mais estreitos */
+  .ps-g-abas {
+    gap: 0.35rem;
+  }
+  .ps-g-aba {
+    padding: 0.5rem 0.75rem;
+  }
+}

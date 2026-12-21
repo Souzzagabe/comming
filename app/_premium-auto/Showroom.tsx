@@ -88,9 +88,9 @@ export default function Showroom({ carros, whatsapp, direct }: Props) {
   })();
 
   const abrir = useCallback(
-    (i: number) => {
+    (i: number, aba: "fora" | "dentro" = "fora") => {
       setIdx(i);
-      setAba("fora");
+      setAba(aba);
       setAngulo(0);
       setAnterior(null);
       setAtivo(null);
@@ -111,7 +111,7 @@ export default function Showroom({ carros, whatsapp, direct }: Props) {
       if (i < 0) return;
       e.preventDefault();
       abridor.current = b;
-      abrir(i);
+      abrir(i, b.dataset.aba === "dentro" ? "dentro" : "fora");
     };
     document.addEventListener("click", aoClicar);
     return () => document.removeEventListener("click", aoClicar);
