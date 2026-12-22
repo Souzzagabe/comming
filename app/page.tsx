@@ -12,6 +12,7 @@ import SitesNegocios, { type VitrineCard } from "./components/SitesNegocios";
 import { EXEMPLOS } from "./_modelo/exemplos";
 import { INTERATIVOS } from "./_vitrine/exemplos";
 import MotionBoot from "./components/motion/MotionBoot";
+import PedrasBoot from "./components/pedras/PedrasBoot";
 
 /*
  * Vitrine da home: os 4 interativos + 2 exemplos. Os dados saem daqui (componente de servidor) para o
@@ -87,6 +88,8 @@ export default function Home() {
 
       {/* Movimentos de rolagem (GSAP + Lenis): baixados só depois da abertura, sem movimento reduzido */}
       <MotionBoot />
+      {/* Pedras 3D (three.js): também só depois da abertura; sem elas ficam as fotos paradas */}
+      <PedrasBoot />
     </>
   );
 }

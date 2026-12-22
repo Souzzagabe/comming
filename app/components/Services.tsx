@@ -4,7 +4,6 @@ import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react"
 import { ArrowRight, BookOpen, Globe, Layout, Link2, Server, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useI18n } from "@/app/contexts/i18n-context";
-import StoneField from "./StoneField";
 
 const ICONS = [Globe, Layout, Server, Link2, Sparkles, BookOpen] as const;
 
@@ -83,7 +82,11 @@ export default function Services() {
       ))}
 
       <div className="stone-dust services-dust pointer-events-none absolute inset-0" aria-hidden="true" />
-      <StoneField variant="services" />
+      <div
+        className="services-pedras-3d pointer-events-none absolute inset-0"
+        data-pedras="servicos"
+        aria-hidden="true"
+      />
 
       <div
         className="absolute inset-x-0 top-0 h-px"

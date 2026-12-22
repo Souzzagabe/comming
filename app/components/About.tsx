@@ -11,6 +11,7 @@ import {
   TestTube2,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import { useI18n } from "@/app/contexts/i18n-context";
 
 /** Atualize este número depois das otimizações: a cor do anel muda sozinha. */
@@ -210,14 +211,25 @@ export default function About() {
 
         <div className="mt-14 grid items-start gap-10 sm:mt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           {/* LEFT */}
-          <div>
+          <div className="letras-coluna">
+            {/* "GS." em 3D (pedras/letras.ts): as pedras que caem do topo se montam aqui */}
+            <div className="letras-3d" data-pedras="letras" aria-hidden="true" />
             <div
-              className="about-reveal space-y-4 text-sm leading-relaxed text-[var(--color-muted)] md:text-base"
+              className="about-reveal relative space-y-4 text-sm leading-relaxed text-[var(--color-muted)] md:text-base"
               style={vars({ "--i": 1 })}
             >
               <p>{t.about.p2}</p>
               <p>{t.about.p4}</p>
             </div>
+            <Image
+              className="letras-foto"
+              src="/pedras/gs.webp"
+              alt=""
+              width={1080}
+              height={616}
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              loading="lazy"
+            />
           </div>
 
           {/* RIGHT - bento */}

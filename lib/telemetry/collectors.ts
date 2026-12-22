@@ -155,7 +155,8 @@ function startVitals(): void {
     });
     watcher.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
-  window.setTimeout(sendSignals, 6000);
+  // no celular as pedras 3D só entram alguns segundos depois da abertura
+  window.setTimeout(sendSignals, 9000);
 
   const onHide = () => {
     sendSignals();

@@ -27,7 +27,7 @@ app/
   globals.css                 # tema (variáveis CSS), animações e estilos por seção
   contexts/i18n-context       # useI18n() → { t, locale, setLocale }
   components/                 # Header, Hero, About, Experience, Services, Contact, Footer,
-                              # PageLoader, StoneField, WhatsAppFab, JsonLd, CaseGsec, Turnstile,
+                              # PageLoader, WhatsAppFab, JsonLd, CaseGsec, Turnstile,
                               # Telemetry e SiteOnly (só fora do /admin)
   admin/                      # painel de observabilidade (só PT, login próprio)
   api/contact/                # formulário: Turnstile + Resend
@@ -39,7 +39,7 @@ lib/
   security/                   # mesma origem, IP, rate limit (Neon ou memória)
   auth/                       # sessão JWT do admin
   telemetry/                  # coleta no navegador (só com consentimento)
-public/                       # imagens, shards/shards.webp, icons/, cases/ (vídeo e pôster da GSEC)
+public/                       # imagens, shards/shards.webp, pedras/ (fotos paradas do 3D), icons/, cases/ (vídeo e pôster da GSEC)
 ```
 
 Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `case`, `servicos`, `contato`. Ao criar uma seção nova, inclua o id também em `SECTIONS` (`lib/observability/types.ts`) e `SECTION_LABEL` (`app/admin/_components/format.ts`).
@@ -51,7 +51,8 @@ Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `cas
 - **Observabilidade só com consentimento.** A coleta (`Telemetry`) só liga depois de "Aceitar" no aviso de cookies; nada de nome, e-mail, texto ou IP gravado. Mudou a coleta? Atualize a política de cookies nos dois idiomas.
 - **Painel admin** é só em PT e fica fora do i18n.
 - **Animações de scroll em CSS puro** (`animation-timeline: view()` / `scroll()`), sempre dentro de `@supports` e com fallback sem animação. Não usar framer-motion em código novo.
-- **Pedras 3D**: `StoneField.tsx` em WebGL2 puro (sem three.js). Sem WebGL2, o CSS mostra os sprites de `shards.webp`.
+- **Pedras 3D**: `app/components/pedras/` em three.js, carregado sob demanda por `PedrasBoot` (no celular, no primeiro toque ou rolagem). Um único canvas troca de lugar entre o topo, o "GS." de Sobre e os Serviços. Sem WebGL2, sem JS ou com movimento reduzido valem as fotos de `public/pedras/` (e os sprites de `shards.webp` em Serviços). Mudou a posição ou o material das pedras? Refaça as fotos.
+- **Profundidade em CSS 3D**: `Celular3D.tsx` (aparelho do case) e `motion/prateleira.ts` (cartas da vitrine). O laço para sozinho quando não há movimento.
 - **Tema** via variáveis CSS: `--color-primary` (amarelo), `--color-background`, `--color-surface`, `--color-card`, `--color-border`, `--color-foreground`, `--color-muted`. Não escrever cores soltas quando existir variável.
 - **Navegação** com âncoras `<a href="#id">`; o scroll suave vem de `scroll-behavior` no CSS.
 - **Loader**: o `PageLoader` adiciona `body.page-ready`; as animações de entrada do hero e do header dependem dessa classe. Manter o fallback `@media (scripting: none)`.
@@ -63,7 +64,7 @@ Ids das seções (usados pela navegação): `home`, `sobre`, `experiencia`, `cas
 - `"use client"` só quando houver hooks ou eventos. `JsonLd` é componente de servidor.
 - **Todo texto novo visível vai para o dicionário i18n, em PT e EN.** Hoje há textos fixos em `About` (cards), `Experience` (`JOBS`) e `Footer`; ao mexer neles, prefira migrar.
 - **Nunca invente conteúdo**: textos de marketing, números, cargos, métricas ou depoimentos. Se faltar dado, pergunte ou deixe `TODO`.
-- Em interações de alta frequência (mouse, scroll, animação), **não use `setState` por frame**. Escreva custom properties via `ref` (padrão do Hero, StoneField e PageLoader).
+- Em interações de alta frequência (mouse, scroll, animação), **não use `setState` por frame**. Escreva custom properties via `ref` (padrão do Hero e do PageLoader).
 - **Armadilha de CSS:** regras sem `@layer` em `globals.css` **vencem** utilitários do Tailwind, mesmo com menor especificidade. Exemplo: `main h2 { text-shadow }` ignora `[text-shadow:none]`; use a classe `.heading-flat`. Para sobrescrever, crie uma classe no `globals.css`.
 - Mantenha o estilo existente: nomes de classe por seção (`.hero-*`, `.about-*`, `.services-*`, `.site-*`), seções separadas por comentários `/* ─── Nome ─── */`.
 

@@ -557,13 +557,9 @@ button:not(:disabled),
   box-shadow: 0 0 0 5px rgb(0 0 0 / 8%);
 }
 
-/* ── Pedras ──
-   Recortadas da própria foto (lascas facetadas pretas, uma rocha dourada, uma desfocada).
-   Sprite 4×4 em /public/shards/shards.webp → cada pedra escolhe a célula com --cx/--cy.
-   .hero-pebble      → parallax do mouse (transform) + entrada (scale/opacity)
-   .hero-pebble span → a pedra: rotação base (rotate) + flutuação infinita (transform)
-   Propriedades separadas (scale / rotate / transform) = animações não se atropelam. */
-.hero-pebble,
+/* ── Pedras paradas dos Serviços (reserva do 3D) ──
+   Recortes da própria foto. Sprite 4×4 em /public/shards/shards.webp → cada pedra escolhe
+   a célula com --cx/--cy. */
 .services-pebble {
   --size: 3rem;
   --cx: 0;
@@ -575,7 +571,6 @@ button:not(:disabled),
   height: var(--size);
 }
 
-.hero-pebble span,
 .services-pebble span {
   position: absolute;
   inset: 0;
@@ -587,108 +582,8 @@ button:not(:disabled),
   filter: blur(var(--blur)) drop-shadow(0 9px 7px rgb(0 0 0 / 24%));
 }
 
-.hero-pebble {
-  --depth: 24;
-  --i: 0;
-  transform: translate3d(
-    calc(var(--px) * var(--depth) * -0.5px),
-    calc(var(--py) * var(--depth) * -0.5px),
-    0
-  );
-  animation: hero-pop 900ms var(--hero-ease-spring) both;
-  animation-delay: calc(600ms + var(--i) * 90ms);
-  animation-play-state: paused;
-  will-change: transform;
-}
-
-.hero-pebble span {
-  animation: hero-pebble-drift var(--pebble-speed, 6s) ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.9s);
-}
-
-.hero-pebble-one {
-  --size: 4.4rem;
-  --cx: 0;
-  --cy: 0;
-  --r: -14deg;
-  --pebble-speed: 5.8s;
-  top: 15%;
-  left: 50%;
-}
-
-.hero-pebble-two {
-  --size: 3.6rem;
-  --cx: 3;
-  --cy: 2;
-  --r: 24deg;
-  --pebble-speed: 7s;
-  top: 26%;
-  right: 5%;
-}
-
-.hero-pebble-three {
-  --size: 3.9rem;
-  --cx: 1;
-  --cy: 0;
-  --r: 10deg;
-  --pebble-speed: 6.5s;
-  right: 31%;
-  bottom: 15%;
-}
-
-.hero-pebble-four {
-  --size: 2.3rem;
-  --cx: 0;
-  --cy: 1;
-  --r: -30deg;
-  --blur: 1.4px;
-  --pebble-speed: 5.2s;
-  top: 44%;
-  left: 0.6%;
-}
-
-.hero-pebble-five {
-  --size: 3.2rem;
-  --cx: 2;
-  --cy: 3;
-  --r: 15deg;
-  --pebble-speed: 7.5s;
-  right: 13%;
-  bottom: 13%;
-}
-
-.hero-pebble-six {
-  --size: 3.4rem;
-  --cx: 2;
-  --cy: 2;
-  --r: -20deg;
-  --pebble-speed: 6.8s;
-  top: 11%;
-  left: 36%;
-}
-
-.hero-pebble-seven {
-  --size: 4.8rem;
-  --cx: 0;
-  --cy: 3;
-  --r: 0deg;
-  --pebble-speed: 5.6s;
-  bottom: 18%;
-  left: 43%;
-}
-
-.hero-pebble-copy {
-  --size: 2.8rem;
-  --cx: 1;
-  --cy: 3;
-  --r: 12deg;
-  --pebble-speed: 6.2s;
-  top: -2.6rem;
-  right: 18%;
-}
-
 .services-pebble {
-  animation: hero-pebble-drift var(--pebble-speed, 6s) ease-in-out infinite alternate;
+  animation: services-pebble-drift var(--pebble-speed, 6s) ease-in-out infinite alternate;
 }
 
 .services-pebble-one {
@@ -732,8 +627,10 @@ button:not(:disabled),
   left: 18%;
 }
 
-/* Pedras 3D (WebGL): o canvas cobre a seção; sem WebGL2 os sprites acima continuam valendo */
-.stone-canvas {
+/* ─── Pedras 3D ───
+   Um canvas só (pedras/palco.ts) troca de lugar entre o topo, o "GS." e os Serviços.
+   Antes dele, sem WebGL, sem JS ou com movimento reduzido, valem as fotos das mesmas pedras. */
+.pedras-tela {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -741,17 +638,95 @@ button:not(:disabled),
   pointer-events: none;
 }
 
-.stone-canvas-hero {
-  z-index: 11; /* acima do conteúdo e da arte; abaixo do marquee (12) e do grain (20) */
+.hero-pedras-3d {
+  z-index: 11; /* retrato (10) < pedras < texto (12) < faixa (13) < saída (19) < grain (20) */
 }
 
-.stone-canvas-services {
+.services-pedras-3d {
   z-index: 5; /* atrás dos cards (10) */
 }
 
-.hero-section[data-stones="webgl"] .hero-pebble,
-.services-section[data-stones="webgl"] .services-pebble {
+.hero-section,
+.services-section {
+  touch-action: pan-y pinch-zoom; /* o dedo na vertical sempre rola a página */
+}
+
+.hero-section[data-pegando],
+.services-section[data-pegando] {
+  user-select: none;
+}
+
+.hero-section .hero-art-frame {
+  z-index: 10;
+  container-type: size;
+}
+
+/* mesma caixa que palco.ts usa: centro do retrato, 1 = altura dele */
+.hero-pedras-foto {
+  --u: min(100cqh, 133.87cqw);
+  top: 50%;
+  left: 50%;
+  width: calc(1.4 * var(--u));
+  height: calc(1.4 * var(--u));
+  translate: -50% -50%;
+  background: url("/pedras/topo-largo.webp") center / 100% 100% no-repeat;
+  transition: opacity 350ms ease 120ms;
+}
+
+.pedras-on .hero-pedras-foto,
+.letras-3d[data-pronto] ~ .letras-foto {
+  opacity: 0;
+}
+
+.services-section[data-pedras-prontas] .services-pebble {
   display: none;
+}
+
+.letras-coluna {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.letras-3d {
+  position: absolute;
+  inset: -4rem -1rem 0;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* ocupa o espaço livre abaixo dos parágrafos: é nele que letras.ts monta o "GS." */
+.letras-foto {
+  width: calc(100% + 2rem);
+  max-width: none;
+  height: clamp(13rem, 58vw, 21rem);
+  margin-inline: -1rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .letras-coluna {
+    align-self: stretch;
+    min-height: 34rem;
+  }
+
+  .letras-foto {
+    flex: 1;
+    width: calc(100% + 4.5rem);
+    height: 0;
+    min-height: 13rem;
+    margin: 0 -2.5rem -2rem -2rem;
+  }
+
+  .letras-3d {
+    inset: -7rem -2.5rem -2rem -2rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .hero-pedras-foto {
+    background-image: url("/pedras/topo-estreito.webp");
+  }
 }
 
 /* Poeira de estilhaços (SVG inline, estática): lascas e pontinhos como os da foto */
@@ -775,6 +750,7 @@ button:not(:disabled),
 .hero-copy {
   grid-area: copy;
   position: relative;
+  z-index: 12;
   width: 100%;
   max-width: 42rem;
   min-width: 0;
@@ -977,7 +953,6 @@ button:not(:disabled),
 body.page-ready .hero-word,
 body.page-ready .hero-enter,
 body.page-ready .hero-tech,
-body.page-ready .hero-pebble,
 body.page-ready .hero-art-frame,
 body.page-ready .hero-art-orbit,
 body.page-ready .hero-marquee,
@@ -988,7 +963,6 @@ body.page-ready .hero-underline::after {
 /* ── Economia: pausa loops infinitos quando o hero sai da tela ── */
 .hero-section[data-inview="false"] .hero-art-image,
 .hero-section[data-inview="false"] .hero-art-orbit,
-.hero-section[data-inview="false"] .hero-pebble span,
 .hero-section[data-inview="false"] .hero-ambient-glow,
 .hero-section[data-inview="false"] .hero-marquee-track,
 .hero-section[data-inview="false"] .hero-scroll svg {
@@ -1014,7 +988,7 @@ body.page-ready .hero-underline::after {
   position: absolute;
   bottom: -1.5rem;
   left: -5%;
-  z-index: 12;
+  z-index: 13;
   width: 110%;
   height: 4.5rem;
   padding-top: 0.9rem;
@@ -1090,23 +1064,12 @@ body.page-ready .hero-underline::after {
   }
 }
 
-@keyframes hero-pebble-drift {
+@keyframes services-pebble-drift {
   from {
     transform: translate3d(-2px, 3px, 0) rotate(-8deg);
   }
   to {
     transform: translate3d(3px, -7px, 0) rotate(8deg);
-  }
-}
-
-@keyframes hero-pop {
-  from {
-    scale: 0;
-    opacity: 0;
-  }
-  to {
-    scale: 1;
-    opacity: 1;
   }
 }
 
@@ -1198,16 +1161,6 @@ body.page-ready .hero-underline::after {
 
   .hero-art-orbit {
     inset: 2% 12%;
-  }
-
-  .hero-pebble {
-    display: none;
-  }
-
-  .hero-pebble-copy {
-    display: block;
-    top: -1.5rem;
-    right: 8%;
   }
 
   .hero-copy {
@@ -1393,7 +1346,6 @@ body.page-ready .hero-underline::after {
   }
 
   .hero-art-orbit,
-  .hero-pebble,
   .hero-spotlight {
     display: none;
   }
@@ -1448,7 +1400,6 @@ body.page-ready .hero-underline::after {
   .hero-word,
   .hero-tech,
   .hero-art-frame,
-  .hero-pebble,
   .hero-art-orbit,
   .hero-marquee,
   .hero-underline::after {
@@ -2472,6 +2423,210 @@ html.motion-on .case-stage figcaption {
   color: var(--color-foreground);
 }
 
+/* ─── Case GSEC: aparelho em 3D (Celular3D.tsx) ─── */
+.aparelho {
+  --raio: 2rem;
+  --grossura: 1.15rem;
+  position: relative;
+  perspective: 1100px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.aparelho-corpo {
+  position: relative;
+}
+
+/* as faces de trás e dos lados só existem com o aparelho na tela: são muitas camadas */
+.aparelho:not([data-vivo]) .aparelho-lados,
+.aparelho:not([data-virado]) .aparelho-verso {
+  display: none;
+}
+
+.aparelho[data-vivo] .aparelho-corpo {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.aparelho[data-vivo] {
+  cursor: grab;
+}
+
+.aparelho[data-pego] {
+  cursor: grabbing;
+}
+
+.aparelho-frente {
+  position: relative;
+  overflow: hidden;
+  padding: 0.6rem;
+  border-radius: var(--raio);
+  background: #0b0b0d;
+  box-shadow:
+    inset 0 0 0 1.5px #6d5716,
+    inset 0 0 0 3px #17150f;
+  transform: translateZ(calc(var(--grossura) / 2));
+  backface-visibility: hidden;
+}
+
+/* a luz passa pela moldura e só encosta na tela: o vídeo continua legível */
+.aparelho-vidro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.aparelho-brilho {
+  position: absolute;
+  inset: -10% -60%;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgb(255 255 255 / 5%) 40%,
+    rgb(255 255 255 / 10%) 46%,
+    rgb(255 255 255 / 4%) 47%,
+    rgb(255 214 90 / 6%) 53%,
+    transparent 57%
+  );
+  transform: translateX(-46%);
+}
+
+.aparelho-verso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--raio);
+  background:
+    linear-gradient(150deg, rgb(255 255 255 / 16%), transparent 34% 62%, rgb(255 206 60 / 14%)),
+    #121214;
+  box-shadow: inset 0 0 0 1.5px #6d5716;
+  transform: rotateY(180deg) translateZ(calc(var(--grossura) / 2));
+  backface-visibility: hidden;
+}
+
+.aparelho-marca {
+  color: var(--color-primary);
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.aparelho-camera {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.1rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.55rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(140deg, #2b2b2f, #161618);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 12%),
+    0 6px 14px rgb(0 0 0 / 55%);
+}
+
+.aparelho-camera i {
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 3px solid #8a6d1b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #8fa3c4 0 6%, #1c2740 14%, #05060a 52%, #17171c 74%);
+}
+
+.aparelho-camera b {
+  position: absolute;
+  top: 50%;
+  right: -1.1rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #ffeeb8;
+}
+
+.aparelho-sombra {
+  position: absolute;
+  inset: 3% 4%;
+  border-radius: var(--raio);
+  box-shadow: 0 2.2rem 4.5rem 0.5rem rgb(0 0 0 / 65%);
+}
+
+.aparelho-lados,
+.canto {
+  position: absolute;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.aparelho-lados {
+  inset: 0;
+}
+
+.lado {
+  position: absolute;
+  background: linear-gradient(90deg, #6d5716, #f0c645 22%, #b58a1c 50%, #f7d873 80%, #6d5716);
+}
+
+.lado-e,
+.lado-d {
+  top: var(--raio);
+  bottom: var(--raio);
+  left: calc(var(--grossura) / -2);
+  width: var(--grossura);
+  transform: rotateY(-90deg);
+}
+
+.lado-d {
+  right: calc(var(--grossura) / -2);
+  left: auto;
+  transform: rotateY(90deg);
+}
+
+.lado-t,
+.lado-b {
+  top: calc(var(--grossura) / -2);
+  right: var(--raio);
+  left: var(--raio);
+  height: var(--grossura);
+  background: linear-gradient(#6d5716, #f0c645 22%, #b58a1c 50%, #f7d873 80%, #6d5716);
+  transform: rotateX(90deg);
+}
+
+.lado-b {
+  top: auto;
+  bottom: calc(var(--grossura) / -2);
+  transform: rotateX(-90deg);
+}
+
+.canto {
+  top: var(--raio);
+  left: var(--raio);
+  width: 0;
+  height: 0;
+}
+
+.canto-td,
+.canto-bd {
+  right: var(--raio);
+  left: auto;
+}
+
+.canto-bd,
+.canto-be {
+  top: auto;
+  bottom: var(--raio);
+}
+
+.canto i {
+  position: absolute;
+  top: calc(var(--grossura) / -2);
+  left: calc(var(--raio) * -0.205);
+  width: calc(var(--raio) * 0.41);
+  height: var(--grossura);
+  background: linear-gradient(#6d5716, #f0c645 22%, #b58a1c 50%, #f7d873 80%, #6d5716);
+}
+
 /* ─── Contato: as palavras do título sobem de dentro de uma máscara (mesmo gesto do hero) ─── */
 .mask-word {
   display: inline-block;
@@ -2675,9 +2830,62 @@ html.motion-on .vitrine-ghost {
   position: relative;
   display: block;
   aspect-ratio: 4 / 5;
+}
+
+.vitrine-janela {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border-radius: 0.9rem;
   background: var(--color-card);
+}
+
+.vitrine-brilho {
+  position: absolute;
+  inset: -50%;
+  opacity: 0;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 34%),
+    rgb(255 226 130 / 12%) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+/* carta em movimento (prateleira.ts): cada camada fica numa altura */
+.vitrine-card[data-fundo] {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 1.6rem 2.4rem -1.2rem rgb(0 0 0 / 80%);
+}
+
+@media (min-width: 768px) {
+  .vitrine-card[data-fundo],
+  .vitrine-card[data-fundo] .vitrine-screen {
+    transform-style: preserve-3d;
+  }
+
+  .vitrine-card[data-fundo] {
+    will-change: transform;
+  }
+
+  .vitrine-card[data-fundo] .vitrine-screen {
+    transform: translateZ(26px);
+  }
+
+  .vitrine-card[data-fundo] .vitrine-badge {
+    transform: translateZ(30px);
+  }
+
+  .vitrine-card[data-fundo] .vitrine-texto {
+    transform: translateZ(20px);
+  }
+
+  .vitrine-card[data-fundo]:hover .vitrine-brilho {
+    opacity: 1;
+  }
 }
 
 .vitrine-img {

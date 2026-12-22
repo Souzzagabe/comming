@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
+import Celular3D from "./Celular3D";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 const STACK = ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Docker", "Caddy"];
@@ -112,13 +113,13 @@ export default function CaseGsec() {
         </div>
 
         {/* Momento 4: um portal amarelo abre atrás do celular, que sobe deitado e se endireita
-            conforme a rolagem; "GSEC" gigante passa ao fundo (decorativo, CSS puro). */}
+            conforme a rolagem; "GSEC" gigante passa ao fundo. O aparelho gira ao arrastar. */}
         <div className="case-stage relative mx-auto w-full max-w-[300px] sm:max-w-[320px]">
           <div className="case-portal" aria-hidden="true">
             <span className="case-ghost">GSEC</span>
           </div>
           <figure className="case-phone about-reveal relative w-full" style={vars({ "--i": 1 })}>
-            <div className="overflow-hidden rounded-[2rem] border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-2xl shadow-black/60">
+            <Celular3D>
               <video
                 ref={videoRef}
                 className="block aspect-[9/16] w-full rounded-[1.5rem] bg-black object-cover"
@@ -134,10 +135,10 @@ export default function CaseGsec() {
                 aria-label={c.video_label}
                 aria-describedby="case-video-desc"
               />
-            </div>
+            </Celular3D>
             <figcaption
               id="case-video-desc"
-              className="mt-3 text-center text-xs leading-relaxed text-[var(--color-muted)]"
+              className="mt-5 text-center text-xs leading-relaxed text-[var(--color-muted)]"
             >
               {c.video_caption}
             </figcaption>

@@ -13,7 +13,6 @@ import HeroPortrait from "./HeroPortrait";
 import { EXEMPLOS_HREF } from "./SitesNegocios";
 import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
-import StoneField from "./StoneField";
 
 const TECHS = ["Next.js", "React", "TypeScript", "Node.js", "Angular", "PHP"];
 
@@ -40,16 +39,6 @@ const MARQUEE = [
 
 // 2 repetições por grupo → cobre telas largas; 2 grupos = loop sem emenda
 const MARQUEE_ROW = [...MARQUEE, ...MARQUEE];
-
-const PEBBLES = [
-  "hero-pebble-one",
-  "hero-pebble-two",
-  "hero-pebble-three",
-  "hero-pebble-four",
-  "hero-pebble-five",
-  "hero-pebble-six",
-  "hero-pebble-seven",
-];
 
 /** Helper para tipar custom properties CSS inline (--w, --i, --t...). */
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -249,20 +238,7 @@ export default function Hero() {
           className="stone-dust hero-dust pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
-        <StoneField variant="hero" exitSelector="#sobre" />
-
-        {PEBBLES.map((className, index) => (
-          <div
-            key={className}
-            style={vars({ "--depth": 22 + index * 6, "--i": index })}
-            className={`hero-pebble ${className} pointer-events-none absolute`}
-            aria-hidden="true"
-          >
-            <span />
-          </div>
-        ))}
-
-        <div className="hero-layout relative z-10 mx-auto">
+        <div className="hero-layout relative mx-auto">
           <div className="hero-art-frame relative">
             <div className="hero-art-orbit pointer-events-none absolute inset-0" />
             <div className="hero-scroll-parallax absolute inset-0">
@@ -270,17 +246,10 @@ export default function Hero() {
                 <HeroPortrait alt="" className="hero-art-image object-contain object-center" />
               </div>
             </div>
+            <div className="hero-pedras-foto pointer-events-none absolute" aria-hidden="true" />
           </div>
 
           <div className="hero-copy">
-            <div
-              style={vars({ "--depth": 36, "--i": 7 })}
-              className="hero-pebble hero-pebble-copy pointer-events-none absolute"
-              aria-hidden="true"
-            >
-              <span />
-            </div>
-
             <div className="hero-meta mb-6 flex flex-wrap items-center gap-2">
               <div className="hero-availability hero-enter hero-enter-1 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
                 <span className="hero-status-dot relative flex size-2">
@@ -352,6 +321,13 @@ export default function Hero() {
             </div>
           </div>
         </div>
+
+        {/* Canvas das pedras 3D (pedras/palco.ts): acima do retrato, atrás do texto */}
+        <div
+          className="hero-pedras-3d pointer-events-none absolute inset-0"
+          data-pedras="topo"
+          aria-hidden="true"
+        />
 
         <div className="hero-scroll absolute left-5 z-10 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:left-8 lg:left-12">
           <ArrowDown size={14} aria-hidden="true" />

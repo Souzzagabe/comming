@@ -179,7 +179,7 @@ export async function startMotion(): Promise<() => void> {
     },
 
     /* Hero: sai mais devagar que a página (parallax), o título se abre em dois e escurece;
-       o "Sobre" sobe por cima. As pedras 3D se espalham lendo a mesma rolagem (StoneField). */
+       o "Sobre" sobe por cima. As pedras 3D se espalham lendo a mesma rolagem (pedras/palco.ts). */
     () => {
       const pin = $(".hero-pin");
       const hero = pin && $(".hero-section", pin);

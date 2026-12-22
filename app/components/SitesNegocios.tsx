@@ -1,10 +1,11 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Gift } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
+import { usePrateleira } from "./motion/prateleira";
 
 /** Destino das campanhas e dos botões: a vitrine de exemplos da página de vendas. */
 export const EXEMPLOS_HREF = "/sites-para-negocios#exemplos";
@@ -39,6 +40,8 @@ const vars = (v: Record<string, string | number>) => v as CSSProperties;
 export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; total: number }) {
   const { t } = useI18n();
   const s = t.sites;
+  const prateleira = useRef<HTMLUListElement>(null);
+  usePrateleira(prateleira);
   const segments: Record<VitrineCard["segmento"], string> = s.segments;
 
   const packages = [
@@ -125,7 +128,7 @@ export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; 
           </p>
         </div>
 
-        <ul className="vitrine-shelf mt-8" aria-label={s.gallery_title}>
+        <ul ref={prateleira} className="vitrine-shelf mt-8" aria-label={s.gallery_title}>
           {cards.map((card, i) => (
             <li
               key={card.href}
@@ -135,17 +138,20 @@ export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; 
             >
               <Link href={card.href} className="vitrine-card group">
                 <span className="vitrine-screen">
-                  <Image
-                    src={card.thumb}
-                    alt=""
-                    width={480}
-                    height={600}
-                    sizes="(min-width: 1280px) 13rem, (min-width: 768px) 30vw, 70vw"
-                    className="vitrine-img"
-                  />
+                  <span className="vitrine-janela">
+                    <Image
+                      src={card.thumb}
+                      alt=""
+                      width={480}
+                      height={600}
+                      sizes="(min-width: 1280px) 13rem, (min-width: 768px) 30vw, 70vw"
+                      className="vitrine-img"
+                    />
+                    <span className="vitrine-brilho" aria-hidden="true" />
+                  </span>
                   {card.premium && <span className="vitrine-badge">{s.premium}</span>}
                 </span>
-                <span className="flex items-start justify-between gap-2 px-1 pt-3">
+                <span className="vitrine-texto flex items-start justify-between gap-2 px-1 pt-3">
                   <span className="min-w-0">
                     <span className="block text-[11px] leading-snug uppercase tracking-[0.12em] text-[var(--color-muted)]">
                       {segments[card.segmento]}
