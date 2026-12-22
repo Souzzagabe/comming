@@ -14,7 +14,17 @@ export type VitrineCard = {
   href: string;
   nome: string;
   /** Chave de `t.sites.segments`. */
-  segmento: "barbearia" | "estetica" | "restaurante" | "petshop" | "academia" | "bar";
+  segmento:
+    | "barbearia"
+    | "estetica"
+    | "restaurante"
+    | "petshop"
+    | "academia"
+    | "bar"
+    | "hamburgueria"
+    | "produto"
+    | "churrascaria"
+    | "persianas";
   thumb: string;
   premium?: boolean;
 };

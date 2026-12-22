@@ -74,7 +74,11 @@
       "restaurante": "Restaurant",
       "petshop": "Pet shop",
       "academia": "Gym",
-      "bar": "Bar and restaurant"
+      "bar": "Bar and restaurant",
+      "hamburgueria": "Burger joint",
+      "produto": "Consumer product",
+      "churrascaria": "Steakhouse",
+      "persianas": "Window blinds"
     }
   },
   "projects": {

@@ -1,0 +1,369 @@
+/* ─── Tição: papel que pega fogo ─── */
+.tc {
+  --sangue: #6d1210;
+  --kraft: #c9995f;
+  --osso: #ffe6cb;
+  --carvao: #1b0f08;
+  background: var(--sangue);
+  color: var(--osso);
+  font: 500 1.15rem/1.45 var(--tc-texto), Georgia, serif;
+}
+.tc h1,
+.tc h2,
+.tc h3,
+.tc p,
+.tc ul,
+.tc figure,
+.tc fieldset,
+.tc legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  text-shadow: none;
+}
+.tc h1,
+.tc h2,
+.tc h3 {
+  font-family: var(--tc-titulo), serif;
+  font-weight: 400;
+  line-height: 1.02;
+}
+.tc-abre {
+  position: relative;
+  height: calc(100vh - 44px);
+  height: calc(100svh - 44px);
+  min-height: 340px;
+  overflow: hidden;
+  background: #120a06;
+}
+.tc-abre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.tc-abre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(10 4 2 / 0.78), rgb(10 4 2 / 0.45) 42%, transparent 68%);
+}
+.tc-abre canvas {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+/* o papel parado some se não houver fogo para queimá-lo */
+.tc-foto .tc-parado {
+  visibility: hidden;
+}
+.tc-aberto canvas {
+  pointer-events: none;
+}
+.tc-calmo canvas {
+  transition: opacity 0.4s;
+}
+.tc-calmo.tc-aberto canvas {
+  opacity: 0;
+}
+.tc-abre-txt {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.1rem, 6vw, 6rem);
+  bottom: clamp(5.5rem, 16svh, 9rem);
+  max-width: min(34rem, 88vw);
+}
+.tc-aberto .tc-abre-txt {
+  z-index: 4;
+}
+.tc-papel .tc-abre-txt a {
+  visibility: hidden;
+}
+.tc-abre-txt h1 {
+  font-size: clamp(2.7rem, 7vw, 5.6rem);
+}
+.tc-abre-txt p {
+  margin: 1.1rem 0 1.4rem;
+  font-size: 1.3rem;
+}
+.tc-botao,
+.tc-isqueiro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border: 0;
+  background: #ff5a14;
+  color: var(--carvao);
+  font: 700 1.2rem var(--tc-texto), serif;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.tc-botao:hover {
+  background: #ffb03a;
+}
+.tc-isqueiro {
+  position: absolute;
+  z-index: 5;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4svh, 2rem);
+  background: var(--carvao);
+  color: var(--osso);
+}
+.tc-isqueiro:hover {
+  background: #ff5a14;
+  color: var(--carvao);
+}
+
+/* ponto */
+.tc-ponto {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 44rem);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(4.5rem, 12svh, 8rem) clamp(1.1rem, 5vw, 5rem);
+}
+.tc h2 {
+  font-size: clamp(2.3rem, 4.6vw, 4rem);
+  text-wrap: balance;
+}
+.tc-nome {
+  margin-top: 1.6rem !important;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.tc-nome span {
+  display: block;
+  color: #ffb27a;
+  font-size: 1.1rem;
+}
+.tc-nome + p {
+  min-height: 3.2em;
+  margin-top: 0.6rem;
+}
+.tc-ponto input {
+  width: 100%;
+  height: 48px;
+  margin: 0.8rem 0 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.tc-ponto input::-webkit-slider-runnable-track {
+  height: 14px;
+  background: linear-gradient(90deg, #e2203c, #e0808a 50%, #7a5340);
+}
+.tc-ponto input::-moz-range-track {
+  height: 14px;
+  background: linear-gradient(90deg, #e2203c, #e0808a 50%, #7a5340);
+}
+.tc-ponto input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 44px;
+  margin-top: -15px;
+  border: 0;
+  border-radius: 0;
+  background: var(--osso);
+}
+.tc-ponto input::-moz-range-thumb {
+  width: 26px;
+  height: 44px;
+  border: 0;
+  border-radius: 0;
+  background: var(--osso);
+}
+.tc-escala {
+  display: flex;
+  justify-content: space-between;
+}
+.tc-ponto svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 22px rgb(20 2 2 / 0.6));
+}
+.tc-b {
+  fill: var(--b);
+}
+.tc-m {
+  fill: var(--m);
+}
+.tc-c {
+  fill: var(--c);
+}
+.tc-b,
+.tc-m,
+.tc-c {
+  transition: fill 0.5s;
+}
+
+/* cortes */
+.tc-cortes {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  background: var(--kraft);
+  color: var(--carvao);
+}
+.tc-cortes figure {
+  position: relative;
+  min-height: 20rem;
+}
+.tc-cortes img {
+  object-fit: cover;
+}
+.tc-cortes > div {
+  padding: clamp(3.5rem, 11svh, 7rem) clamp(1.1rem, 5vw, 5rem);
+}
+.tc-cortes ul {
+  margin-top: 1.8rem;
+  max-width: 40rem;
+}
+.tc-cortes li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  padding: 0.95rem 0;
+  border-top: 3px solid var(--carvao);
+}
+.tc-cortes h3 {
+  font-size: 1.5rem;
+}
+.tc-cortes b {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.tc-cortes li p {
+  grid-column: 1 / -1;
+  margin-top: 0.3rem;
+}
+
+/* reserva */
+.tc-mesa {
+  padding: clamp(4rem, 12svh, 7rem) 1.1rem;
+  scroll-margin-top: 44px;
+}
+.tc-comanda {
+  width: min(38rem, 100%);
+  margin: 0 auto;
+}
+.tc-comanda fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+.tc-comanda legend {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+.tc-comanda label {
+  position: relative;
+}
+.tc-comanda input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tc-comanda label span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  background: #8f221d;
+  font-weight: 700;
+}
+.tc-comanda input:checked + span {
+  background: var(--osso);
+  color: var(--carvao);
+}
+.tc-pessoas {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.5rem;
+  background: #8f221d;
+}
+.tc-pessoas button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: #a83029;
+  color: var(--osso);
+  font: 700 1.6rem/1 var(--tc-texto), serif;
+  cursor: pointer;
+}
+.tc-pessoas button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tc-pessoas output {
+  min-width: 8.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+.tc-resumo {
+  margin: 1.6rem 0 1rem !important;
+  font: 400 clamp(2.3rem, 7vw, 3.3rem) / 1 var(--tc-mao), cursive;
+}
+.tc-comanda small {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 1rem;
+}
+.tc a:focus-visible,
+.tc button:focus-visible,
+.tc-ponto input:focus-visible,
+.tc-comanda input:focus-visible + span {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tc-aberto h1,
+  .tc-aberto .tc-abre-txt p,
+  .tc-aberto .tc-abre-txt a {
+    animation: tc-sobe 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes tc-sobe {
+  from {
+    transform: translateY(28px);
+  }
+}
+@media (max-width: 860px) {
+  .tc-ponto,
+  .tc-cortes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tc-ponto svg {
+    order: -1;
+  }
+  .tc-abre::after {
+    background: linear-gradient(0deg, rgb(10 4 2 / 0.86), rgb(10 4 2 / 0.4) 55%, transparent);
+  }
+}
+@media (max-height: 560px) {
+  .tc-abre-txt {
+    bottom: 1.2rem;
+  }
+  .tc-abre-txt h1 {
+    font-size: 2.6rem;
+  }
+  .tc-abre-txt p {
+    margin: 0.5rem 0 0.8rem;
+  }
+}

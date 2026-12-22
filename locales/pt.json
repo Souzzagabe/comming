@@ -74,7 +74,11 @@
       "restaurante": "Restaurante",
       "petshop": "Pet shop",
       "academia": "Academia",
-      "bar": "Bar e restaurante"
+      "bar": "Bar e restaurante",
+      "hamburgueria": "Hamburgueria",
+      "produto": "Produto próprio",
+      "churrascaria": "Churrascaria",
+      "persianas": "Persianas"
     }
   },
   "projects": {

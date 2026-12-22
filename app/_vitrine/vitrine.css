@@ -1,0 +1,63 @@
+/* ─── Exemplos interativos: aviso e assinatura ─── */
+.vt-faixa {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 44px;
+  padding: 0 1rem;
+  background: #0b0b0c;
+  color: #f4f1ea;
+  font: 500 0.8rem/1.2 system-ui, sans-serif;
+}
+.vt-faixa a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffd21f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vt-assina {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  background: #0b0b0c;
+  color: #c9c5bb;
+  font: 400 0.85rem/1.4 system-ui, sans-serif;
+}
+.vt-assina a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffd21f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vt-assina span {
+  align-self: center;
+}
+.vt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.vt-faixa a:focus-visible,
+.vt-assina a:focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  .vt-longo {
+    display: none;
+  }
+}

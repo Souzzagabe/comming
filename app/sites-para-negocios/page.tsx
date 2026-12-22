@@ -6,6 +6,7 @@ import { EXEMPLOS, WHATSAPP_GABRIEL } from "../_modelo/exemplos";
 import { NOME_SEGMENTO } from "../_modelo/segmentos";
 import { PROMO_NATAL, type ChavePromo } from "../_modelo/promocao";
 import { PromoFaixa, PromoPrazo } from "../components/PromoNatal";
+import { INTERATIVOS } from "../_vitrine/exemplos";
 import { SITE_URL } from "../seo";
 
 const URL = `${SITE_URL}/sites-para-negocios`;
@@ -379,6 +380,50 @@ export default function SitesParaNegociosPage() {
           <div className="mt-10">
             <p className="flex items-center gap-2 text-sm font-semibold">
               <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-xs font-bold text-black">
+                Novo
+              </span>
+              Sites para mexer
+            </p>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">
+              O cliente toca, arrasta e brinca com a sua marca. São empresas fictícias; o efeito a gente cria para o seu
+              negócio.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              {INTERATIVOS.map((e) => (
+                <Link
+                  key={e.slug}
+                  href={`/exemplos/${e.slug}`}
+                  className="group overflow-hidden rounded-3xl border border-[var(--color-primary)]/60 bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]"
+                >
+                  <div className="relative aspect-[8/5] overflow-hidden">
+                    <Image
+                      src={`/modelos/${e.slug}/capa.webp`}
+                      alt={e.alt}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-5">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{e.ramo}</p>
+                      <p className="mt-1 text-lg font-semibold">{e.nome}</p>
+                      <p className="mt-1 text-sm text-[var(--color-muted)]">{e.efeito}</p>
+                    </div>
+                    <ArrowRight
+                      size={20}
+                      aria-hidden="true"
+                      className="shrink-0 text-[var(--color-primary)] transition-transform group-hover:translate-x-1"
+                    />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div className="mt-14">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-xs font-bold text-black">
                 Destaque
               </span>
               Sites <span className="premium-brilho">Premium</span>
@@ -423,7 +468,7 @@ export default function SitesParaNegociosPage() {
             </div>
           </div>
           <p className="mt-14 max-w-2xl text-[var(--color-muted)]">
-            {EXEMPLOS.length + 1} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
+            Mais {EXEMPLOS.length + 1} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {EXEMPLOS.map((s) => (

@@ -106,3 +106,5 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 `platinum/` não tem fotos do Unsplash: o logo e as fotos dos carros (Sentra, Argo e Kwid, com os ângulos lateral, traseira e interior recortados das montagens) vêm dos posts públicos do Instagram @platinumselection. Ficam só na prévia privada `/demo/platinum-selection-rkih` (noindex) para apresentar o site à loja. Não usar em exemplos públicos; no site final entram fotos próprias autorizadas.
 
 `platinum/3d/` guarda os modelos 3D da seção "Em tempo real" (Sentra e Argo, CC BY 4.0, do Sketchfab) e as capas tiradas desses modelos. Créditos, mudanças e o ponto de atenção sobre a origem do Sentra estão em `public/modelos/platinum/3d/LICENCAS.md`.
+
+Os exemplos interativos (`viela`, `xodo`, `ticao` e `fresta`) são marcas fictícias com desenhos próprios, feitos em código (SVG, canvas e 3D). As imagens `capa.webp`, `vitrine.webp` e `xodo/lata.webp` são capturas dessas páginas. O Tição usa `premium-bar/grelha.webp` e `premium-bar/corte.webp`, já listadas acima; `ticao/grelha-cel.webp` é a mesma foto da grelha recortada para celular.

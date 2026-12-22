@@ -1,0 +1,562 @@
+/* ─── Viela: muro de grafite que anda de lado ─── */
+.vl {
+  --noite: #120838;
+  --creme: #fff8e6;
+  background: var(--noite);
+  color: var(--creme);
+  font-family: var(--vl-texto), "Arial Narrow", sans-serif;
+}
+.vl h1,
+.vl h2,
+.vl h3,
+.vl p,
+.vl ul,
+.vl dl,
+.vl dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-shadow: none;
+}
+.vl-secao {
+  position: relative;
+}
+.vl-janela {
+  position: sticky;
+  top: 44px;
+  --alt: calc(100svh - 44px);
+  height: calc(100vh - 44px);
+  height: var(--alt);
+  min-height: 340px;
+  overflow: hidden;
+  overflow: clip;
+  --muro: 27%;
+  --chao: 13%;
+}
+.vl-cidade {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 620vw;
+  height: 34%;
+  background: url("/modelos/viela/cidade.webp") 0 100% / auto 100% repeat-x;
+  will-change: transform;
+}
+.vl-trilho {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: max-content;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+.vl-muro {
+  position: absolute;
+  inset: var(--muro) 0 var(--chao);
+  background: url("/modelos/viela/muro.webp") 0 0 / auto 100% repeat-x;
+}
+.vl-muro::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 auto;
+  height: 18px;
+  background: linear-gradient(#8f8a99, #4a4556 55%, #1a1530);
+  box-shadow: 0 10px 18px rgb(10 4 40 / 0.5);
+}
+.vl-calcada {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--chao);
+  background:
+    linear-gradient(#0c0626 0 6px, transparent 6px),
+    repeating-linear-gradient(90deg, rgb(10 4 40 / 0.55) 0 3px, transparent 3px 150px),
+    linear-gradient(#5d566e, #393348 62%, #ffd12b 62% 68%, #1c1631 68%);
+}
+.vl-painel {
+  position: relative;
+  flex: none;
+  height: 100%;
+  padding: calc(var(--alt) * 0.27 + 1.5rem) clamp(1.25rem, 5vw, 5rem) calc(var(--alt) * 0.13 + 1rem);
+  outline: none;
+}
+.vl-tinta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* topo */
+.vl-topo {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  pointer-events: none;
+}
+.vl-topo a {
+  pointer-events: auto;
+}
+.vl-logo {
+  padding: 0.35rem 1rem 0.45rem;
+  background: #ff4f2e;
+  color: var(--noite);
+  font: 400 1.7rem/1 var(--vl-bolha), sans-serif;
+  transform: rotate(-3deg);
+  clip-path: polygon(1% 6%, 99% 0, 97% 94%, 3% 100%);
+}
+.vl-topo nav {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--noite);
+}
+.vl-topo nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  color: var(--creme);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.vl-topo nav a:hover {
+  background: var(--creme);
+  color: var(--noite);
+}
+
+/* abertura */
+.vl-p-inicio {
+  width: max(100vw, 60rem);
+}
+.vl-letreiro {
+  display: block;
+  width: min(74vw, 90svh);
+  height: auto;
+  margin: -1.5rem 0 0 -0.5rem;
+  overflow: visible;
+}
+.vl-letreiro text {
+  font: 400 270px var(--vl-bolha), sans-serif;
+}
+.vl-rabisco {
+  width: min(50vw, 66svh);
+  height: 3svh;
+  margin: 0.5svh 0 0 3vw;
+}
+.vl-lema {
+  margin-top: 5svh !important;
+  font: 400 clamp(1.5rem, 4.4svh, 2.7rem) / 1.1 var(--vl-marcador), cursive;
+  color: var(--creme);
+  transform: rotate(-1.5deg);
+  transform-origin: 0 50%;
+}
+.vl-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 2.2svh;
+  padding: 0 1.6rem;
+  background: #ffd12b;
+  color: var(--noite);
+  font-size: 1.35rem;
+  font-weight: 800;
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 2% 100%);
+  transition: background-color 0.2s;
+}
+.vl-botao:hover {
+  background: var(--creme);
+}
+
+/* cartazes */
+.vl-p-cardapio {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.vl-estencil {
+  font: 800 clamp(3rem, 12svh, 7.5rem) / 0.86 var(--vl-texto), sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--creme);
+  opacity: 0.94;
+  mix-blend-mode: screen;
+  -webkit-mask: url("/modelos/viela/muro.webp") 0 0 / 900px luminance;
+  mask: url("/modelos/viela/muro.webp") 0 0 / 900px luminance;
+  filter: brightness(1.7);
+}
+.vl-cartazes {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.4rem);
+}
+.vl-cartaz {
+  width: clamp(15.5rem, 39svh, 21rem);
+  transform: rotate(var(--giro));
+  filter: drop-shadow(0 5px 5px rgb(10 4 40 / 0.55));
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.vl-cartaz:nth-child(even) {
+  margin-top: 3svh;
+}
+.vl-folha {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.1rem 1rem;
+  background:
+    linear-gradient(97deg, transparent 31%, rgb(255 255 255 / 0.28) 31.6%, rgb(0 0 0 / 0.1) 32.4%, transparent 34%),
+    linear-gradient(4deg, transparent 57%, rgb(255 255 255 / 0.24) 57.5%, rgb(0 0 0 / 0.12) 58.2%, transparent 60%),
+    radial-gradient(circle, rgb(18 8 56 / 0.2) 1px, transparent 1.4px) 0 0 / 7px 7px,
+    var(--papel);
+  color: var(--nanquim);
+  clip-path: polygon(0 2%, 9% 0, 31% 1.2%, 58% 0, 92% 1%, 100% 4%, 99% 31%, 100% 63%, 98.6% 96%, 90% 100%, 66% 98.6%, 38% 100%, 12% 98.8%, 1% 100%, 1.4% 70%, 0 40%);
+}
+.vl-folha h3 {
+  font: 400 clamp(1.9rem, 5svh, 2.8rem) / 0.95 var(--vl-bolha), sans-serif;
+}
+.vl-frase {
+  font: 400 1.05rem/1.2 var(--vl-marcador), cursive;
+}
+.vl-lanche {
+  width: auto;
+  height: clamp(6.5rem, 19svh, 12rem);
+  margin: 1.2svh auto;
+  overflow: visible;
+}
+.vl-camada {
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.vl-itens {
+  min-height: 2.5em;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.vl-pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+.vl-pe strong {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+.vl-pe button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 0;
+  background: var(--nanquim);
+  color: var(--creme);
+  font: 700 1.15rem/1 var(--vl-texto), sans-serif;
+  cursor: pointer;
+}
+.vl-pe button:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) {
+  .vl-cartaz:hover {
+    transform: rotate(0) scale(1.03);
+  }
+  .vl-cartaz:hover .vl-camada {
+    transform: translateY(calc(var(--k) * 3px));
+  }
+}
+
+/* parede livre */
+.vl-p-parede {
+  width: max(96vw, 48rem);
+}
+.vl-bilhete {
+  width: min(19rem, 70vw);
+  margin-top: 2.5svh !important;
+  padding: 1rem 1.1rem;
+  background: var(--creme);
+  color: var(--noite);
+  font: 400 1.1rem/1.35 var(--vl-marcador), cursive;
+  transform: rotate(-2deg);
+  box-shadow: 0 5px 10px rgb(10 4 40 / 0.4);
+}
+
+/* porta e comanda */
+.vl-p-visita {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  min-width: 100vw;
+  justify-content: center;
+}
+.vl-porta {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: clamp(17rem, 34vw, 27rem);
+  margin-bottom: calc(-1rem);
+  padding: 1.5rem 1.75rem;
+  border: 10px solid #0b0424;
+  border-bottom: 0;
+  background: repeating-linear-gradient(#2b0f86 0 20px, #210a6b 20px 24px);
+}
+.vl-neon {
+  align-self: flex-start;
+  margin-bottom: 1.5svh !important;
+  padding: 0.1em 0.5em 0.2em;
+  border: 3px solid #ff9ad3;
+  border-radius: 0.5em;
+  color: #ffe3f3;
+  font: 400 clamp(1.8rem, 5svh, 2.8rem) / 1.1 var(--vl-marcador), cursive;
+  text-shadow: 0 0 8px #ff4fb4, 0 0 26px #ff4fb4 !important;
+  box-shadow: 0 0 14px #ff4fb4, inset 0 0 14px #ff4fb4;
+}
+.vl-porta h2,
+.vl-comanda h2 {
+  font: 400 clamp(2rem, 6svh, 3.2rem) / 1 var(--vl-bolha), sans-serif;
+}
+.vl-porta dl {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.2svh;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.vl-porta dt {
+  color: #ffd12b;
+  font-weight: 700;
+}
+.vl-comanda {
+  width: min(22rem, 84vw);
+  padding: 1.4rem 1.4rem 1.8rem;
+  background: repeating-linear-gradient(transparent 0 31px, rgb(43 15 134 / 0.16) 31px 32px), #fffdf4;
+  color: var(--noite);
+  font-size: 1.2rem;
+  font-weight: 500;
+  transform: rotate(1.5deg);
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%);
+}
+.vl-comanda > p,
+.vl-comanda > ul {
+  margin-top: 0.6rem;
+}
+.vl-comanda li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+.vl-comanda li button {
+  min-height: 40px;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: #b3202c;
+  font: 700 1rem var(--vl-texto), sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.vl-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 3px solid;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.vl-comanda small {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.vl-comanda .vl-botao {
+  width: 100%;
+  margin-top: 0.9rem;
+  background: #ff4f2e;
+}
+.vl-comanda .vl-botao:hover {
+  background: #ffd12b;
+}
+
+/* latas */
+.vl-latas {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 0.6svh;
+  display: flex;
+  align-items: flex-end;
+  translate: -50% 0;
+}
+.vl-lata {
+  width: clamp(44px, 7svh, 58px);
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.vl-lata svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 4px 3px rgb(6 2 24 / 0.6));
+}
+.vl-lata:hover {
+  transform: translateY(-6px);
+}
+.vl-lata[aria-pressed="true"] {
+  transform: translateY(-14px) rotate(-6deg);
+}
+.vl-limpar {
+  align-self: center;
+  min-height: 44px;
+  margin-left: 0.6rem;
+  padding: 0 0.9rem;
+  border: 0;
+  background: var(--noite);
+  color: var(--creme);
+  font: 700 1.1rem var(--vl-texto), sans-serif;
+  cursor: pointer;
+}
+.vl-limpar:hover {
+  background: var(--creme);
+  color: var(--noite);
+}
+.vl-progresso {
+  position: absolute;
+  z-index: 6;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--tinta);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 0;
+}
+
+/* cursor */
+.vl-cursor {
+  position: absolute;
+  z-index: 7;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.vl-cursor i {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: 3px solid var(--tinta);
+  border-radius: 50%;
+  background: radial-gradient(var(--tinta) 0 4px, transparent 5px);
+  box-shadow: 0 0 0 2px var(--noite);
+  transition: transform 0.15s;
+}
+.vl-pintando .vl-cursor i {
+  transform: scale(0.65);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vl-com-lata .vl-trilho {
+    cursor: none;
+  }
+  .vl-com-lata .vl-cursor {
+    opacity: 1;
+  }
+}
+.vl a:focus-visible,
+.vl button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 7px var(--noite);
+}
+
+/* entrada */
+@media (prefers-reduced-motion: no-preference) {
+  .vl-letras {
+    animation: vl-spray 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .vl-pingo {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: vl-escorre 1.6s 0.7s cubic-bezier(0.3, 0, 0.3, 1) both;
+  }
+  .vl-neon {
+    animation: vl-pisca 5s steps(1) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl * {
+    transition: none !important;
+  }
+}
+@keyframes vl-spray {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -30% -10%);
+  }
+}
+@keyframes vl-escorre {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes vl-pisca {
+  0%, 91%, 94% { opacity: 1; }
+  92%, 95% { opacity: 0.45; }
+  96% { opacity: 1; }
+}
+
+/* celular */
+@media (max-width: 760px) {
+  .vl-topo nav a {
+    padding: 0 0.65rem;
+    font-size: 1.05rem;
+  }
+  .vl-so-largo {
+    display: none !important;
+  }
+  .vl-p-inicio {
+    width: 100vw;
+  }
+  .vl-letreiro {
+    width: 92vw;
+  }
+  .vl-rabisco {
+    width: 70vw;
+  }
+  .vl-p-parede {
+    width: 150vw;
+  }
+  .vl-p-visita {
+    justify-content: flex-start;
+  }
+  .vl-porta {
+    width: 78vw;
+    padding: 1rem 1.2rem;
+  }
+}
+@media (max-height: 560px) {
+  .vl-latas {
+    left: 68%;
+  }
+  .vl-janela {
+    --muro: 20%;
+  }
+  .vl-painel {
+    padding-top: calc(var(--alt) * 0.2 + 1rem);
+  }
+}
+/* sem JavaScript, a parede rola de lado sozinha */
+@media (scripting: none) {
+  .vl-janela {
+    overflow-x: auto;
+  }
+  .vl-latas {
+    display: none;
+  }
+}

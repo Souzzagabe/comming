@@ -10,15 +10,23 @@ import Experience from "./components/Experience";
 import CaseGsec from "./components/CaseGsec";
 import SitesNegocios, { type VitrineCard } from "./components/SitesNegocios";
 import { EXEMPLOS } from "./_modelo/exemplos";
+import { INTERATIVOS } from "./_vitrine/exemplos";
 import MotionBoot from "./components/motion/MotionBoot";
 
 /*
- * Vitrine da home: 5 exemplos + o Premium. Os dados saem daqui (componente de servidor) para o
+ * Vitrine da home: os 4 interativos + 2 exemplos. Os dados saem daqui (componente de servidor) para o
  * objeto completo dos exemplos não ir para o JavaScript do navegador. As miniaturas
- * (vitrine.webp, 480x600) foram geradas a partir do hero.webp de cada exemplo.
+ * (vitrine.webp, 480x600) saem do hero.webp ou da própria página de cada exemplo.
  */
-const VITRINE_SLUGS = ["barbearia", "estetica", "restaurante", "petshop", "academia"] as const;
+const VITRINE_SLUGS = ["barbearia", "estetica"] as const;
 const VITRINE: VitrineCard[] = [
+  ...INTERATIVOS.map((e) => ({
+    href: `/exemplos/${e.slug}`,
+    nome: e.nome,
+    segmento: e.segmento,
+    thumb: `/modelos/${e.slug}/vitrine.webp`,
+    premium: true,
+  })),
   ...VITRINE_SLUGS.flatMap((slug) => {
     const site = EXEMPLOS.find((e) => e.slug === slug);
     return site
@@ -32,16 +40,9 @@ const VITRINE: VitrineCard[] = [
         ]
       : [];
   }),
-  {
-    href: "/exemplos/premium-bar",
-    nome: "Casa Latão",
-    segmento: "bar",
-    thumb: "/modelos/premium-bar/vitrine.webp",
-    premium: true,
-  },
 ];
-/** Mesmo total mostrado na vitrine da página de vendas (os exemplos + o Premium). */
-const TOTAL_EXEMPLOS = EXEMPLOS.length + 1;
+/** Mesmo total mostrado na vitrine da página de vendas (os exemplos + a Casa Latão + os interativos). */
+const TOTAL_EXEMPLOS = EXEMPLOS.length + 1 + INTERATIVOS.length;
 
 /*
  * Cada seção abaixo da dobra fica no seu próprio <Suspense>: o HTML vem pronto do servidor
