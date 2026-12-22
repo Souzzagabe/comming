@@ -72,6 +72,20 @@ const quica = (k: number) => {
   return 1 - 0.022 * (1 - ((k - 0.9) / 0.1) ** 2);
 };
 
+// o giro para nos lados antes de a palavra ficar de costas ("SG"): livre até SOLTO e, daí em
+// diante, cada vez mais pesado; com o arraste no máximo (ESTICA) para em 44 graus, onde o G e o
+// S ainda se leem bem. Valores em radianos
+const SOLTO = 0.52;
+const TETO = 0.86;
+const ESTICA = 1.5;
+const TOMBO = 0.7;
+const elastico = (a: number) => {
+  const m = Math.abs(a);
+  if (m <= SOLTO) return a;
+  const u = (m - SOLTO) / (TETO - SOLTO);
+  return Math.sign(a) * (SOLTO + ((TETO - SOLTO) * u) / (1 + u));
+};
+
 type Peca = Caco & { de: Vector3; gira: Vector3; ordem: number; k: number; empurra: Vector3 };
 const DQ = new Quaternion();
 const DR = new Quaternion();
@@ -159,8 +173,8 @@ class Letras implements Cena {
   levar(x: number, y: number) {
     this.vy = (x - this.ult[0]) * 0.55;
     this.vx = (y - this.ult[1]) * 0.35;
-    this.ry += (x - this.ult[0]) * 0.011;
-    this.rx = limitar(this.rx + (y - this.ult[1]) * 0.007, -0.7, 0.7);
+    this.ry = limitar(this.ry + (x - this.ult[0]) * 0.011, -ESTICA, ESTICA);
+    this.rx = limitar(this.rx + (y - this.ult[1]) * 0.007, -TOMBO, TOMBO);
     this.ult = [x, y];
   }
   largar(_vx: number, _vy: number, toque: boolean, cancelado: boolean) {
@@ -186,18 +200,20 @@ class Letras implements Cena {
     const mx = mouse.dentro ? mouse.x / this.W - 0.5 : 0;
     const my = mouse.dentro ? mouse.y / this.H - 0.5 : 0;
     if (!this.segura) {
-      this.ry += this.vy * dt;
-      this.rx += this.vx * dt;
+      this.ry = limitar(this.ry + this.vy * dt, -ESTICA, ESTICA);
+      this.rx = limitar(this.rx + this.vx * dt, -TOMBO, TOMBO);
+      // chegou no fim do curso: o embalo acaba e a palavra volta
+      if (Math.abs(this.ry) === ESTICA) this.vy = 0;
+      if (Math.abs(this.rx) === TOMBO) this.vx = 0;
       this.vy *= Math.exp(-dt * 1.6);
       this.vx *= Math.exp(-dt * 2.4);
-      // volta de frente pelo caminho mais curto
+      // volta de frente
       const volta = Math.sin(t * 0.5) * 0.2 + mx * 0.6;
-      const meta = volta + Math.round((this.ry - volta) / 6.2832) * 6.2832;
       const puxa = (1 - Math.exp(-dt * 2.2)) * (1 - Math.min(1, Math.abs(this.vy) / 2.4));
-      this.ry += (meta - this.ry) * puxa;
+      this.ry += (volta - this.ry) * puxa;
       this.rx += (0.07 + Math.cos(t * 0.42) * 0.05 + my * 0.4 - this.rx) * puxa;
     }
-    this.grupo.rotation.set(this.rx, this.ry, 0);
+    this.grupo.rotation.set(this.rx, elastico(this.ry), 0);
     const [gx, gy] = mouse.dentro && !this.segura ? this.perto(mouse.x, mouse.y) : [99, 99];
     if (this.voo >= 0) {
       this.voo += dt;
