@@ -54,6 +54,31 @@ export const metadata: Metadata = {
 const wa = (texto: string) => `https://wa.me/${WHATSAPP_GABRIEL}?text=${encodeURIComponent(texto)}`;
 const WA_GERAL = wa("Olá, Gabriel! Vi a página de sites para negócios e quero um site para a minha empresa.");
 
+/**
+ * Prévias Premium feitas para negócios reais (links /demo/..., com noindex). Entraram na vitrine por
+ * decisão do Gabriel (22/12/2026). Sem o logo do Boteco Vitória: a miniatura usa foto ilustrativa.
+ */
+const DESTAQUES = [
+  {
+    href: "/demo/platinum-selection-rkih",
+    ramo: "Consultoria automotiva",
+    nome: "Platinum Selection",
+    foto: { src: "/modelos/platinum/sentra.webp", w: 1600, h: 900, alt: "Sedã prata em um showroom claro" },
+  },
+  {
+    href: "/demo/boteco-vitoria-r8nq",
+    ramo: "Boteco",
+    nome: "Boteco Vitória",
+    foto: { src: "/modelos/premium-bar/chope.webp", w: 1400, h: 2100, alt: "Chope dourado sendo servido na torneira" },
+  },
+  {
+    href: "/demo/eduardo-pedde-t7kx",
+    ramo: "Estúdio de tatuagem",
+    nome: "Eduardo Pedde Tattoo",
+    foto: { src: "/modelos/tattoo/olho.webp", w: 1800, h: 2400, alt: "Tatuagem realista de um olho em preto e cinza" },
+  },
+];
+
 const PACOTES = [
   {
     nome: "Página Pronta",
@@ -351,10 +376,56 @@ export default function SitesParaNegociosPage() {
         <section id="exemplos" className="scroll-mt-20 border-t border-[var(--color-border)] py-16 sm:py-20">
           <p className={rotulo}>Exemplos</p>
           <h2 className={h2}>Veja como pode ficar o seu</h2>
-          <p className="mt-4 max-w-2xl text-[var(--color-muted)]">
+          <div className="mt-10">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-xs font-bold text-black">
+                Destaque
+              </span>
+              Sites <span className="premium-brilho">Premium</span>
+            </p>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted)]">
+              Prévias Premium que fiz para negócios de Porto Alegre, com animações e visual próprio. Abra e veja no
+              celular.
+            </p>
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {DESTAQUES.map((d) => (
+                <Link
+                  key={d.href}
+                  href={d.href}
+                  className="group overflow-hidden rounded-3xl border border-[var(--color-primary)]/60 bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]"
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={d.foto.src}
+                      alt={d.foto.alt}
+                      width={d.foto.w}
+                      height={d.foto.h}
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-[var(--color-primary)] px-3 py-1 text-xs font-semibold text-black">
+                      Premium
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-5">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{d.ramo}</p>
+                      <p className="mt-1 text-lg font-semibold">{d.nome}</p>
+                    </div>
+                    <ArrowRight
+                      size={20}
+                      aria-hidden="true"
+                      className="text-[var(--color-primary)] transition-transform group-hover:translate-x-1"
+                    />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <p className="mt-14 max-w-2xl text-[var(--color-muted)]">
             {EXEMPLOS.length + 1} sites de exemplo, de empresas fictícias, em ramos diferentes. Clique para abrir e navegar como se fosse o seu cliente.
           </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {EXEMPLOS.map((s) => (
               <Link
                 key={s.slug}
