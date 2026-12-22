@@ -24,7 +24,7 @@ import { track } from "@/lib/telemetry/client";
 import Turnstile, { type TurnstileHandle } from "./Turnstile";
 
 const EMAIL = "gabweb95@gmail.com";
-const WHATSAPP_NUMBER = "5551989125407";
+const WHATSAPP_NUMBER = "5551993106841";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;

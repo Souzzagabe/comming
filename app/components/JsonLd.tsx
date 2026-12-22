@@ -75,7 +75,7 @@ const data = {
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/opengraph-image`,
       email: "gabweb95@gmail.com",
-      telephone: "+55 51 98912-5407",
+      telephone: "+55 51 99310-6841",
       founder: { "@id": `${SITE_URL}/#person` },
       address: {
         "@type": "PostalAddress",
