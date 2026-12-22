@@ -79,14 +79,13 @@
   inset: 0;
 }
 .fr-luz i:first-child {
-  bottom: calc(100% - 100% * (1 - var(--livre)));
-  top: calc(100% * var(--livre));
-  bottom: 0;
+  /* recorte em vez de mudar o tamanho: não mexe no layout */
+  clip-path: inset(calc(100% * var(--livre)) 0 0);
   background: repeating-linear-gradient(transparent 0 calc((1 - var(--fresta)) * 26px), var(--luz) calc((1 - var(--fresta)) * 26px + 1px) 26px);
   opacity: calc(var(--fresta) * 1.15);
 }
 .fr-luz i:last-child {
-  bottom: calc(100% * (1 - var(--livre)));
+  clip-path: inset(0 0 calc(100% * (1 - var(--livre))));
   background: var(--luz);
 }
 /* topo e texto */
