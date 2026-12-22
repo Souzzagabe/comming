@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Gift, MessageCircle } from "lucide-react";
 import { EXEMPLOS, WHATSAPP_GABRIEL } from "../_modelo/exemplos";
 import { NOME_SEGMENTO } from "../_modelo/segmentos";
+import { PROMO_NATAL, type ChavePromo } from "../_modelo/promocao";
+import { PromoFaixa, PromoPrazo } from "../components/PromoNatal";
 import { SITE_URL } from "../seo";
 
 const URL = `${SITE_URL}/sites-para-negocios`;
@@ -57,6 +59,7 @@ const PACOTES = [
     nome: "Página Pronta",
     tipo: "Landing page",
     preco: "R$ 399",
+    promo: "landing" as ChavePromo | undefined,
     nota: "pagamento único",
     destaque: false,
     itens: [
@@ -72,6 +75,7 @@ const PACOTES = [
     nome: "Site Completo",
     tipo: "Site institucional",
     preco: "R$ 499",
+    promo: "institucional" as ChavePromo | undefined,
     nota: "pagamento único",
     destaque: true,
     itens: [
@@ -87,6 +91,7 @@ const PACOTES = [
     nome: "Site no Ar",
     tipo: "Manutenção (opcional)",
     preco: "R$ 49",
+    promo: undefined as ChavePromo | undefined,
     nota: "por mês, cancele quando quiser",
     destaque: false,
     itens: [
@@ -216,6 +221,38 @@ const jsonLd = {
   ],
 };
 
+/** Preço com o "De" riscado, o "Por" grande e o aviso de quando o preço sobe. */
+function PrecoNatal({ chave, nota }: { chave: ChavePromo; nota: string }) {
+  const p = PROMO_NATAL.precos[chave];
+  return (
+    <div className="mt-5">
+      <p className="flex flex-wrap items-center gap-2 text-sm text-[var(--color-muted)]">
+        <span>
+          De <s className="decoration-[#ff4d63] decoration-2">{p.de}</s>
+        </span>
+        <span className="rounded-full bg-[#c8102e] px-2 py-0.5 text-xs font-bold text-white">{p.off}</span>
+      </p>
+      <p className="mt-1 text-4xl font-bold tracking-tight">
+        <span className="text-lg font-semibold text-[var(--color-muted)]">por </span>
+        {p.por}
+        <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">{nota}</span>
+      </p>
+      <p className="mt-2 flex items-start gap-1.5 text-xs font-semibold text-[var(--color-primary)]">
+        <Gift size={14} aria-hidden="true" className="mt-px flex-none" />
+        <span>
+          {PROMO_NATAL.nome} até {PROMO_NATAL.fimCurto}. A partir de {PROMO_NATAL.inicioPrecoNovo}:{" "}
+          <span className="whitespace-nowrap">{p.de}</span>
+        </span>
+      </p>
+    </div>
+  );
+}
+
+const textoPromo = (nome: string, chave?: ChavePromo) =>
+  chave
+    ? `Olá, Gabriel! Quero o pacote ${nome} na ${PROMO_NATAL.nome} (${PROMO_NATAL.precos[chave].por}).`
+    : `Olá, Gabriel! Tenho interesse no pacote ${nome}.`;
+
 const botaoAmarelo =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm font-bold text-black transition-[background-color,transform] hover:bg-[var(--color-primary-light)] active:scale-[0.98]";
 const botaoLinha =
@@ -238,6 +275,7 @@ export default function SitesParaNegociosPage() {
             Pedir orçamento
           </a>
         </div>
+        <PromoFaixa />
       </header>
 
       <main className="mx-auto w-[min(72rem,100%-2.5rem)]">
@@ -261,6 +299,52 @@ export default function SitesParaNegociosPage() {
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
+
+          {/* promoção de Natal */}
+          <a
+            href="#precos"
+            className="group mt-10 block overflow-hidden rounded-3xl border-2 border-[var(--color-primary)] bg-[linear-gradient(135deg,#7a0a1c_0%,#c8102e_55%,#e0283f_100%)] p-6 text-white shadow-[0_0_60px_-20px_#c8102e] sm:p-8"
+          >
+            <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-primary)]">
+              <Gift size={16} aria-hidden="true" />
+              {PROMO_NATAL.nome}
+              <span className="rounded-full bg-black/30 px-2.5 py-0.5 text-[0.7rem] tracking-[0.08em] text-white">
+                <PromoPrazo />
+              </span>
+            </p>
+            <p className="mt-3 text-2xl font-bold leading-tight sm:text-4xl">
+              Seu site com {PROMO_NATAL.desconto} até {PROMO_NATAL.fimCurto}
+            </p>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ["Landing page", "landing"],
+                  ["Site institucional", "institucional"],
+                  ["Site Premium", "premium"],
+                ] as const
+              ).map(([nome, chave]) => (
+                <li key={chave} className="rounded-2xl bg-black/25 px-4 py-3">
+                  <span className="block text-sm text-white/80">{nome}</span>
+                  <span className="mt-1 flex flex-wrap items-baseline gap-x-2">
+                    <s className="text-sm text-white/70 decoration-white/80">{PROMO_NATAL.precos[chave].de}</s>
+                    <strong className="text-2xl font-black text-[var(--color-primary)]">
+                      {PROMO_NATAL.precos[chave].por}
+                    </strong>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-white/85">
+              <span>
+                A partir de {PROMO_NATAL.inicioPrecoNovo}, os preços sobem. Garanta o valor de Natal fechando até{" "}
+                {PROMO_NATAL.fimCurto}.
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-bold text-white">
+                Ver preços de Natal
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </p>
+          </a>
         </section>
 
         {/* exemplos */}
@@ -336,8 +420,12 @@ export default function SitesParaNegociosPage() {
 
         {/* pacotes */}
         <section id="precos" className="scroll-mt-20 border-t border-[var(--color-border)] py-16 sm:py-20">
-          <p className={rotulo}>Preços</p>
+          <p className={rotulo}>Preços · {PROMO_NATAL.nome}</p>
           <h2 className={h2}>Preço fechado, sem surpresa</h2>
+          <p className="mt-4 max-w-2xl text-[var(--color-muted)]">
+            Feche até {PROMO_NATAL.fimCurto} e pague o preço de Natal. A partir de {PROMO_NATAL.inicioPrecoNovo}, vale o
+            preço cheio.
+          </p>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {PACOTES.map((p) => (
               <div
@@ -350,10 +438,14 @@ export default function SitesParaNegociosPage() {
               >
                 <p className="text-xs uppercase tracking-[0.14em] text-[var(--color-muted)]">{p.tipo}</p>
                 <h3 className="mt-1 text-xl font-bold">{p.nome}</h3>
-                <p className="mt-5 text-4xl font-bold tracking-tight">
-                  {p.preco}
-                  <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">{p.nota}</span>
-                </p>
+                {p.promo ? (
+                  <PrecoNatal chave={p.promo} nota={p.nota} />
+                ) : (
+                  <p className="mt-5 text-4xl font-bold tracking-tight">
+                    {p.preco}
+                    <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">{p.nota}</span>
+                  </p>
+                )}
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
                   {p.itens.map((i) => (
                     <li key={i} className="flex gap-2.5">
@@ -363,7 +455,7 @@ export default function SitesParaNegociosPage() {
                   ))}
                 </ul>
                 <a
-                  href={wa(`Olá, Gabriel! Tenho interesse no pacote ${p.nome} (${p.preco}).`)}
+                  href={wa(p.promo ? textoPromo(p.nome, p.promo) : `Olá, Gabriel! Tenho interesse no pacote ${p.nome} (${p.preco}).`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`mt-8 ${p.destaque ? botaoAmarelo : botaoLinha}`}
@@ -385,17 +477,14 @@ export default function SitesParaNegociosPage() {
                 <h3 className="mt-1 text-xl font-bold">
                   Site <span className="premium-brilho">Premium</span>
                 </h3>
-                <p className="mt-5 text-4xl font-bold tracking-tight">
-                  {PREMIUM.preco}
-                  <span className="ml-2 text-sm font-normal text-[var(--color-muted)]">pagamento único</span>
-                </p>
+                <PrecoNatal chave="premium" nota="pagamento único" />
                 <p className="mt-3 max-w-sm text-sm text-[var(--color-muted)]">
                   Para quem quer chamar atenção: um site com movimento e uma identidade só sua, que não parece modelo
                   pronto.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
-                    href={wa(`Olá, Gabriel! Tenho interesse no pacote ${PREMIUM.nome} (${PREMIUM.preco}).`)}
+                    href={wa(textoPromo(PREMIUM.nome, "premium"))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={botaoAmarelo}

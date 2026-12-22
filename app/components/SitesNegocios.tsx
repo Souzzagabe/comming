@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gift } from "lucide-react";
 import { useI18n } from "@/app/contexts/i18n-context";
 
 /** Destino das campanhas e dos botões: a vitrine de exemplos da página de vendas. */
@@ -32,9 +32,9 @@ export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; 
   const segments: Record<VitrineCard["segmento"], string> = s.segments;
 
   const packages = [
-    { name: s.p1_name, price: s.p1_price },
-    { name: s.p2_name, price: s.p2_price },
-    { name: s.p3_name, price: s.p3_price },
+    { name: s.p1_name, price: s.p1_price, was: s.p1_was },
+    { name: s.p2_name, price: s.p2_price, was: s.p2_was },
+    { name: s.p3_name, price: s.p3_price, was: s.p3_was },
   ];
 
   const mid = (cards.length - 1) / 2;
@@ -71,6 +71,15 @@ export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; 
           </div>
 
           <div>
+            <Link
+              href={PRECOS_HREF}
+              className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border-2 border-[var(--color-primary)] bg-[linear-gradient(135deg,#7a0a1c_0%,#c8102e_60%,#e0283f_100%)] px-4 py-3 text-sm font-bold text-white shadow-[0_0_40px_-16px_#c8102e]"
+            >
+              <Gift size={18} aria-hidden="true" className="text-[var(--color-primary)]" />
+              <span className="uppercase tracking-[0.12em]">{s.promo_label}</span>
+              <span className="font-normal text-white/85">· {s.promo_until}</span>
+              <span className="w-full text-xs font-normal text-white/85">{s.promo_note}</span>
+            </Link>
             <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--color-muted)]">
               {s.packages_label}
             </p>
@@ -82,6 +91,9 @@ export default function SitesNegocios({ cards, total }: { cards: VitrineCard[]; 
                 >
                   <span className="text-sm text-[var(--color-foreground)]">{p.name}</span>
                   <span className="shrink-0 text-right">
+                    <span className="mr-2 text-xs text-[var(--color-muted)]">
+                      {s.promo_was} <s className="decoration-[#ff4d63] decoration-2">{p.was}</s>
+                    </span>
                     <strong className="text-lg font-black text-[var(--color-primary)]">
                       {p.price}
                     </strong>
