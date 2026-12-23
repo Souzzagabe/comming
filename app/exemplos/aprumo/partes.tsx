@@ -10,7 +10,8 @@ export const mensagem = (look: Look) => {
 export const waLook = (look: Look) => `https://wa.me/${WHATSAPP_GABRIEL}?text=${encodeURIComponent(mensagem(look))}`;
 
 const TRACOS = {
-  virar: "M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5",
+  perto: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6",
+  longe: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21M7.5 10.5h6",
   manha: "M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19",
   tarde: "M7 17a5 5 0 0 1 10 0M2 17h2.5M19.5 17H22M12 5v3.5M4.9 9.9l1.8 1.8M19.1 9.9l-1.8 1.8M4 21h16",
   noite: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1 .8 1.9h6c0-.9.2-1.4.8-1.9A6 6 0 0 0 12 3Z",

@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { Mona_Sans } from "next/font/google";
+import { preload } from "react-dom";
 import { SITE_URL } from "../../seo";
 import { Assinatura, Faixa } from "../../_vitrine/Faixa";
 import Colecao from "./Colecao";
 import Fim from "./Fim";
+import { INICIAL, itensDe } from "./dados";
+import { foto } from "./fotos";
 import Provador from "./Provador";
 import "./aprumo.css";
 
 const texto = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--ap-texto", display: "swap" });
 
-const TITULO = "Aprumo: exemplo de site com provador de roupas em 3D para loja | Souzzagabe";
+const TITULO = "Aprumo: exemplo de site com provador de roupas para loja | Souzzagabe";
 const DESCRICAO =
-  "Exemplo de Site Premium para loja de roupas: o cliente arrasta a peça da arara até a pessoa, troca a cor, gira e manda o look no WhatsApp, por Gabriel de Souza. Empresa fictícia.";
+  "Exemplo de Site Premium para loja de roupas: o cliente arrasta a peça da arara até a pessoa, troca a cor, vê de perto e manda o look no WhatsApp, por Gabriel de Souza. Empresa fictícia.";
 const URL_PAGINA = `${SITE_URL}/exemplos/aprumo`;
 
 export const metadata: Metadata = {
@@ -32,6 +35,9 @@ export const metadata: Metadata = {
 };
 
 export default function AprumoPage() {
+  // a pessoa é a primeira coisa que se vê: as fotos dela entram antes do resto
+  preload(foto("dora"), { as: "image", fetchPriority: "high" });
+  itensDe(INICIAL).forEach((i) => preload(foto("dora", i), { as: "image" }));
   return (
     <div className={`ap ${texto.variable}`}>
       <Faixa nome="Aprumo" />
@@ -59,7 +65,7 @@ export default function AprumoPage() {
             </div>
           </dl>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="ap-dupla" src="/modelos/aprumo/dupla.webp" alt="" width={691} height={884} loading="lazy" decoding="async" />
+          <img className="ap-dupla" src="/modelos/aprumo/dupla.webp" alt="" width={711} height={1200} loading="lazy" decoding="async" />
         </section>
         <Fim />
       </main>

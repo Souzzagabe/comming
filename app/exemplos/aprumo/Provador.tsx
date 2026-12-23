@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ARARA, corDe, itensDe, LOOKS, mini, nomeCheio, peca, reais, total, type Look } from "./dados";
+import { araraDe, corDe, itensDe, LOOKS, mini, nomeCheio, peca, reais, serve, total, type Look, type Pessoa } from "./dados";
+import { caixaDe, foto, QUADRO, vaoDe } from "./fotos";
 import { guarda, useGuarda } from "./guarda";
-import type { Hora, Palco, Pessoa } from "./palco";
+import type { Hora, Palco } from "./palco";
 import { Cabide, Marca, Traco, waLook } from "./partes";
 
 const HORAS: { id: Hora; nome: string }[] = [
@@ -16,6 +17,41 @@ const GENTE: { id: Pessoa; nome: string }[] = [
   { id: "ravi", nome: "Ravi" },
 ];
 const FUNDO = "/modelos/aprumo/fundo-";
+const QUADRO_CSS = {
+  "--q-alto": QUADRO.metros,
+  "--q-pe": ((QUADRO.h - QUADRO.chao) / QUADRO.h) * QUADRO.metros,
+  "--q-razao": QUADRO.w / QUADRO.h,
+} as React.CSSProperties;
+/** Do corpo para fora, na mesma ordem do palco. */
+const CAMADAS = ["pes", "baixo", "cima", "inteiro", "casaco"] as const;
+
+/** A pessoa e as roupas em fotos empilhadas: aparece antes do palco e continua valendo sem ele. */
+function Retrato({ quem, look }: { quem: Pessoa; look: Look }) {
+  let corpo = <image href={foto(quem)} width={QUADRO.w} height={QUADRO.h} />;
+  for (const l of CAMADAS) {
+    const i = look[l];
+    if (!i) continue;
+    const [x, y, width, height] = caixaDe(quem, i.id);
+    const vao = vaoDe(quem, i.id);
+    corpo = (
+      <>
+        {vao && (
+          <mask id={`ap-m-${l}`} maskUnits="userSpaceOnUse" x={0} y={0} width={QUADRO.w} height={QUADRO.h}>
+            <rect width={QUADRO.w} height={QUADRO.h} fill="#fff" />
+            <image href={vao} {...{ x, y, width, height }} preserveAspectRatio="none" />
+          </mask>
+        )}
+        <g mask={vao ? `url(#ap-m-${l})` : undefined}>{corpo}</g>
+        <image key={i.id} className="ap-vestida" href={foto(quem, i)} {...{ x, y, width, height }} />
+      </>
+    );
+  }
+  return (
+    <svg className="ap-retrato" viewBox={`0 0 ${QUADRO.w} ${QUADRO.h}`} aria-hidden="true">
+      {corpo}
+    </svg>
+  );
+}
 
 function Cores({ id, cor }: { id: string; cor: string }) {
   const p = peca(id);
@@ -23,7 +59,7 @@ function Cores({ id, cor }: { id: string; cor: string }) {
     <div className="ap-cores" role="group" aria-label={`Cor: ${p.nome}`}>
       {p.cores.map((c) => (
         <button key={c.id} type="button" aria-pressed={c.id === cor} aria-label={c.nome} title={c.nome} onClick={() => guarda.pintar(id, c.id)}>
-          <i style={{ background: c.tintas ? `linear-gradient(135deg, ${c.hex} 50%, ${c.tintas[0]} 50%)` : c.hex }} />
+          <i style={{ background: c.tinta ? `linear-gradient(135deg, ${c.hex} 50%, ${c.tinta} 50%)` : c.hex }} />
         </button>
       ))}
     </div>
@@ -38,18 +74,18 @@ export default function Provador() {
   const maozinha = useRef<HTMLDivElement>(null);
   const palco = useRef<Palco | null>(null);
   const chamar = useRef<() => void>(() => {});
-  const arrasto = useRef<{ id: string; x: number; y: number; ativo: boolean; solto: boolean; no3d: boolean } | null>(null);
+  const arrasto = useRef<{ id: string; x: number; y: number; ativo: boolean; solto: boolean; noPalco: boolean } | null>(null);
   const semClique = useRef(false);
   const mexeu = useRef(false);
   const ultimo = useRef(-1);
-  const agora = useRef<{ quem: Pessoa; hora: Hora }>({ quem: "dora", hora: "manha" });
-  const { look, cores, passado, foco, fala, titulo } = useGuarda();
-  const [estado, setEstado] = useState<"foto" | "abrindo" | "pronto" | "falhou">("foto");
+  const luzDeAgora = useRef<Hora>("manha");
+  const { quem, look, cores, passado, foco, fala, titulo } = useGuarda();
+  const [estado, setEstado] = useState<"foto" | "pronto">("foto");
   const [levando, setLevando] = useState<string | null>(null);
-  const [quem, setQuem] = useState<Pessoa>("dora");
   const [hora, setHora] = useState<Hora>("manha");
-  const [costas, setCostas] = useState(false);
+  const [perto, setPerto] = useState(false);
   const itens = itensDe(look);
+  const arara = araraDe(quem);
 
   /** Ponto da tela em relação ao palco. */
   const local = (x: number, y: number) => {
@@ -67,17 +103,31 @@ export default function Provador() {
   const medir = useCallback(() => {
     const e = eixo.current!.getBoundingClientRect();
     const p = local(e.left, e.bottom);
-    return { cx: p.x, by: p.y, s: e.height };
+    return { cx: p.x, by: p.y, s: e.height, h: e.height * QUADRO.metros };
+  }, []);
+  const rodape = useCallback(() => {
+    if (window.innerWidth >= 900 || window.innerWidth > window.innerHeight) return 0;
+    return cena.current?.querySelector<HTMLElement>(".ap-arara")?.offsetHeight ?? 0;
   }, []);
   const sobreCorpo = (p: { x: number; y: number }) => {
     const { cx, by, s } = medir();
     return Math.abs(p.x - cx) < s * 0.52 && p.y > by - s * 2.05 && p.y < by + s * 0.12;
   };
 
-  // ---------- o 3D entra por cima da foto, depois que a página já está pronta
+  /** O palco copia o que está guardado: quem prova e o que veste. */
+  const acertar = useCallback(() => {
+    const p = palco.current;
+    if (!p) return;
+    const { quem: q, look: l } = guarda.atual();
+    if (p.quem() === q) return void p.arrumar(l, casaDe);
+    void p.pessoa(q, l, casaDe).then(() => p.adiantar(araraDe(q).flatMap((g) => g.pecas.map((id) => ({ id, cor: guarda.corDaVez(id) })))));
+  }, [casaDe]);
+
+  // ---------- o palco entra por cima das fotos, depois que a página já está pronta
   useEffect(() => {
+    // com movimento reduzido as fotos empilhadas bastam: nada balança
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cx = caixa.current!;
-    const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let vivo = true;
     let visivel = true;
     let demora = 0;
@@ -88,38 +138,28 @@ export default function Provador() {
     olho.observe(cena.current!);
 
     const carregar = async () => {
-      setEstado("abrindo");
       try {
         const { criarPalco } = await import("./palco");
         if (!vivo) return;
-        const novo = await criarPalco(cx, {
-          leve: window.innerWidth < 900,
-          calmo,
-          pessoa: "dora",
-          look: guarda.atual().look,
-          medir,
-          vivo: () => vivo,
-          aoPronto: () => {},
-        });
-        if (!vivo) return novo?.destruir();
-        if (!novo) return setEstado("falhou");
+        const novo = criarPalco(cx, { leve: window.innerWidth < 900, pessoa: guarda.atual().quem, look: guarda.atual().look, medir, rodape });
+        if (!novo) return;
+        await novo.abrir();
+        if (!vivo) return novo.destruir();
         palco.current = novo;
+        novo.luz(luzDeAgora.current);
         novo.ativo(visivel);
-        novo.luz(agora.current.hora);
-        void novo.arrumar(guarda.atual().look, casaDe).then(async () => {
-          if (vivo) await novo.pessoa(agora.current.quem);
-        });
         setEstado("pronto");
+        acertar();
         // o resto da arara vem aos poucos, para a peça já estar pronta quando for pega
-        const fila = ARARA.flatMap((g) => g.pecas);
+        const fila = araraDe(guarda.atual().quem).flatMap((g) => g.pecas);
         const puxar = () => {
           if (!vivo || !fila.length) return;
-          novo.adiantar(fila.splice(0, 2));
-          demora = window.setTimeout(puxar, 260);
+          novo.adiantar(fila.splice(0, 2).filter((id) => serve(id, novo.quem())).map((id) => ({ id, cor: guarda.corDaVez(id) })));
+          demora = window.setTimeout(puxar, 320);
         };
         demora = window.setTimeout(puxar, 700);
       } catch {
-        if (vivo) setEstado("falhou");
+        // sem o palco, as fotos empilhadas seguem funcionando
       }
     };
     const gestos = ["pointerdown", "scroll", "keydown"] as const;
@@ -136,7 +176,7 @@ export default function Provador() {
     const ocioso = () => {
       if (window.innerWidth >= 900) return chamar.current();
       gestos.forEach((g) => window.addEventListener(g, chamar.current, { passive: true }));
-      espera = window.setTimeout(chamar.current, 4000);
+      espera = window.setTimeout(chamar.current, 3000);
     };
     if (document.readyState === "complete") ocioso();
     else window.addEventListener("load", ocioso, { once: true });
@@ -151,11 +191,11 @@ export default function Provador() {
       palco.current?.destruir();
       palco.current = null;
     };
-  }, [casaDe, medir]);
+  }, [acertar, medir, rodape]);
 
   useEffect(() => {
-    void palco.current?.arrumar(look, casaDe);
-  }, [look, casaDe]);
+    acertar();
+  }, [look, quem, acertar]);
 
   // ---------- pegar, levar e soltar
   const fantasmaEm = (p: { x: number; y: number }) => {
@@ -166,7 +206,7 @@ export default function Provador() {
     a.ativo = true;
     semClique.current = true;
     const img = fantasma.current!;
-    img.src = mini(id, guarda.corDaVez(id));
+    img.src = mini(id, guarda.corDaVez(id), quem);
     img.hidden = false;
     fantasmaEm(p);
     setLevando(id);
@@ -176,7 +216,7 @@ export default function Provador() {
       ?.pegar(id, guarda.corDaVez(id), p)
       .then((prender) => {
         if (arrasto.current !== a || a.solto || !prender()) return;
-        a.no3d = true;
+        a.noPalco = true;
         img.hidden = true;
       })
       .catch(() => {});
@@ -198,7 +238,7 @@ export default function Provador() {
       mexeu.current = true;
       semClique.current = false;
       if (e.button || !e.isPrimary || guarda.vestida(id)) return;
-      arrasto.current = { id, x: e.clientX, y: e.clientY, ativo: false, solto: false, no3d: false };
+      arrasto.current = { id, x: e.clientX, y: e.clientY, ativo: false, solto: false, noPalco: false };
     },
     onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
       const a = arrasto.current;
@@ -213,8 +253,8 @@ export default function Provador() {
         e.currentTarget.setPointerCapture(e.pointerId);
         pegar(id, p);
       }
-      if (!a.no3d) fantasmaEm(p);
-      palco.current?.mover(p, sobreCorpo(p));
+      if (!a.noPalco) fantasmaEm(p);
+      palco.current?.mover(p);
       cena.current!.toggleAttribute("data-sobre", sobreCorpo(p));
     },
     onPointerUp: (e: React.PointerEvent<HTMLButtonElement>) => largar(true, local(e.clientX, e.clientY)),
@@ -241,40 +281,10 @@ export default function Provador() {
     return () => window.removeEventListener("keydown", tecla);
   }, [levando, casaDe]);
 
-  // ---------- girar a pessoa com o dedo e tocar na roupa vestida
-  const roda = useRef<{ x: number; x0: number; v: number; t: number } | null>(null);
-  const corpo = {
-    onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
-      mexeu.current = true;
-      if (e.button) return;
-      roda.current = { x: e.clientX, x0: e.clientX, v: 0, t: e.timeStamp };
-      if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId);
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => {
-      const r = roda.current;
-      if (!r) return palco.current?.olhar(local(e.clientX, e.clientY));
-      const d = ((e.clientX - r.x) / eixo.current!.clientHeight) * 3.4;
-      r.v = d / Math.max(0.008, (e.timeStamp - r.t) / 1000);
-      r.x = e.clientX;
-      r.t = e.timeStamp;
-      palco.current?.girar(d);
-    },
-    onPointerUp: (e: React.PointerEvent<HTMLDivElement>) => {
-      const r = roda.current;
-      roda.current = null;
-      if (!r) return;
-      palco.current?.soltarGiro(Math.max(-1.6, Math.min(1.6, r.v * 0.16)));
-      setCostas(palco.current?.deCostas() ?? false);
-      if (Math.abs(e.clientX - r.x0) < 5) {
-        const id = palco.current?.qual(local(e.clientX, e.clientY));
-        if (id) guarda.focar(id);
-      }
-    },
-    onPointerCancel: () => {
-      roda.current = null;
-      palco.current?.soltarGiro();
-      setCostas(palco.current?.deCostas() ?? false);
-    },
+  // ---------- tocar na roupa vestida mostra as cores dela
+  const tocar = (e: React.MouseEvent<HTMLDivElement>) => {
+    const id = palco.current?.qual(local(e.clientX, e.clientY));
+    if (id) guarda.focar(id);
   };
 
   // ---------- uma demonstração, só se a pessoa ainda não mexeu em nada
@@ -303,7 +313,7 @@ export default function Provador() {
       const t0 = performance.now();
       const passo = (t: number) => {
         if (!vivo) return;
-        if (mexeu.current) {
+        if (mexeu.current || guarda.atual().passado.length) {
           palco.current?.devolver(casaDe(id));
           return parar();
         }
@@ -311,7 +321,7 @@ export default function Provador() {
         const k = f < 0.5 ? 4 * f ** 3 : 1 - (-2 * f + 2) ** 3 / 2;
         const p = { x: de.x + (ate.x - de.x) * k, y: de.y + (ate.y - de.y) * k - Math.sin(Math.PI * k) * s * 0.12 };
         mao.style.transform = `translate3d(${p.x}px,${p.y}px,0)`;
-        palco.current?.mover(p, sobreCorpo(p));
+        palco.current?.mover(p);
         if (f < 1) quadro = requestAnimationFrame(passo);
         else {
           parar();
@@ -332,22 +342,19 @@ export default function Provador() {
   }, [estado]);
 
   const surpreender = () => {
-    const cabem = LOOKS.flatMap((l, i) => (i !== ultimo.current && (!l.de || l.de === quem) ? [i] : []));
+    const cabem = LOOKS.flatMap((l, i) => (i !== ultimo.current && itensDe(l.look).every((x) => serve(x.id, quem)) ? [i] : []));
     const i = cabem[Math.floor(Math.random() * cabem.length)];
     ultimo.current = i;
     guarda.montar(LOOKS[i].look, LOOKS[i].nome);
   };
   const trocarPessoa = (p: Pessoa) => {
-    setQuem(p);
-    agora.current.quem = p;
-    setCostas(false);
     chamar.current();
-    void palco.current?.pessoa(p);
+    guarda.chamar(p);
   };
   const trocarLuz = () => {
     const n = HORAS[(HORAS.findIndex((h) => h.id === hora) + 1) % HORAS.length].id;
     setHora(n);
-    agora.current.hora = n;
+    luzDeAgora.current = n;
     palco.current?.luz(n);
   };
   const luz = HORAS.find((h) => h.id === hora)!;
@@ -355,7 +362,7 @@ export default function Provador() {
 
   return (
     <section id="provador" className="ap-provador" aria-labelledby="ap-t" onPointerDownCapture={() => (mexeu.current = true)} onKeyDownCapture={() => (mexeu.current = true)}>
-      <div ref={cena} className="ap-cena" data-hora={hora} data-estado={estado} data-levando={levando ? "" : undefined} data-foco={focada ? "" : undefined}>
+      <div ref={cena} className="ap-cena" data-quem={quem} data-hora={hora} data-perto={perto ? (focada && ["pes", "baixo"].includes(peca(focada).lugar) ? "baixo" : "") : undefined} data-estado={estado} data-levando={levando ? "" : undefined} data-foco={focada ? "" : undefined} style={QUADRO_CSS}>
         <div className="ap-vao">
           <div className="ap-fundo" aria-hidden="true">
             {HORAS.map((h) => (
@@ -364,8 +371,7 @@ export default function Provador() {
                 <img src={`${FUNDO}${h.id}.webp`} alt="" width={2400} height={1500} fetchPriority={h.id === "manha" ? "high" : "low"} loading={h.id === "manha" ? "eager" : "lazy"} />
               </picture>
             ))}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="ap-foto" src="/modelos/aprumo/abertura.webp" alt="" width={840} height={920} fetchPriority="high" />
+            <span className="ap-sombra" />
           </div>
 
           <header className="ap-topo">
@@ -381,7 +387,7 @@ export default function Provador() {
           <p className="ap-dica">Ou toque na peça, que ela veste sozinha.</p>
 
           <nav className="ap-saltos" aria-label="Tipos de peça">
-            {ARARA.map((g) => (
+            {arara.map((g) => (
               <button
                 key={g.id}
                 type="button"
@@ -396,7 +402,7 @@ export default function Provador() {
             ))}
           </nav>
           <div className="ap-arara">
-            {ARARA.map((g) => (
+            {arara.map((g) => (
               <div key={g.id} id={`ap-g-${g.id}`} className={`ap-grupo ap-g-${g.id}`} role="group" aria-label={g.nome}>
                 <span className="ap-rotulo" aria-hidden="true">
                   {g.nome}
@@ -413,12 +419,12 @@ export default function Provador() {
                       data-peca={id}
                       data-fora={fora || levando === id ? "" : undefined}
                       aria-pressed={fora}
-                      aria-label={`${nomeCheio({ id, cor })}, ${reais(p.preco)}`}
+                      aria-label={`${nomeCheio({ id, cor })}, ${reais(p.preco)}${fora ? ". Tirar" : ""}`}
                       {...daArara(id)}
                     >
                       <Cabide />
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={mini(id, cor)} alt="" width={320} height={384} draggable={false} />
+                      <img src={mini(id, cor, quem)} alt="" width={320} height={384} draggable={false} />
                       <span className="ap-nome" aria-hidden="true">
                         {fora ? "Tirar" : p.nome}
                       </span>
@@ -430,7 +436,8 @@ export default function Provador() {
           </div>
 
           <i ref={eixo} className="ap-eixo" aria-hidden="true" />
-          <div className="ap-corpo" aria-hidden="true" {...corpo} />
+          {estado === "foto" && <Retrato quem={quem} look={look} />}
+          <div className="ap-corpo" aria-hidden="true" onClick={tocar} />
           <div ref={caixa} className="ap-palco" aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img ref={fantasma} className="ap-fantasma" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" hidden />
@@ -452,17 +459,11 @@ export default function Provador() {
                 </label>
               ))}
             </fieldset>
-            <button
-              type="button"
-              onClick={() => {
-                palco.current?.virar(costas ? "frente" : "costas");
-                setCostas(!costas);
-              }}
-            >
+            <button type="button" aria-pressed={perto} onClick={() => setPerto(!perto)}>
               <i>
-                <Traco de="virar" />
+                <Traco de={perto ? "longe" : "perto"} />
               </i>
-              <span>{costas ? "Frente" : "Costas"}</span>
+              <span>{perto ? "De longe" : "De perto"}</span>
             </button>
             <button type="button" onClick={trocarLuz}>
               <i>
@@ -492,7 +493,6 @@ export default function Provador() {
               </button>
             </div>
           )}
-          {estado === "falhou" && <p className="ap-aviso">O 3D não abriu neste aparelho. Monte o look pela arara: a lista e a mensagem funcionam do mesmo jeito.</p>}
         </div>
       </div>
 

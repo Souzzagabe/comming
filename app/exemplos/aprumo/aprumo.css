@@ -48,6 +48,18 @@
   border-radius: 8px;
 }
 
+/* aproximação da câmera */
+@property --z {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --k {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1.25;
+}
+
 /* ───────── o palco ───────── */
 .ap-provador {
   position: relative;
@@ -66,9 +78,21 @@
   position: absolute;
   inset: 0;
   /* pixels por metro, centro da pessoa e linha do chão: a foto, o 3D e o toque usam as mesmas medidas */
-  --s: min((100cqh - 270px) / 1.93, 58cqw);
-  --cx: 51cqw;
-  --chao: 192px;
+  --s0: min((100cqh - 290px) / 1.82, 74cqw);
+  --cx: 53cqw;
+  --chao0: 182px;
+  --z: 1;
+  --k: 1.25;
+  --s: calc(var(--s0) * var(--z));
+  --chao: calc(var(--chao0) - (var(--z) - 1) * var(--k) * var(--s0));
+  transition: --z 0.7s cubic-bezier(0.3, 0, 0.1, 1), --k 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+}
+.ap-cena[data-perto] .ap-vao {
+  --z: 1.8;
+  --k: 1.85;
+}
+.ap-cena[data-perto="baixo"] .ap-vao {
+  --k: 0.42;
 }
 .ap-cena[data-hora="noite"] {
   color: #fdeed2;
@@ -104,17 +128,48 @@
   width: 100%;
   height: 100%;
 }
-.ap-foto {
+/* sombra dos pés no chão: fica atrás da pessoa, fora do recorte */
+.ap-sombra {
   position: absolute;
   z-index: 2;
-  left: calc(var(--cx) - 0.95 * var(--s));
-  bottom: calc(var(--chao) - 0.2 * var(--s));
-  width: calc(2.1 * var(--s));
-  height: calc(2.3 * var(--s));
-  max-width: none;
+  left: calc(var(--cx) - 0.5 * var(--s));
+  bottom: calc(var(--chao) - 0.11 * var(--s));
+  width: calc(1.3 * var(--s));
+  height: calc(0.24 * var(--s));
+  background:
+    radial-gradient(6.6% 9% at 30.4% 52%, rgb(18 12 34 / 0.78), rgb(18 12 34 / 0.5) 45%, transparent),
+    radial-gradient(6.6% 9% at 47.2% 52%, rgb(18 12 34 / 0.78), rgb(18 12 34 / 0.5) 45%, transparent),
+    radial-gradient(11% 16% at 32% 50%, rgb(18 12 34 / 0.3), rgb(18 12 34 / 0.1) 60%, transparent),
+    radial-gradient(11% 16% at 49% 50%, rgb(18 12 34 / 0.3), rgb(18 12 34 / 0.1) 60%, transparent),
+    radial-gradient(46% 24% at 56% 42%, rgb(18 12 34 / 0.2), rgb(18 12 34 / 0.08) 55%, transparent);
 }
-.ap-cena[data-estado="pronto"] .ap-foto {
-  visibility: hidden;
+.ap-retrato {
+  position: absolute;
+  z-index: 1;
+  left: var(--cx);
+  bottom: calc(var(--chao) - var(--q-pe) * var(--s));
+  height: calc(var(--q-alto) * var(--s));
+  aspect-ratio: var(--q-razao);
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: filter 0.6s;
+}
+.ap-vestida {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: ap-assenta 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes ap-assenta {
+  from {
+    opacity: 0;
+    transform: translateY(-3%) scale(1.03);
+  }
+}
+.ap-cena[data-hora="tarde"] .ap-retrato {
+  filter: sepia(0.22) saturate(1.15);
+}
+.ap-cena[data-hora="noite"] .ap-retrato {
+  filter: brightness(0.76) sepia(0.2);
 }
 .ap-palco {
   position: absolute;
@@ -133,15 +188,11 @@
 .ap-corpo {
   position: absolute;
   z-index: 2;
-  left: calc(var(--cx) - 0.6 * var(--s));
-  bottom: calc(var(--chao) - 0.1 * var(--s));
-  width: calc(1.2 * var(--s));
-  height: calc(2.1 * var(--s));
-  cursor: grab;
-  touch-action: pan-y;
-}
-.ap-corpo:active {
-  cursor: grabbing;
+  left: calc(var(--cx) - 0.4 * var(--s));
+  bottom: calc(var(--chao) - 0.05 * var(--s));
+  width: calc(0.8 * var(--s));
+  height: calc(1.8 * var(--s));
+  cursor: pointer;
 }
 
 .ap-topo {
@@ -358,23 +409,19 @@
   visibility: hidden;
   animation: none;
 }
-.ap-g-baixo .ap-cabide,
-.ap-g-extras .ap-cabide {
+.ap-g-baixo .ap-cabide {
   width: 44px;
 }
-.ap-g-pes .ap-cabide,
-.ap-g-extras .ap-cabide {
+.ap-g-pes .ap-cabide {
   opacity: 0;
 }
 .ap-item[data-fora] .ap-cabide {
   opacity: 1;
 }
-.ap-g-pes .ap-item[data-fora] .ap-cabide,
-.ap-g-extras .ap-item[data-fora] .ap-cabide {
+.ap-g-pes .ap-item[data-fora] .ap-cabide {
   opacity: 0;
 }
-.ap-g-pes .ap-item img,
-.ap-g-extras .ap-item img {
+.ap-g-pes .ap-item img {
   object-position: 50% 60%;
   margin-top: 14px;
   height: 82px;
@@ -529,7 +576,7 @@
 }
 .ap-fantasma {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   top: 0;
   left: 0;
   width: calc(0.62 * var(--s));
@@ -550,18 +597,6 @@
   pointer-events: none;
   filter: drop-shadow(0 6px 8px #0004);
 }
-.ap-aviso {
-  position: absolute;
-  z-index: 4;
-  left: 84px;
-  right: 12px;
-  bottom: 220px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--papel);
-  color: var(--tinta);
-}
-
 /* a etiqueta de papel com o look */
 .ap-etiqueta {
   position: relative;
@@ -625,6 +660,7 @@
 }
 .ap-total b {
   font-size: 1.35rem;
+  white-space: nowrap;
   font-stretch: 116%;
 }
 .ap-zap {
@@ -689,9 +725,9 @@
     min-height: 430px;
   }
   .ap-vao {
-    --s: 39.6cqh;
+    --s0: 42cqh;
     --cx: 48cqw;
-    --chao: 18.5cqh;
+    --chao0: 16.5cqh;
     --lado: clamp(210px, 22.5cqw, 400px);
   }
   .ap-fundo picture {
@@ -739,7 +775,7 @@
     width: 30.5cqw;
     height: auto;
     display: grid;
-    grid-template: repeat(4, 1fr) / repeat(30, 1fr);
+    grid-template: repeat(3, 1fr) / repeat(12, 1fr);
     overflow: visible;
     touch-action: pan-y;
     background: none;
@@ -770,18 +806,26 @@
     display: inline;
   }
   .ap-g-casacos {
-    grid-column: span 18;
+    grid-column: span 8;
   }
   .ap-g-vestidos {
-    grid-column: span 12;
+    grid-column: span 4;
   }
   .ap-g-cima,
-  .ap-g-baixo {
-    grid-column: span 30;
+  [data-quem="ravi"] .ap-g-casacos {
+    grid-column: span 12;
   }
-  .ap-g-pes,
-  .ap-g-extras {
-    grid-column: span 15;
+  .ap-g-baixo {
+    grid-column: span 9;
+  }
+  .ap-g-pes {
+    grid-column: span 3;
+  }
+  [data-quem="ravi"] .ap-g-baixo {
+    grid-column: span 8;
+  }
+  [data-quem="ravi"] .ap-g-pes {
+    grid-column: span 4;
   }
   .ap-grupo::before {
     top: 1.1cqh;
@@ -789,8 +833,7 @@
     min-height: 3px;
     box-shadow: 0 6px 8px #3a0b1b33;
   }
-  .ap-g-pes::before,
-  .ap-g-extras::before {
+  .ap-g-pes::before {
     top: auto;
     bottom: 2.4cqh;
   }
@@ -801,21 +844,20 @@
   }
   .ap-cabide {
     top: 0;
-    width: 7.6cqh;
-    height: 4.2cqh;
+    width: 9.4cqh;
+    height: 5.2cqh;
   }
   .ap-g-baixo .ap-cabide {
-    width: 5.6cqh;
+    width: 7cqh;
   }
   .ap-item img {
     width: 100%;
-    height: 14cqh;
-    margin-top: 2.3cqh;
+    height: 19cqh;
+    margin-top: 2.8cqh;
   }
-  .ap-g-pes .ap-item img,
-  .ap-g-extras .ap-item img {
-    height: 13cqh;
-    margin-top: 1.4cqh;
+  .ap-g-pes .ap-item img {
+    height: 18.4cqh;
+    margin-top: 1cqh;
     object-position: 50% 100%;
   }
   .ap-nome {
@@ -978,7 +1020,7 @@
   margin-top: 9%;
   filter: drop-shadow(0 10px 12px #3a0b1b2e);
 }
-.ap-prateleira > li::before {
+.ap-trilho > .ap-prateleira::before {
   top: calc(clamp(158px, 17vw, 330px) * 0.93);
 }
 .ap-prateleira .ap-pende {

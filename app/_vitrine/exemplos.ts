@@ -41,6 +41,6 @@ export const INTERATIVOS = [
     ramo: "Loja de roupas",
     segmento: "roupas",
     efeito: "O cliente arrasta a roupa da arara e veste a pessoa.",
-    alt: "Pessoa em 3D vestida ao lado de uma arara de roupas",
+    alt: "Pessoa de sobretudo no provador do site, ao lado da arara de roupas",
   },
 ] as const;

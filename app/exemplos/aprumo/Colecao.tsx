@@ -6,23 +6,22 @@ import { guarda, useGuarda } from "./guarda";
 import { Cabide } from "./partes";
 
 const TRILHOS = [
-  { nome: "Parte de cima e casacos", pecas: ["sobretudo", "jaqueta", "quimono", "camisa", "trico", "camiseta", "regata"] },
-  { nome: "Vestidos e parte de baixo", pecas: ["vestido", "chemise", "pantalona", "jeans", "saia", "bermuda"] },
-  { nome: "Calçados e acessórios", pecas: ["tenis", "bota", "sandalia", "chapeu", "oculos", "bolsa"], prateleira: true },
+  { nome: "Casacos e parte de cima", pecas: ["sobretudo", "jaqueta", "camisa", "trico", "camiseta"] },
+  { nome: "Vestido, parte de baixo e calçado", pecas: ["vestido", "jeans", "saia", "bermuda", "tenis"] },
 ];
 
 /** A arara inteira: as peças balançam no cabide conforme a página ou a arara anda. */
 export default function Colecao() {
   const raiz = useRef<HTMLElement>(null);
-  const { look, cores } = useGuarda();
+  const { quem, look, cores } = useGuarda();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const sec = raiz.current!;
-    const trilhos = [...sec.querySelectorAll<HTMLElement>(".ap-trilho:not(.ap-prateleira)")].map((el) => ({
+    const trilhos = [...sec.querySelectorAll<HTMLElement>(".ap-trilho")].map((el) => ({
       el,
       x: el.scrollLeft,
-      pecas: [...el.querySelectorAll<HTMLElement>(".ap-pende")].map((p, i) => ({ p, a: 0, v: 0, m: 0.75 + ((i * 7) % 5) * 0.11 })),
+      pecas: [...el.querySelectorAll<HTMLElement>("li:not(.ap-prateleira) > .ap-pende")].map((p, i) => ({ p, a: 0, v: 0, m: 0.75 + ((i * 7) % 5) * 0.11 })),
     }));
     let y = window.scrollY;
     let quadro = 0;
@@ -69,20 +68,20 @@ export default function Colecao() {
     <section ref={raiz} id="colecao" className="ap-colecao" aria-labelledby="ap-colecao-t">
       <div className="ap-cab">
         <h2 id="ap-colecao-t">Tudo o que está na arara</h2>
-        <p>Dezenove peças que combinam entre si. Troque a cor aqui mesmo e mande para o provador.</p>
+        <p>Dez peças que combinam entre si. Troque a cor aqui mesmo e mande para o provador.</p>
       </div>
       {TRILHOS.map((t) => (
-        <ul key={t.nome} className={`ap-trilho${t.prateleira ? " ap-prateleira" : ""}`} aria-label={t.nome} tabIndex={0}>
+        <ul key={t.nome} className="ap-trilho" aria-label={t.nome} tabIndex={0}>
           {t.pecas.map((id) => {
             const p = peca(id);
             const cor = corDe(p, cores[id]);
             const ja = look[p.lugar]?.id === id;
             return (
-              <li key={id}>
+              <li key={id} className={p.lugar === "pes" ? "ap-prateleira" : undefined}>
                 <div className="ap-pende">
-                  {!t.prateleira && <Cabide />}
+                  {p.lugar !== "pes" && <Cabide />}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={mini(id, cor.id)} alt={`${p.nome} ${cor.nome}`} width={320} height={384} loading="lazy" draggable={false} />
+                  <img src={mini(id, cor.id, quem)} alt={`${p.nome} ${cor.nome}`} width={320} height={384} loading="lazy" draggable={false} />
                 </div>
                 <div className="ap-ficha">
                   <h3>
@@ -92,7 +91,7 @@ export default function Colecao() {
                   <div className="ap-cores" role="group" aria-label={`Cor: ${p.nome}`}>
                     {p.cores.map((c) => (
                       <button key={c.id} type="button" aria-pressed={c.id === cor.id} aria-label={c.nome} title={c.nome} onClick={() => guarda.pintar(id, c.id)}>
-                        <i style={{ background: c.tintas ? `linear-gradient(135deg, ${c.hex} 50%, ${c.tintas[0]} 50%)` : c.hex }} />
+                        <i style={{ background: c.tinta ? `linear-gradient(135deg, ${c.hex} 50%, ${c.tinta} 50%)` : c.hex }} />
                       </button>
                     ))}
                   </div>

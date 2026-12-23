@@ -109,4 +109,4 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 
 Os exemplos interativos (`viela`, `xodo`, `ticao` e `fresta`) são marcas fictícias com desenhos próprios, feitos em código (SVG, canvas e 3D). As imagens `capa.webp`, `vitrine.webp` e `xodo/lata.webp` são capturas dessas páginas. O Tição usa `premium-bar/grelha.webp` e `premium-bar/corte.webp`, já listadas acima; `ticao/grelha-cel.webp` é a mesma foto da grelha recortada para celular.
 
-O `aprumo` também é marca fictícia e não usa foto nenhuma. As duas pessoas são modelos 3D gerados no MakeHuman (MPFB, licença CC0) e não retratam ninguém. As roupas, o cenário e as imagens de `aprumo/` foram modelados e renderizados para o exemplo.
+O `aprumo` também é marca fictícia. As duas pessoas não existem: as fotos da pessoa, das roupas e do provador foram geradas no computador com o modelo FLUX.2 klein 4B (Black Forest Labs, licença Apache 2.0, uso comercial livre) e recortadas em camadas para o exemplo (os arquivos `-solta` são a peça no ar, sem mãos, e `mini/ravi` é a arara com o corte dele). Nenhuma foto de pessoa real foi usada.
