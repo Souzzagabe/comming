@@ -8,7 +8,7 @@ export type Corpo = { altura: number; peso: number; busto: number; cintura: numb
 /** Sobra (+) ou falta (−) de tecido em cada parte, em centímetros de contorno. `comprimento` é a barra. */
 export type Folga = { busto: number; cintura: number; quadril: number; comprimento: number };
 /** Como a peça se prende: de onde ela pende, onde termina, até que altura a manga vai, e se a barra precisa cobrir o short de baixo. */
-export type Molde = { alto: number; barra: number; manga: number; perna: boolean; chao: boolean; cobre: boolean; larga?: boolean; dentro?: boolean };
+export type Molde = { alto: number; barra: number; manga: number; perna: boolean; chao: boolean; cobre: boolean; larga?: boolean; dentro?: boolean; /** a blusa que cai por cima desta peça */ sob?: { barra: number; folga: Folga } };
 
 type Lei = readonly [c: number, peso: number, altura: number];
 /** medida = c · (peso / 70)^a · (altura / 170)^b. Origem de cada linha: pesquisa.md do projeto. */
@@ -139,7 +139,16 @@ export function dobrar(q: Quem, corpo: Corpo, abre = 0, peca?: { molde: Molde; f
   const m = peca?.molde;
   const f = peca?.folga;
   // sobra ou falta de tecido em cada altura do corpo
-  const folgaEm = (y: number) => (f ? curva([[F.axila, f.busto], [F.umbigo, f.cintura], [mistura(F.umbigo, F.virilha, 0.75), f.quadril], [CHAO, f.quadril]], y) : 0);
+  const folgaNa = (t: Folga, y: number) => curva([[F.axila, t.busto], [F.umbigo, t.cintura], [mistura(F.umbigo, F.virilha, 0.75), t.quadril], [CHAO, t.quadril]], y);
+  const sob = m?.sob;
+  const barraDeCima = sob ? sob.barra + sob.folga.comprimento * PX_CM : 0;
+  const folgaEm = (y: number) => {
+    if (!f) return 0;
+    const g = folgaNa(f, y);
+    if (!sob || y > barraDeCima) return g;
+    // por baixo da blusa a calça não sobra mais do que ela: senão o cós aparece do lado de fora
+    return mistura(Math.min(g, folgaNa(sob.folga, y)), g, macio(barraDeCima - 70, barraDeCima, y));
+  };
 
   const esq = medirLado("esquerda");
   const dir = medirLado("direita");
@@ -219,7 +228,7 @@ export function dobrar(q: Quem, corpo: Corpo, abre = 0, peca?: { molde: Molde; f
       if (g > 0) {
         const L = Math.min(46, g * LADO);
         const noOmbro = macio(F.ombro - 20, F.axila + 30, y);
-        dt = Math.min(dt + L * noOmbro, b + db - xt - 2 + 400 * abaixo);
+        dt = Math.min(dt + L * noOmbro, b + db - xt - 2 + (m.alto > F.axila + 60 ? 90 * macio(F.dedos - 10, F.dedos + 330, y) : 400 * abaixo));
         if (m.perna && y > F.virilha) di = Math.max(di - L * 0.45, 1.5 - xi);
         if (y < m.manga) de += L * 0.42 * macio(F.ombro - 30, F.axila, y);
         else if (y > F.dedos) {

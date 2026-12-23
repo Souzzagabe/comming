@@ -426,6 +426,8 @@ export function criarPalco(cx: HTMLElement, op: Opcoes) {
     const molde = moldeDe(g.id, p.id);
     // com o casaco já no corpo, a manga de dentro fica dobrada na dele
     if (molde && deFora && deFora !== p && deFora.fase === "vestida") molde.dentro = p.lugar === "cima" || p.lugar === "inteiro";
+    const blusa = p.lugar === "baixo" && g.panos.get("cima");
+    if (molde && blusa) molde.sob = { barra: moldeDe(g.id, blusa.id)!.barra, folga: blusa.folga };
     const corpo = corpoDe(g.id, g.medidas);
     const dobra = dobrar(g.id, corpo, g.abre, molde && { molde, folga: p.folga });
     moldar(p.casca, uv, p.c, dobra);
