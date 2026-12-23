@@ -393,16 +393,16 @@ export default function SitesParaNegociosPage() {
                 <Link
                   key={e.slug}
                   href={`/exemplos/${e.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-[var(--color-primary)]/60 bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)]"
+                  className="group overflow-hidden rounded-3xl border border-[var(--color-primary)]/60 bg-[var(--color-surface)] transition-colors hover:border-[var(--color-primary)] md:last:odd:col-span-2"
                 >
-                  <div className="relative aspect-[8/5] overflow-hidden">
+                  <div className="relative aspect-[8/5] overflow-hidden md:group-last:group-odd:aspect-video">
                     <Image
                       src={`/modelos/${e.slug}/capa.webp`}
                       alt={e.alt}
                       width={1440}
                       height={900}
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-3 p-5">

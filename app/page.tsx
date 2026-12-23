@@ -15,11 +15,11 @@ import MotionBoot from "./components/motion/MotionBoot";
 import PedrasBoot from "./components/pedras/PedrasBoot";
 
 /*
- * Vitrine da home: os 4 interativos + 2 exemplos. Os dados saem daqui (componente de servidor) para o
+ * Vitrine da home: os interativos e 1 exemplo, 6 cartões no total (o leque foi desenhado para 6). Os dados saem daqui (componente de servidor) para o
  * objeto completo dos exemplos não ir para o JavaScript do navegador. As miniaturas
  * (vitrine.webp, 480x600) saem do hero.webp ou da própria página de cada exemplo.
  */
-const VITRINE_SLUGS = ["barbearia", "estetica"] as const;
+const VITRINE_SLUGS = ["barbearia"] as const;
 const VITRINE: VitrineCard[] = [
   ...INTERATIVOS.map((e) => ({
     href: `/exemplos/${e.slug}`,

@@ -25,7 +25,8 @@ export type VitrineCard = {
     | "hamburgueria"
     | "produto"
     | "churrascaria"
-    | "persianas";
+    | "persianas"
+    | "roupas";
   thumb: string;
   premium?: boolean;
 };

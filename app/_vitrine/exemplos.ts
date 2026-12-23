@@ -35,4 +35,12 @@ export const INTERATIVOS = [
     efeito: "A persiana abre e a luz entra na sala.",
     alt: "Sala com persiana aberta e luz do fim da tarde",
   },
+  {
+    slug: "aprumo",
+    nome: "Aprumo",
+    ramo: "Loja de roupas",
+    segmento: "roupas",
+    efeito: "O cliente arrasta a roupa da arara e veste a pessoa.",
+    alt: "Pessoa em 3D vestida ao lado de uma arara de roupas",
+  },
 ] as const;
