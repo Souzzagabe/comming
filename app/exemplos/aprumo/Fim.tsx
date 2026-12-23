@@ -7,7 +7,7 @@ import { mensagem, waLook } from "./partes";
 
 /** Fecha a página com a mensagem que o provador escreveu. */
 export default function Fim() {
-  const { look } = useGuarda();
+  const look = useGuarda("look");
   const tem = itensDe(look).length > 0;
   return (
     <section className="ap-fim" aria-labelledby="ap-fim-t">

@@ -31,7 +31,8 @@ export const PECAS = loja.pecas as Peca[];
 export const peca = (id: string) => PECAS.find((p) => p.id === id)!;
 export const corDe = (p: Peca, id?: string) => p.cores.find((c) => c.id === id) ?? p.cores[0];
 
-export type Item = { id: string; cor: string };
+/** `tam` fica vazio no calçado e enquanto ninguém escolheu. */
+export type Item = { id: string; cor: string; tam?: string };
 export type Look = Partial<Record<Lugar, Item>>;
 
 export const serve = (id: string, quem: Pessoa) => quem === "dora" || !peca(id).soDora;

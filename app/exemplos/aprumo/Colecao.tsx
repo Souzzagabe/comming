@@ -14,7 +14,9 @@ const TRILHOS = [
 /** A arara inteira: as peças balançam no cabide conforme a página ou a arara anda. */
 export default function Colecao() {
   const raiz = useRef<HTMLElement>(null);
-  const { quem, look, cores } = useGuarda();
+  const quem = useGuarda("quem");
+  const look = useGuarda("look");
+  const cores = useGuarda("cores");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

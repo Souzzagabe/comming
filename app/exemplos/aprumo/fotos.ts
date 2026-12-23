@@ -15,3 +15,5 @@ export const vaoDe = (q: Pessoa, id: string) => `${RAIZ}/${q}/${id}-vao.webp`;
 /** Onde cada peça fica no quadro: x, y, largura e altura. Quem escreve medidas.json é o programa que recorta as fotos. */
 const CAIXAS = medidas.caixas as unknown as Record<Pessoa, Record<string, Caixa>>;
 export const caixaDe = (q: Pessoa, id: string): Caixa => CAIXAS[q][id] ?? [0, 0, QUADRO.w, QUADRO.h];
+/** Altura da barra no quadro. Peça de manga comprida acaba antes do punho: a barra dela vem anotada à parte. */
+export const barraDe = (q: Pessoa, id: string) => (medidas.barras as Record<Pessoa, Record<string, number>>)[q][id] ?? caixaDe(q, id)[1] + caixaDe(q, id)[3] - 8;

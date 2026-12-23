@@ -22,5 +22,9 @@
       "jaqueta": [92, 246, 542, 691],
       "bermuda": [142, 545, 435, 477]
     }
+  },
+  "barras": {
+    "dora": { "camisa": 855, "trico": 815, "jaqueta": 800 },
+    "ravi": { "camisa": 807, "jaqueta": 745 }
   }
 }

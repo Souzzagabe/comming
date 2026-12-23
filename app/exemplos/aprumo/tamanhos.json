@@ -1,0 +1,36 @@
+{
+  "sobre": "Tabela de EXEMPLO da Aprumo. Cada número é a medida do CORPO, em centímetros, que aquele tamanho veste bem. Para outra loja, troque pelos números da tabela dela. A cintura é na altura do umbigo.",
+  "grades": {
+    "blusa-dela": {
+      "partes": ["busto", "cintura", "quadril"],
+      "tamanhos": { "PP": [82, 71, 90], "P": [86, 76, 94], "M": [91, 81, 99], "G": [96, 87, 104], "GG": [102, 94, 110], "G1": [109, 102, 117], "G2": [116, 110, 124], "G3": [124, 119, 132], "G4": [132, 128, 140], "G5": [141, 138, 149], "G6": [150, 148, 158] }
+    },
+    "saia-dela": {
+      "partes": ["cintura", "quadril"],
+      "tamanhos": { "PP": [71, 90], "P": [76, 94], "M": [81, 99], "G": [87, 104], "GG": [94, 110], "G1": [102, 117], "G2": [110, 124], "G3": [119, 132], "G4": [128, 140], "G5": [138, 149], "G6": [148, 158] }
+    },
+    "calca-dela": {
+      "partes": ["cintura", "quadril"],
+      "tamanhos": { "34": [69, 87], "36": [73, 91], "38": [77, 95], "40": [81, 99], "42": [85, 103], "44": [90, 107], "46": [95, 111], "48": [100, 115], "50": [105, 120], "52": [110, 125], "54": [115, 130], "56": [120, 135], "58": [126, 140], "60": [132, 145], "62": [139, 150], "64": [146, 155], "66": [153, 161] }
+    },
+    "blusa-dele": {
+      "partes": ["busto", "cintura", "quadril"],
+      "tamanhos": { "PP": [89, 74, 89], "P": [95, 81, 94], "M": [101, 88, 99], "G": [107, 95, 104], "GG": [114, 103, 110], "G1": [121, 111, 116], "G2": [129, 120, 122], "G3": [137, 129, 129], "G4": [145, 138, 136], "G5": [154, 148, 144], "G6": [163, 158, 152] }
+    },
+    "calca-dele": {
+      "partes": ["cintura", "quadril"],
+      "tamanhos": { "36": [73, 87], "38": [78, 91], "40": [83, 95], "42": [88, 99], "44": [93, 103], "46": [98, 107], "48": [103, 111], "50": [108, 115], "52": [113, 119], "54": [118, 123], "56": [123, 127], "58": [129, 131], "60": [135, 135], "62": [141, 139], "64": [148, 144], "66": [155, 149] }
+    }
+  },
+  "pecas": {
+    "camiseta": { "dora": "blusa-dela", "ravi": "blusa-dele", "manga": "curta" },
+    "camisa": { "dora": "blusa-dela", "ravi": "blusa-dele", "manga": "longa" },
+    "trico": { "dora": "blusa-dela", "manga": "longa" },
+    "sobretudo": { "dora": "blusa-dela", "ravi": "blusa-dele", "manga": "longa" },
+    "jaqueta": { "dora": "blusa-dela", "ravi": "blusa-dele", "manga": "longa" },
+    "vestido": { "dora": "blusa-dela", "manga": "curta" },
+    "saia": { "dora": "saia-dela" },
+    "jeans": { "dora": "calca-dela", "ravi": "calca-dele", "corte": "calça" },
+    "bermuda": { "dora": "calca-dela", "ravi": "calca-dele", "corte": "bermuda" }
+  }
+}

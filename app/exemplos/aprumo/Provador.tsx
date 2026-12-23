@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { araraDe, corDe, itensDe, LOJA, LOOKS, mini, nomeCheio, peca, reais, serve, total, type Look, type Pessoa } from "./dados";
+import { araraDe, corDe, itensDe, LOJA, LOOKS, mini, nomeCheio, peca, reais, serve, total, type Item, type Look, type Pessoa } from "./dados";
 import { caixaDe, foto, QUADRO, vaoDe } from "./fotos";
 import { guarda, useGuarda } from "./guarda";
+import { Medidas, Situacao, Tamanhos } from "./Medidas";
 import type { Hora, Palco } from "./palco";
 import { Cabide, Marca, Traco, waLook } from "./partes";
+import { caimento, type Medidas as Corpo } from "./tamanho";
 
 const HORAS: { id: Hora; nome: string }[] = [
   { id: "manha", nome: "Manhã" },
@@ -79,11 +81,16 @@ export default function Provador() {
   const mexeu = useRef(false);
   const ultimo = useRef(-1);
   const luzDeAgora = useRef<Hora>("manha");
-  const { quem, look, cores, passado, foco, fala, titulo } = useGuarda();
+  const quem = useGuarda("quem");
+  const look = useGuarda("look");
+  const cores = useGuarda("cores");
+  const passado = useGuarda("passado");
+  const foco = useGuarda("foco");
   const [estado, setEstado] = useState<"foto" | "pronto">("foto");
   const [levando, setLevando] = useState<string | null>(null);
   const [hora, setHora] = useState<Hora>("manha");
   const [perto, setPerto] = useState(false);
+  const [painel, setPainel] = useState(false);
   const itens = itensDe(look);
   const arara = araraDe(quem);
 
@@ -107,26 +114,27 @@ export default function Provador() {
   }, []);
   const rodape = useCallback(() => {
     if (window.innerWidth >= 900 || window.innerWidth > window.innerHeight) return 0;
-    return cena.current?.querySelector<HTMLElement>(".ap-arara")?.offsetHeight ?? 0;
+    const aberto = cena.current?.querySelector<HTMLElement>(".ap-painel:not([hidden])");
+    return (aberto ?? cena.current?.querySelector<HTMLElement>(".ap-arara"))?.offsetHeight ?? 0;
   }, []);
   const sobreCorpo = (p: { x: number; y: number }) => {
     const { cx, by, s } = medir();
-    return Math.abs(p.x - cx) < s * 0.52 && p.y > by - s * 2.05 && p.y < by + s * 0.12;
+    return Math.abs(p.x - cx) < s * 0.52 && p.y > by - s * Math.max(2.05, guarda.atual().medidas[guarda.atual().quem].altura / 100 + 0.2) && p.y < by + s * 0.12;
   };
 
   /** O palco copia o que está guardado: quem prova e o que veste. */
   const acertar = useCallback(() => {
     const p = palco.current;
     if (!p) return;
-    const { quem: q, look: l } = guarda.atual();
+    const { quem: q, look: l, medidas: m } = guarda.atual();
     if (p.quem() === q) return void p.arrumar(l, casaDe);
-    void p.pessoa(q, l, casaDe).then(() => p.adiantar(araraDe(q).flatMap((g) => g.pecas.map((id) => ({ id, cor: guarda.corDaVez(id) })))));
+    void p.pessoa(q, l, m[q], casaDe).then(() => p.adiantar(araraDe(q).flatMap((g) => g.pecas.map((id) => ({ id, cor: guarda.corDaVez(id) })))));
   }, [casaDe]);
 
   // ---------- o palco entra por cima das fotos, depois que a página já está pronta
   useEffect(() => {
-    // com movimento reduzido as fotos empilhadas bastam: nada balança
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // com movimento reduzido o palco só redesenha quando a pessoa muda algo: nada balança
+    const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cx = caixa.current!;
     let vivo = true;
     let visivel = true;
@@ -137,15 +145,28 @@ export default function Provador() {
     });
     olho.observe(cena.current!);
 
+    let quedas = 0;
+    let inteiro = true;
+    const perdeu = () => {
+      // as fotos empilhadas voltam na hora e o palco tenta de novo, no máximo três vezes
+      inteiro = false;
+      palco.current?.destruir();
+      palco.current = null;
+      setEstado("foto");
+      clearTimeout(demora);
+      if (vivo && ++quedas < 4) demora = window.setTimeout(carregar, 900 * quedas);
+    };
     const carregar = async () => {
+      inteiro = true;
       try {
         const { criarPalco } = await import("./palco");
         if (!vivo) return;
-        const novo = criarPalco(cx, { leve: window.innerWidth < 900, pessoa: guarda.atual().quem, look: guarda.atual().look, medir, rodape });
+        const novo = criarPalco(cx, { leve: window.innerWidth < 900, parado, pessoa: guarda.atual().quem, look: guarda.atual().look, medidas: guarda.atual().medidas[guarda.atual().quem], medir, rodape, perdeu });
         if (!novo) return;
         await novo.abrir();
-        if (!vivo) return novo.destruir();
+        if (!vivo || !inteiro) return novo.destruir();
         palco.current = novo;
+        novo.medidas(guarda.atual().medidas[novo.quem()]);
         novo.luz(luzDeAgora.current);
         novo.ativo(visivel);
         setEstado("pronto");
@@ -196,6 +217,22 @@ export default function Provador() {
   useEffect(() => {
     acertar();
   }, [look, quem, acertar]);
+  // a régua anda a cada quadro: as medidas vão direto para o palco, sem refazer a página
+  useEffect(() => {
+    let antes: Corpo | null = null;
+    const seguir = () => {
+      const { quem: q, medidas } = guarda.atual();
+      const m = medidas[q];
+      if (m === antes) return;
+      antes = m;
+      // até 1,82 m a tela já deixa espaço: só acima disso a pessoa encolhe para caber
+      cena.current!.style.setProperty("--alto", String(Math.max(1.82, m.altura / 100)));
+      cena.current!.querySelector<HTMLElement>(".ap-corpo")!.style.setProperty("--alto", String(m.altura / 100));
+      if (palco.current?.quem() === q) palco.current.medidas(m);
+    };
+    seguir();
+    return guarda.ouvir(seguir);
+  }, []);
 
   // ---------- pegar, levar e soltar
   const fantasmaEm = (p: { x: number; y: number }) => {
@@ -213,7 +250,7 @@ export default function Provador() {
     navigator.vibrate?.(8);
     chamar.current();
     void palco.current
-      ?.pegar(id, guarda.corDaVez(id), p)
+      ?.pegar({ id, cor: guarda.corDaVez(id), tam: guarda.sugerido(id) }, p)
       .then((prender) => {
         if (arrasto.current !== a || a.solto || !prender()) return;
         a.noPalco = true;
@@ -304,7 +341,7 @@ export default function Provador() {
       const c = cena.current!.getBoundingClientRect();
       const de = casaDe(id);
       if (mexeu.current || guarda.atual().passado.length || !de || c.top < -160 || !palco.current) return;
-      const prender = await palco.current.pegar(id, guarda.corDaVez(id), de).catch(() => null);
+      const prender = await palco.current.pegar({ id, cor: guarda.corDaVez(id), tam: guarda.sugerido(id) }, de).catch(() => null);
       if (!vivo || mexeu.current || !prender?.()) return;
       setLevando(id);
       mao.hidden = false;
@@ -359,10 +396,33 @@ export default function Provador() {
   };
   const luz = HORAS.find((h) => h.id === hora)!;
   const focada = foco && itens.some((i) => i.id === foco) ? foco : null;
+  const naBarra = itens.find((i) => i.id === focada);
+  // sem animação, o desenho espera a tela mudar de lugar para ser refeito
+  useEffect(() => {
+    palco.current?.redesenhar();
+  }, [perto, painel, focada]);
+  // o botão some quando o painel abre: o foco vai para o painel e, na volta, para o botão
+  useEffect(() => {
+    if (!painel) return;
+    const c = cena.current!;
+    c.querySelector<HTMLElement>(".ap-painel")!.focus({ preventScroll: true });
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && setPainel(false);
+    window.addEventListener("keydown", tecla);
+    return () => {
+      window.removeEventListener("keydown", tecla);
+      if (document.activeElement === document.body || document.activeElement?.closest(".ap-painel")) c.querySelector<HTMLElement>(".ap-medir")!.focus({ preventScroll: true });
+    };
+  }, [painel]);
+  const abrirPainel = () => {
+    chamar.current();
+    guarda.focar(null);
+    setPerto(false);
+    setPainel(!painel);
+  };
 
   return (
     <section id="provador" className="ap-provador" aria-labelledby="ap-t" onPointerDownCapture={() => (mexeu.current = true)} onKeyDownCapture={() => (mexeu.current = true)}>
-      <div ref={cena} className="ap-cena" data-quem={quem} data-hora={hora} data-perto={perto ? (focada && ["pes", "baixo"].includes(peca(focada).lugar) ? "baixo" : "") : undefined} data-estado={estado} data-levando={levando ? "" : undefined} data-foco={focada ? "" : undefined} style={QUADRO_CSS}>
+      <div ref={cena} className="ap-cena" data-quem={quem} data-hora={hora} data-perto={perto ? (focada && ["pes", "baixo"].includes(peca(focada).lugar) ? "baixo" : "") : undefined} data-estado={estado} data-levando={levando ? "" : undefined} data-foco={focada ? "" : undefined} data-tamanhos={naBarra?.tam && !painel ? "" : undefined} data-painel={painel ? "" : undefined} style={QUADRO_CSS}>
         <div className="ap-vao">
           <div className="ap-fundo" aria-hidden="true">
             {HORAS.map((h) => (
@@ -484,31 +544,104 @@ export default function Provador() {
             </button>
           </div>
 
-          {focada && (
+          {naBarra && (
             <div className="ap-barra">
-              <b>{peca(focada).nome}</b>
-              <Cores id={focada} cor={corDe(peca(focada), look[peca(focada).lugar]?.cor).id} />
-              <button type="button" className="ap-x" onClick={() => guarda.tirar(focada)} aria-label={`Tirar ${peca(focada).nome}`}>
+              <b>{peca(naBarra.id).nome}</b>
+              <Cores id={naBarra.id} cor={corDe(peca(naBarra.id), naBarra.cor).id} />
+              <button type="button" className="ap-x" onClick={() => guarda.tirar(naBarra.id)} aria-label={`Tirar ${peca(naBarra.id).nome}`}>
                 <Traco de="tirar" />
               </button>
             </div>
           )}
+          {naBarra?.tam && !painel && (
+            <div className="ap-embaixo">
+              <Tamanhos quem={quem} item={naBarra} />
+              <button type="button" className="ap-x" onClick={() => guarda.focar(null)} aria-label="Fechar tamanhos">
+                <Traco de="tirar" />
+              </button>
+            </div>
+          )}
+          <button type="button" className="ap-medir" aria-expanded={painel} aria-controls="ap-painel" onClick={abrirPainel}>
+            <i>
+              <Traco de="medidas" />
+            </i>
+            <span>Medidas</span>
+          </button>
+          <div id="ap-painel" className="ap-painel" role="region" aria-label="Medidas" tabIndex={-1} hidden={!painel}>
+            {painel && (
+              <Medidas quem={quem}>
+                <Recado />
+              </Medidas>
+            )}
+            <button type="button" className="ap-x" onClick={() => setPainel(false)} aria-label="Fechar medidas">
+              <Traco de="tirar" />
+            </button>
+          </div>
         </div>
       </div>
 
-      <Etiqueta look={look} titulo={titulo} foco={focada} podeVoltar={passado.length > 0} />
-      <p className="vt-sr" aria-live="polite">
-        {fala}
-      </p>
+      <Etiqueta quem={quem} look={look} foco={focada} podeVoltar={passado.length > 0} />
+      <Fala />
     </section>
   );
 }
 
-function Etiqueta({ look, titulo, foco, podeVoltar }: { look: Look; titulo: string; foco: string | null; podeVoltar: boolean }) {
+/** O que acabou de mudar, para quem ouve a página. */
+function Fala() {
+  const fala = useGuarda("fala");
+  return (
+    <p className="vt-sr" aria-live="polite">
+      {fala}
+    </p>
+  );
+}
+
+/** As peças vestidas que não estão no tamanho certo para as medidas de agora. */
+const useAjustes = () => {
+  const quem = useGuarda("quem");
+  const look = useGuarda("look");
+  const corpo = useGuarda("medidas")[quem];
+  return itensDe(look).flatMap((i) => {
+    const c = caimento(quem, corpo, i);
+    return c && c.estado !== "certo" ? [{ id: i.id, c }] : [];
+  });
+};
+function AjustarTudo() {
+  if (!useAjustes().some((a) => a.c.sugerido !== a.c.tam)) return null;
+  return (
+    <button type="button" className="ap-usar" onClick={guarda.ajustarTudo}>
+      Ajustar tamanhos
+    </button>
+  );
+}
+
+/** O que não está servindo, em uma linha, e o toque que resolve. */
+function Recado() {
+  const ajustes = useAjustes();
+  const tem = itensDe(useGuarda("look")).some((i) => i.tam);
+  return (
+    <div className="ap-recado">
+      <p>{ajustes.length ? ajustes.map((a) => `${peca(a.id).nome} ${a.c.tam}: ${a.c.curto.toLowerCase()}`).join(". ") + "." : tem ? "Os tamanhos escolhidos servem." : "Vista uma peça para ver o caimento."}</p>
+      <AjustarTudo />
+    </div>
+  );
+}
+
+function Ficou({ quem, item }: { quem: Pessoa; item: Item }) {
+  const c = caimento(quem, useGuarda("medidas")[quem], item);
+  return c && <Situacao c={c} />;
+}
+
+function Etiqueta({ quem, look, foco, podeVoltar }: { quem: Pessoa; look: Look; foco: string | null; podeVoltar: boolean }) {
+  const titulo = useGuarda("titulo");
   const itens = itensDe(look);
   return (
     <div id="ap-look" className="ap-etiqueta" role="region" aria-labelledby="ap-look-t">
-      <h2 id="ap-look-t">{titulo}</h2>
+      <Medidas quem={quem} />
+      <div className="ap-l-cab">
+        <h2 id="ap-look-t">{titulo}</h2>
+        <AjustarTudo />
+      </div>
       {itens.length ? (
         <ul>
           {itens.map((i) => {
@@ -517,7 +650,8 @@ function Etiqueta({ look, titulo, foco, podeVoltar }: { look: Look; titulo: stri
               <li key={i.id} data-foco={foco === i.id ? "" : undefined}>
                 <button type="button" className="ap-linha" aria-expanded={foco === i.id} onClick={() => guarda.focar(foco === i.id ? null : i.id)}>
                   <span>
-                    {p.nome} <small>{corDe(p, i.cor).nome}</small>
+                    {p.nome} {i.tam && <em>{i.tam}</em>} <small>{corDe(p, i.cor).nome}</small>
+                    {foco !== i.id && <Ficou quem={quem} item={i} />}
                   </span>
                   <span>{reais(p.preco)}</span>
                 </button>
@@ -525,6 +659,7 @@ function Etiqueta({ look, titulo, foco, podeVoltar }: { look: Look; titulo: stri
                   <Traco de="tirar" />
                 </button>
                 {foco === i.id && <Cores id={i.id} cor={i.cor} />}
+                {foco === i.id && <Tamanhos quem={quem} item={i} />}
               </li>
             );
           })}
@@ -532,15 +667,17 @@ function Etiqueta({ look, titulo, foco, podeVoltar }: { look: Look; titulo: stri
       ) : (
         <p className="ap-vazio">Nenhuma peça ainda. Puxe uma da arara.</p>
       )}
-      <p className="ap-total">
-        <span>
-          Total <small>preços de exemplo</small>
-        </span>
-        <b>{reais(total(look))}</b>
-      </p>
-      <a className="ap-zap" href={waLook(look)} target="_blank" rel="noopener noreferrer" aria-disabled={!itens.length} onClick={(e) => !itens.length && e.preventDefault()}>
-        Pedir no WhatsApp<span className="vt-sr"> (abre em nova aba)</span>
-      </a>
+      <div className="ap-conta">
+        <p className="ap-total">
+          <span>
+            Total <small>preços de exemplo</small>
+          </span>
+          <b>{reais(total(look))}</b>
+        </p>
+        <a className="ap-zap" href={waLook(look)} target="_blank" rel="noopener noreferrer" aria-disabled={!itens.length} onClick={(e) => !itens.length && e.preventDefault()}>
+          Pedir no WhatsApp<span className="vt-sr"> (abre em nova aba)</span>
+        </a>
+      </div>
       <div className="ap-pe">
         <button type="button" onClick={guarda.desfazer} disabled={!podeVoltar}>
           Desfazer

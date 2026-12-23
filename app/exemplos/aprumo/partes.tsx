@@ -4,7 +4,7 @@ import { itensDe, LOJA, nomeCheio, peca, reais, total, type Look } from "./dados
 /** Texto que sai pronto do provador. Vai para quem fez o site, porque a loja é fictícia. */
 export const mensagem = (look: Look) => {
   const itens = itensDe(look);
-  const lista = itens.map((i) => `• ${nomeCheio(i)}, ${reais(peca(i.id).preco)}`).join("\n");
+  const lista = itens.map((i) => `• ${nomeCheio(i)}${i.tam ? `, tamanho ${i.tam}` : ""}, ${reais(peca(i.id).preco)}`).join("\n");
   return `Oi! Montei este look no provador da ${LOJA.nome} (site de exemplo):\n${lista}\nTotal de exemplo: ${reais(total(look))}\n\nQuero um site assim para a minha loja.`;
 };
 export const waLook = (look: Look) => `https://wa.me/${WHATSAPP_GABRIEL}?text=${encodeURIComponent(mensagem(look))}`;
@@ -18,6 +18,10 @@ const TRACOS = {
   surpresa: "M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9ZM19 16v4M17 18h4M5 3.5v3M3.5 5h3",
   desfazer: "M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-4",
   tirar: "M6 6l12 12M18 6 6 18",
+  medidas: "M3 15.5 15.5 3 21 8.5 8.5 21ZM7 11.5l2 2M10 8.5l3 3M13 5.5l2 2",
+  apertado: "M12 4v16M2 12h6.5M6 9l3 3-3 3M22 12h-6.5M18 9l-3 3 3 3",
+  certo: "M5 12.5l4.5 4.5L19 7.5",
+  largo: "M12 4v16M9 12H2.5M5.5 9l-3 3 3 3M15 12h6.5M18.5 9l3 3-3 3",
 } as const;
 
 export function Traco({ de }: { de: keyof typeof TRACOS }) {

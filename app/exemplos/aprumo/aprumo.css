@@ -60,6 +60,18 @@
   initial-value: 1.25;
 }
 
+/* a pessoa muda de tamanho na tela quando um painel abre embaixo dela */
+@property --s0 {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 200px;
+}
+@property --chao0 {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 182px;
+}
+
 /* ───────── o palco ───────── */
 .ap-provador {
   position: relative;
@@ -78,14 +90,21 @@
   position: absolute;
   inset: 0;
   /* pixels por metro, centro da pessoa e linha do chão: a foto, o 3D e o toque usam as mesmas medidas */
-  --s0: min((100cqh - 290px) / 1.82, 74cqw);
+  --s0: min((100cqh - var(--chao1, 182px) - 108px) / max(1.82, var(--alto, 1.7)), 74cqw);
   --cx: 53cqw;
-  --chao0: 182px;
+  --chao0: var(--chao1, 182px);
   --z: 1;
   --k: 1.25;
   --s: calc(var(--s0) * var(--z));
   --chao: calc(var(--chao0) - (var(--z) - 1) * var(--k) * var(--s0));
-  transition: --z 0.7s cubic-bezier(0.3, 0, 0.1, 1), --k 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+  transition: --z 0.7s cubic-bezier(0.3, 0, 0.1, 1), --k 0.7s cubic-bezier(0.3, 0, 0.1, 1), --s0 0.35s ease-out, --chao0 0.35s ease-out;
+}
+.ap-cena[data-tamanhos] .ap-vao {
+  --chao1: 232px;
+}
+.ap-cena[data-painel] .ap-vao {
+  --chao1: calc(var(--painel) + 18px);
+  --painel: 271px;
 }
 .ap-cena[data-perto] .ap-vao {
   --z: 1.8;
@@ -109,11 +128,13 @@
   isolation: isolate;
 }
 .ap-fundo picture {
+  /* com a pessoa pequena na tela, a sala para de encolher antes de deixar a borda à mostra */
+  --sala: max(var(--s), 42cqw);
   position: absolute;
-  left: calc(var(--cx) - 1.3 * var(--s));
-  bottom: calc(var(--chao) - 1 * var(--s));
-  width: calc(2.6 * var(--s));
-  height: calc(4 * var(--s));
+  left: calc(var(--cx) - 1.3 * var(--sala));
+  bottom: calc(var(--chao) - 1 * var(--sala));
+  width: calc(2.6 * var(--sala));
+  height: calc(4 * var(--sala));
   opacity: 0;
   /* a luz antiga fica inteira até a nova cobrir; senão o fundo provisório aparece no meio da troca */
   transition: opacity 0s 0.7s;
@@ -191,7 +212,7 @@
   left: calc(var(--cx) - 0.4 * var(--s));
   bottom: calc(var(--chao) - 0.05 * var(--s));
   width: calc(0.8 * var(--s));
-  height: calc(1.8 * var(--s));
+  height: calc((var(--alto, 1.7) + 0.1) * var(--s));
   cursor: pointer;
 }
 
@@ -599,6 +620,334 @@
   pointer-events: none;
   filter: drop-shadow(0 6px 8px #0004);
 }
+/* ───────── medidas e tamanhos ───────── */
+.ap .ap-medir {
+  position: absolute;
+  z-index: 4;
+  right: 6px;
+  top: 106px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 66px;
+  min-height: 56px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.ap-medir i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--uva);
+  color: #ffe9a6;
+}
+.ap-medir span {
+  padding: 1px 4px 2px;
+  border-radius: 9px;
+  background: var(--papel);
+  color: var(--uva);
+}
+.ap-cena[data-painel] :is(.ap-saltos, .ap-arara, .ap-medir),
+.ap-cena[data-tamanhos] .ap-saltos {
+  visibility: hidden;
+}
+/* celular baixo: o que ficaria atrás do painel sai até ele fechar */
+@media (max-height: 700px) {
+  .ap-cena[data-painel] .ap-mandos > button {
+    visibility: hidden;
+  }
+}
+@media (max-height: 800px) {
+  .ap-cena[data-painel] .ap-mandos > .ap-sorte,
+  .ap-cena[data-tamanhos] .ap-mandos > .ap-sorte {
+    visibility: hidden;
+  }
+}
+.ap-painel,
+.ap-embaixo {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  background: var(--papel);
+  color: var(--uva);
+  animation: ap-sobe 0.3s ease-out;
+}
+.ap-painel {
+  bottom: 0;
+  height: var(--painel);
+  padding: 4px 14px 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.ap-painel[hidden] {
+  display: none;
+}
+.ap .ap-painel > .ap-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.ap-embaixo {
+  bottom: 118px;
+  padding: 4px 10px 2px;
+  border-bottom: 1px solid #4d102422;
+}
+.ap .ap-embaixo > .ap-x {
+  position: absolute;
+  top: 0;
+  right: 2px;
+}
+.ap-embaixo .ap-tamanhos > p {
+  padding-right: 42px;
+}
+.ap-etiqueta .ap-medidas {
+  display: none;
+}
+.ap-m-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ap-painel .ap-m-cab {
+  padding-right: 40px;
+}
+.ap-medidas h2 {
+  font-size: 1.12rem;
+  white-space: nowrap;
+}
+.ap .ap-m-cab button {
+  min-height: 44px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ap .ap-m-cab button:disabled {
+  visibility: hidden;
+}
+.ap-regua {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr 5.1rem;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+}
+.ap-regua label,
+.ap-mais label {
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+/* o controle é uma fita métrica: riscos de um em um, a cabeça corre por cima */
+.ap-regua input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.ap-regua ::-webkit-slider-runnable-track {
+  height: 20px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, #4d102430 calc(var(--v) * 100%), transparent 0),
+    repeating-linear-gradient(90deg, #4d1024aa 0 1px, transparent 1px 10%) 0 0 / 100% 11px no-repeat,
+    repeating-linear-gradient(90deg, #4d102477 0 1px, transparent 1px 2%) 0 0 / 100% 6px no-repeat,
+    var(--manteiga);
+}
+.ap-regua ::-moz-range-track {
+  height: 20px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, #4d102430 calc(var(--v) * 100%), transparent 0),
+    repeating-linear-gradient(90deg, #4d1024aa 0 1px, transparent 1px 10%) 0 0 / 100% 11px no-repeat,
+    repeating-linear-gradient(90deg, #4d102477 0 1px, transparent 1px 2%) 0 0 / 100% 6px no-repeat,
+    var(--manteiga);
+}
+.ap-regua ::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 34px;
+  margin-top: -7px;
+  border: 3px solid var(--papel);
+  border-radius: 9px;
+  background: var(--uva);
+  box-shadow: 0 1px 4px #0006;
+}
+.ap-regua ::-moz-range-thumb {
+  width: 20px;
+  height: 28px;
+  border: 3px solid var(--papel);
+  border-radius: 9px;
+  background: var(--uva);
+  box-shadow: 0 1px 4px #0006;
+}
+.ap-numero {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1.5px solid #4d102466;
+  border-radius: 8px;
+  background: #fff;
+}
+.ap-numero:focus-within {
+  outline: 3px solid var(--uva);
+  outline-offset: 1px;
+}
+.ap-numero input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 2px 0 8px;
+  border: 0;
+  outline: 0 !important;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: right;
+}
+.ap-numero input::placeholder {
+  color: #6d4a56;
+  font-weight: 450;
+  opacity: 1;
+}
+.ap-numero i {
+  padding-right: 8px;
+  font-style: normal;
+  font-size: 0.82rem;
+}
+.ap-mais summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ap-mais div div {
+  display: grid;
+  gap: 2px;
+}
+.ap-mais > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ap-mais p,
+.ap-sigilo {
+  padding: 6px 0 !important;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.ap-recado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+.ap .ap-usar {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--uva);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.ap .ap-usar:hover {
+  background: var(--uva2);
+}
+.ap-l-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+}
+.ap .ap-l-cab .ap-usar {
+  padding: 0 11px;
+}
+.ap-tamanhos {
+  min-width: 0;
+}
+.ap-tamanhos > p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+.ap-tamanhos > div {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 0 -4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ap-tamanhos > div::-webkit-scrollbar {
+  display: none;
+}
+.ap .ap-tamanhos > div button {
+  position: relative;
+  flex: none;
+  min-width: 46px;
+  height: 46px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ap .ap-tamanhos [aria-pressed="true"] {
+  background: var(--uva);
+  background-clip: padding-box;
+  color: #fff;
+}
+/* o sugerido leva um risco embaixo, como marca de giz */
+.ap .ap-tamanhos [data-sugerido]::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.ap-situacao {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.ap-situacao svg {
+  width: 17px;
+  height: 17px;
+}
+.ap-situacao[data-estado="apertado"],
+.ap-situacao[data-estado="largo"] {
+  color: #a01530;
+}
+
 /* a etiqueta de papel com o look */
 .ap-etiqueta {
   position: relative;
@@ -624,12 +973,27 @@
   grid-column: 1 / -1;
   margin: -4px 0 4px -8px;
 }
+.ap-etiqueta li .ap-tamanhos {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+}
+.ap-linha em {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--uva);
+  color: #fff;
+  font-style: normal;
+  font-size: 0.86rem;
+}
 .ap .ap-linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   min-height: 46px;
+  padding: 7px 0;
   text-align: left;
   font-weight: 650;
   line-height: 1.2;
@@ -639,7 +1003,7 @@
   font-size: 0.82rem;
   font-weight: 450;
 }
-.ap-linha span:last-child {
+.ap-linha > span:last-child {
   font-weight: 450;
   white-space: nowrap;
 }
@@ -727,14 +1091,15 @@
     min-height: 430px;
   }
   .ap-vao {
-    --s0: 42cqh;
+    --s0: min(42cqh, 79cqh / var(--alto, 1.7));
     --cx: 48cqw;
     --chao0: 16.5cqh;
     --lado: clamp(210px, 22.5cqw, 400px);
   }
   .ap-fundo picture {
-    left: calc(var(--cx) - 3.2 * var(--s));
-    width: calc(6.4 * var(--s));
+    --sala: max(var(--s), 16.5cqw);
+    left: calc(var(--cx) - 3.2 * var(--sala));
+    width: calc(6.4 * var(--sala));
   }
   .ap-topo {
     padding: 0 clamp(16px, 2.2cqw, 44px);
@@ -743,8 +1108,38 @@
   .ap-ver,
   .ap .ap-volta,
   .ap-saltos,
-  .ap-barra {
+  .ap-barra,
+  .ap .ap-medir,
+  .ap-painel,
+  .ap-embaixo {
     display: none;
+  }
+  .ap-etiqueta .ap-medidas {
+    display: block;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #4d102426;
+  }
+  .ap-medidas h2 {
+    font-size: 1.1rem !important;
+  }
+  /* etiqueta estreita: a régua desce para uma linha só dela */
+  @media (max-width: 1250px) {
+    .ap-etiqueta .ap-regua {
+      grid-template-columns: 1fr 5.1rem;
+      height: auto;
+      gap: 0 10px;
+    }
+    .ap-etiqueta .ap-regua input[type="range"] {
+      grid-area: 2 / 1 / auto / -1;
+    }
+    .ap-m-cab {
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+    }
+    .ap .ap-m-cab button:disabled {
+      display: none;
+    }
   }
   .ap-marca {
     font-size: clamp(1.2rem, 3cqh, 1.9rem);
@@ -935,6 +1330,16 @@
   }
   .ap-etiqueta h2 {
     font-size: clamp(1.25rem, 1.9vw, 2rem);
+  }
+}
+/* o total e o pedido não somem quando a etiqueta rola */
+@media (min-width: 1251px) and (min-height: 640px), (min-width: 900px) and (min-height: 860px) {
+  .ap-conta {
+    position: sticky;
+    z-index: 1;
+    bottom: -10px;
+    padding-bottom: 6px;
+    background: var(--papel);
   }
 }
 @media (orientation: landscape) and (max-height: 500px) {
