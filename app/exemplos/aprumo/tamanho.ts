@@ -11,7 +11,7 @@ export type Parte = "busto" | "cintura" | "quadril";
 export type Medidas = { altura: number; peso: number } & Partial<Record<Parte, number>>;
 export type Estado = "apertado" | "justo" | "certo" | "folgado" | "largo";
 type Grade = { partes: Parte[]; tamanhos: Record<string, number[]> };
-type Ficha = { dora?: string; ravi?: string; manga?: "curta" | "longa"; corte?: "calça" | "bermuda" };
+type Ficha = { dora?: string; ravi?: string; manga?: "curta" | "longa"; corte?: "calça" | "bermuda"; perna?: "larga" };
 
 const fichaDe = (id: string) => (tabela.pecas as Record<string, Ficha>)[id];
 const gradeDe = (q: Pessoa, id: string): Grade | undefined => (tabela.grades as unknown as Record<string, Grade>)[fichaDe(id)?.[q] ?? ""];
@@ -102,6 +102,7 @@ export const moldeDe = (q: Pessoa, id: string): Molde | undefined => {
     perna: !!f.corte,
     chao: f.corte === "calça",
     cobre: f.corte === "bermuda",
+    larga: f.perna === "larga",
   };
 };
 

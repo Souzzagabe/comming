@@ -8,7 +8,7 @@ export type Corpo = { altura: number; peso: number; busto: number; cintura: numb
 /** Sobra (+) ou falta (−) de tecido em cada parte, em centímetros de contorno. `comprimento` é a barra. */
 export type Folga = { busto: number; cintura: number; quadril: number; comprimento: number };
 /** Como a peça se prende: de onde ela pende, onde termina, até que altura a manga vai, e se a barra precisa cobrir o short de baixo. */
-export type Molde = { alto: number; barra: number; manga: number; perna: boolean; chao: boolean; cobre: boolean; dentro?: boolean };
+export type Molde = { alto: number; barra: number; manga: number; perna: boolean; chao: boolean; cobre: boolean; larga?: boolean; dentro?: boolean };
 
 type Lei = readonly [c: number, peso: number, altura: number];
 /** medida = c · (peso / 70)^a · (altura / 170)^b. Origem de cada linha: pesquisa.md do projeto. */
@@ -226,7 +226,10 @@ export function dobrar(q: Quem, corpo: Corpo, abre = 0, peca?: { molde: Molde; f
           db += L * abaixo;
           de += L * abaixo;
         }
-      } else cola[i] = Math.min(0.92, -g / 9);
+      } else {
+        // calça de perna larga aperta em cima; na perna o corte continua largo
+        cola[i] = Math.min(0.92, -g / 9) * (m.larga ? 1 - 0.88 * macio(F.virilha - 50, F.virilha + 90, y) : 1);
+      }
     }
     if (m?.dentro) de = mistura(de, b + db + (e - b) * 0.5 - e, m.manga > F.umbigo ? 1 - macio(m.manga - 170, m.manga - 90, y) : 1);
     X.set([0, xi, xt, b, e], i * 5);
