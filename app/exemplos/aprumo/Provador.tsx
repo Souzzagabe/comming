@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { araraDe, corDe, itensDe, LOOKS, mini, nomeCheio, peca, reais, serve, total, type Look, type Pessoa } from "./dados";
+import { araraDe, corDe, itensDe, LOJA, LOOKS, mini, nomeCheio, peca, reais, serve, total, type Look, type Pessoa } from "./dados";
 import { caixaDe, foto, QUADRO, vaoDe } from "./fotos";
 import { guarda, useGuarda } from "./guarda";
 import type { Hora, Palco } from "./palco";
@@ -292,7 +292,7 @@ export default function Provador() {
     if (estado !== "pronto" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let quadro = 0;
     let vivo = true;
-    const id = "sobretudo";
+    const id = LOJA.demonstra;
     const mao = maozinha.current!;
     const parar = () => {
       vivo = false;

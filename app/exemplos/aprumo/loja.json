@@ -1,0 +1,156 @@
+{
+  "nome": "Aprumo",
+  "fotos": "/modelos/aprumo",
+  "inicial": "camiseta:listra jeans:media tenis:branco",
+  "demonstra": "sobretudo",
+  "pecas": [
+    {
+      "id": "camiseta",
+      "nome": "Camiseta",
+      "artigo": "a",
+      "lugar": "cima",
+      "preco": 89,
+      "texto": "Malha de algodão pesada, que não gruda no corpo.",
+      "cores": [
+        { "id": "cru", "nome": "crua", "hex": "#efe8d8" },
+        { "id": "listra", "nome": "listrada", "hex": "#f1ebdd", "tinta": "#24365c" },
+        { "id": "vinho", "nome": "vinho", "hex": "#6d1a2f" },
+        { "id": "preta", "nome": "preta", "hex": "#1f1e22" }
+      ]
+    },
+    {
+      "id": "camisa",
+      "nome": "Camisa",
+      "artigo": "a",
+      "lugar": "cima",
+      "preco": 179,
+      "texto": "Algodão leve, ombro caído e barra arredondada.",
+      "cores": [
+        { "id": "ceu", "nome": "azul-céu", "hex": "#a9c4dd" },
+        { "id": "branca", "nome": "branca", "hex": "#f5f3ee" },
+        { "id": "risca", "nome": "de risca", "hex": "#f3efe6", "tinta": "#8c2a35" }
+      ]
+    },
+    {
+      "id": "trico",
+      "nome": "Tricô",
+      "artigo": "o",
+      "lugar": "cima",
+      "preco": 219,
+      "texto": "Ponto grosso, gola alta dobrada e punho firme.",
+      "soDora": ["camiseta"],
+      "cores": [
+        { "id": "mostarda", "nome": "mostarda", "hex": "#cf962c" },
+        { "id": "gelo", "nome": "gelo", "hex": "#d9d6cc" },
+        { "id": "garrafa", "nome": "verde-garrafa", "hex": "#1f4a3d" }
+      ]
+    },
+    {
+      "id": "sobretudo",
+      "nome": "Sobretudo",
+      "artigo": "o",
+      "lugar": "casaco",
+      "preco": 549,
+      "texto": "Lã batida com lapela larga. Vai por cima de tudo.",
+      "cores": [
+        { "id": "camelo", "nome": "camelo", "hex": "#b98852" },
+        { "id": "vinho", "nome": "vinho", "hex": "#5b1527" },
+        { "id": "grafite", "nome": "grafite", "hex": "#3d4047" }
+      ]
+    },
+    {
+      "id": "jaqueta",
+      "nome": "Jaqueta jeans",
+      "artigo": "a",
+      "lugar": "casaco",
+      "preco": 299,
+      "texto": "Jeans firme, corte reto e botão de metal.",
+      "cores": [
+        { "id": "media", "nome": "azul médio", "hex": "#4f6f97" },
+        { "id": "clara", "nome": "azul claro", "hex": "#9db4cb" },
+        { "id": "preta", "nome": "preta", "hex": "#26262a" }
+      ]
+    },
+    {
+      "id": "jeans",
+      "nome": "Calça jeans",
+      "artigo": "a",
+      "lugar": "baixo",
+      "preco": 249,
+      "texto": "Corte reto, sem apertar, com costura aparente.",
+      "cores": [
+        { "id": "media", "nome": "azul médio", "hex": "#4b6a94" },
+        { "id": "escura", "nome": "azul-escuro", "hex": "#25324b" },
+        { "id": "crua", "nome": "crua", "hex": "#e4dcc8" }
+      ]
+    },
+    {
+      "id": "saia",
+      "nome": "Saia",
+      "artigo": "a",
+      "lugar": "baixo",
+      "preco": 189,
+      "texto": "Corte godê, com roda larga e cintura no lugar.",
+      "soDora": ["jeans"],
+      "cores": [
+        { "id": "flor", "nome": "florida", "hex": "#1e2b4a", "tinta": "#e3a13b" },
+        { "id": "tomate", "nome": "tomate", "hex": "#c03c22" },
+        { "id": "preta", "nome": "preta", "hex": "#212024" }
+      ]
+    },
+    {
+      "id": "bermuda",
+      "nome": "Bermuda",
+      "artigo": "a",
+      "lugar": "baixo",
+      "preco": 159,
+      "texto": "Sarja leve, na altura do joelho.",
+      "cores": [
+        { "id": "caqui", "nome": "caqui", "hex": "#b39c73" },
+        { "id": "marinho", "nome": "marinho", "hex": "#26304a" },
+        { "id": "xadrez", "nome": "xadrez", "hex": "#cbbf9f", "tinta": "#6d2a2f" }
+      ]
+    },
+    {
+      "id": "vestido",
+      "nome": "Vestido",
+      "artigo": "o",
+      "lugar": "inteiro",
+      "preco": 259,
+      "texto": "Uma peça só: entra no lugar da parte de cima e da de baixo.",
+      "soDora": ["camisa", "jeans"],
+      "cores": [
+        { "id": "flor", "nome": "florido", "hex": "#b7342a", "tinta": "#f3dcb8" },
+        { "id": "azul", "nome": "azul", "hex": "#2f4fa3" },
+        { "id": "poa", "nome": "de bolinha", "hex": "#232227", "tinta": "#f0e9da" }
+      ]
+    },
+    {
+      "id": "tenis",
+      "nome": "Tênis",
+      "artigo": "o",
+      "lugar": "pes",
+      "preco": 269,
+      "texto": "Couro liso e sola de borracha.",
+      "cores": [
+        { "id": "branco", "nome": "branco", "hex": "#f1efe9" },
+        { "id": "preto", "nome": "preto", "hex": "#232226" },
+        { "id": "vinho", "nome": "vinho", "hex": "#6a1a2d" }
+      ]
+    }
+  ],
+  "looks": [
+    { "nome": "Feira de sábado", "pecas": "jaqueta:clara camiseta:listra jeans:crua tenis:branco" },
+    { "nome": "Reunião sem gravata", "pecas": "sobretudo:vinho camisa:branca jeans:escura tenis:preto" },
+    { "nome": "Praia fora de época", "pecas": "vestido:flor tenis:branco" },
+    { "nome": "Garoa na segunda", "pecas": "sobretudo:camelo trico:gelo jeans:escura tenis:branco" },
+    { "nome": "Show de rua", "pecas": "jaqueta:preta camiseta:vinho jeans:crua tenis:preto" },
+    { "nome": "Café na calçada", "pecas": "jaqueta:media vestido:azul tenis:branco" },
+    { "nome": "Museu de tarde", "pecas": "camisa:risca saia:preta tenis:vinho" },
+    { "nome": "Churrasco do primo", "pecas": "camisa:ceu bermuda:caqui tenis:branco" },
+    { "nome": "Jantar demorado", "pecas": "sobretudo:grafite vestido:poa tenis:preto" },
+    { "nome": "Folga na serra", "pecas": "trico:mostarda jeans:media tenis:vinho" },
+    { "nome": "Sol das quatro", "pecas": "camiseta:cru bermuda:xadrez tenis:vinho" },
+    { "nome": "Cinema na quarta", "pecas": "sobretudo:grafite camiseta:preta jeans:media tenis:branco" }
+  ]
+}

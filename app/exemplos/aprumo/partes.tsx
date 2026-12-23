@@ -1,11 +1,11 @@
 import { WHATSAPP_GABRIEL } from "../../_modelo/contato";
-import { itensDe, nomeCheio, peca, reais, total, type Look } from "./dados";
+import { itensDe, LOJA, nomeCheio, peca, reais, total, type Look } from "./dados";
 
 /** Texto que sai pronto do provador. Vai para quem fez o site, porque a loja é fictícia. */
 export const mensagem = (look: Look) => {
   const itens = itensDe(look);
   const lista = itens.map((i) => `• ${nomeCheio(i)}, ${reais(peca(i.id).preco)}`).join("\n");
-  return `Oi! Montei este look no provador da Aprumo (site de exemplo):\n${lista}\nTotal de exemplo: ${reais(total(look))}\n\nQuero um site assim para a minha loja.`;
+  return `Oi! Montei este look no provador da ${LOJA.nome} (site de exemplo):\n${lista}\nTotal de exemplo: ${reais(total(look))}\n\nQuero um site assim para a minha loja.`;
 };
 export const waLook = (look: Look) => `https://wa.me/${WHATSAPP_GABRIEL}?text=${encodeURIComponent(mensagem(look))}`;
 

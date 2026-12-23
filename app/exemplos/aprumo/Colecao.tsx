@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { corDe, mini, peca, reais } from "./dados";
+import { corDe, mini, peca, PECAS, reais, type Lugar } from "./dados";
 import { guarda, useGuarda } from "./guarda";
 import { Cabide } from "./partes";
 
+const pende = (l: Lugar[]) => l.flatMap((x) => PECAS.filter((p) => p.lugar === x).map((p) => p.id));
 const TRILHOS = [
-  { nome: "Casacos e parte de cima", pecas: ["sobretudo", "jaqueta", "camisa", "trico", "camiseta"] },
-  { nome: "Vestido, parte de baixo e calçado", pecas: ["vestido", "jeans", "saia", "bermuda", "tenis"] },
-];
+  { nome: "Casacos e parte de cima", pecas: pende(["casaco", "cima"]) },
+  { nome: "Vestido, parte de baixo e calçado", pecas: pende(["inteiro", "baixo", "pes"]) },
+].filter((t) => t.pecas.length);
 
 /** A arara inteira: as peças balançam no cabide conforme a página ou a arara anda. */
 export default function Colecao() {
@@ -68,7 +69,7 @@ export default function Colecao() {
     <section ref={raiz} id="colecao" className="ap-colecao" aria-labelledby="ap-colecao-t">
       <div className="ap-cab">
         <h2 id="ap-colecao-t">Tudo o que está na arara</h2>
-        <p>Dez peças que combinam entre si. Troque a cor aqui mesmo e mande para o provador.</p>
+        <p>{PECAS.length} peças que combinam entre si. Troque a cor aqui mesmo e mande para o provador.</p>
       </div>
       {TRILHOS.map((t) => (
         <ul key={t.nome} className="ap-trilho" aria-label={t.nome} tabIndex={0}>
