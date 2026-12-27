@@ -107,6 +107,6 @@ Em sites de clientes reais, usar só fotos do próprio cliente ou fotos de banco
 
 `platinum/3d/` guarda os modelos 3D da seção "Em tempo real" (Sentra e Argo, CC BY 4.0, do Sketchfab) e as capas tiradas desses modelos. Créditos, mudanças e o ponto de atenção sobre a origem do Sentra estão em `public/modelos/platinum/3d/LICENCAS.md`.
 
-Os exemplos interativos (`viela`, `xodo`, `ticao` e `fresta`) são marcas fictícias com desenhos próprios, feitos em código (SVG, canvas e 3D). As imagens `capa.webp`, `vitrine.webp` e `xodo/lata.webp` são capturas dessas páginas. O Tição usa `premium-bar/grelha.webp` e `premium-bar/corte.webp`, já listadas acima; `ticao/grelha-cel.webp` é a mesma foto da grelha recortada para celular.
+Os exemplos interativos (`viela`, `xodo`, `ticao` e `fresta`) são marcas fictícias com desenhos próprios, feitos em código (SVG, canvas e 3D). As imagens `capa.webp`, `vitrine.webp` e `xodo/lata-2.webp` são capturas dessas páginas. O Tição usa `premium-bar/grelha.webp` e `premium-bar/corte.webp`, já listadas acima; `ticao/grelha-cel.webp` é a mesma foto da grelha recortada para celular.
 
 O `aprumo` também é marca fictícia. As duas pessoas não existem: as fotos da pessoa, das roupas e do provador foram geradas no computador com o modelo FLUX.2 klein 4B (Black Forest Labs, licença Apache 2.0, uso comercial livre) e recortadas em camadas para o exemplo (os arquivos `-solta` são a peça no ar, sem mãos, e `mini/ravi` é a arara com o corte dele). Nenhuma foto de pessoa real foi usada.

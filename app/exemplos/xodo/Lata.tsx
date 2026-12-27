@@ -78,7 +78,8 @@ export default function Lata() {
         palco = novo;
         palco?.ativo(visivel);
         posicionar();
-      } catch {
+      } catch (erro) {
+        if (process.env.NODE_ENV !== "production") console.error(erro);
         // Sem WebGL, a imagem da lata continua no lugar.
       }
     };
@@ -139,7 +140,7 @@ export default function Lata() {
 
         <div ref={caixa} className={`xd-3d ${pronto ? "xd-pronto" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/modelos/xodo/lata.webp" alt="Lata vermelha e amarela do refrigerante Xodó, sabor caju" width={560} height={1000} fetchPriority="high" />
+          <img src="/modelos/xodo/lata-2.webp" alt="Lata vermelha e amarela do refrigerante Xodó, sabor caju" width={560} height={1000} fetchPriority="high" />
         </div>
 
         <header className="xd-topo">
