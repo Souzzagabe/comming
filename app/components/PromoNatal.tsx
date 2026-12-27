@@ -27,6 +27,13 @@ export function PromoPrazo({ className = "" }: { className?: string }) {
   return <span className={className}>{texto}</span>;
 }
 
+/** O que garante o preço da promoção (decisão do Gabriel em 27/12/2026). Some depois do prazo. */
+export function PromoGarantia() {
+  const dias = useDiasRestantes();
+  if (dias !== null && dias <= 0) return null;
+  return <> O preço de Natal vale para quem pagar os primeiros 50% até {PROMO_NATAL.fimCurto}.</>;
+}
+
 /** Faixa de Natal que fica presa no topo junto com o menu. Some sozinha depois do prazo. */
 export function PromoFaixa({ href = "#precos" }: { href?: string }) {
   const dias = useDiasRestantes();

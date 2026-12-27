@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Gift, MessageCircle } from "lucide-react"
 import { EXEMPLOS, WHATSAPP_GABRIEL } from "../_modelo/exemplos";
 import { NOME_SEGMENTO } from "../_modelo/segmentos";
 import { PROMO_NATAL, type ChavePromo } from "../_modelo/promocao";
-import { PromoFaixa, PromoPrazo } from "../components/PromoNatal";
+import { PromoFaixa, PromoGarantia, PromoPrazo } from "../components/PromoNatal";
 import { INTERATIVOS } from "../_vitrine/exemplos";
 import { SITE_URL } from "../seo";
 
@@ -661,6 +661,7 @@ export default function SitesParaNegociosPage() {
           <p className="mt-6 text-sm text-[var(--color-muted)]">
             Domínio .com.br à parte: cerca de R$ 40 por ano, pago direto no Registro.br, no seu nome. Pagamento por
             Pix, 50% para começar e 50% na entrega.
+            <PromoGarantia />
           </p>
         </section>
 
@@ -736,8 +737,8 @@ export default function SitesParaNegociosPage() {
                 Quem faz o seu site: Gabriel de Souza
               </h2>
               <p className="mt-3 max-w-2xl">
-                Desenvolvedor full stack em Porto Alegre, Lead Full Stack na Rezervo e fundador da GSEC. Você fala
-                direto comigo, do primeiro contato até o site no ar.
+                Desenvolvedor full stack em Porto Alegre, Lead Full Stack na Rezervo e fundador da GSEC. Eu cuido
+                do seu site do começo ao fim.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
