@@ -1,13 +1,12 @@
 import {
   BufferGeometry,
-  CanvasTexture,
   DirectionalLight,
   Mesh,
-  MeshBasicMaterial,
   type MeshStandardMaterial,
   PlaneGeometry,
   Quaternion,
   Scene,
+  ShadowMaterial,
   type Texture,
   Vector3,
 } from "three";
@@ -16,7 +15,9 @@ import { lapidar, malha, OURO, sorteio } from "./geometria";
 /** Peças comuns às três cenas de pedra (topo, "GS." e Serviços). Unidade de medida: 1 = 1 px. */
 export type Oficina = {
   mat: MeshStandardMaterial;
-  sombra: MeshBasicMaterial;
+  sombra: ShadowMaterial;
+  /** celular: mapa de sombra menor */
+  leve: boolean;
   plano: PlaneGeometry;
   lasca: BufferGeometry;
   /** devolve o controle ao navegador entre as peças pesadas */
@@ -45,33 +46,42 @@ export const macio = (a: number, b: number, x: number) => {
   return f * f * (3 - 2 * f);
 };
 
-export function montarOficina(mat: MeshStandardMaterial, pausa: () => Promise<void>): Oficina {
-  const c = document.createElement("canvas");
-  c.width = c.height = 64;
-  const g = c.getContext("2d")!;
-  const d = g.createRadialGradient(32, 32, 2, 32, 32, 32);
-  d.addColorStop(0, "rgba(40,24,0,.62)");
-  d.addColorStop(0.45, "rgba(40,24,0,.3)");
-  d.addColorStop(1, "rgba(40,24,0,0)");
-  g.fillStyle = d;
-  g.fillRect(0, 0, 64, 64);
-  const mapa = new CanvasTexture(c);
+export function montarOficina(mat: MeshStandardMaterial, pausa: () => Promise<void>, leve: boolean): Oficina {
   return {
     mat,
-    sombra: new MeshBasicMaterial({ map: mapa, transparent: true, depthWrite: false, toneMapped: false }),
+    sombra: new ShadowMaterial({ color: "#2b1700", opacity: 0.38 }),
+    leve,
     plano: new PlaneGeometry(1, 1),
     lasca: malha(lapidar(77, [1, 0.7, 0.4], 9), OURO, OURO, 0.12, 2).g,
     pausa,
   };
 }
 
-export function novaCena(ambiente: Texture) {
+/** direção do sol antes de seguir o mouse */
+const SOL = new Vector3(-0.55, 0.85, 1);
+const LONGE = 3000;
+export function novaCena(ambiente: Texture, leve: boolean) {
   const raiz = new Scene();
   raiz.environment = ambiente;
-  const luz = new DirectionalLight("#fff3d0", 1.6);
-  luz.position.set(-0.5, 0.8, 1);
+  const luz = new DirectionalLight("#fff3d0", 2.4);
+  luz.castShadow = true;
+  luz.shadow.mapSize.setScalar(leve ? 1536 : 2048);
+  luz.shadow.radius = leve ? 2 : 3;
+  luz.shadow.normalBias = 3;
+  luz.shadow.bias = -0.0003;
+  apontar(luz, SOL);
   raiz.add(luz);
   return { raiz, luz };
+}
+export function apontar(luz: DirectionalLight, para: Vector3) {
+  luz.position.copy(para).setLength(LONGE);
+}
+/** o mapa de sombra cobre a área visível, com folga para o que voa */
+export function enquadrarSombra(luz: DirectionalLight, w: number, h: number) {
+  const x = w / 2 + 120;
+  const y = h / 2 + 120;
+  Object.assign(luz.shadow.camera, { left: -x, right: x, top: y, bottom: -y, near: 200, far: LONGE * 2 });
+  luz.shadow.camera.updateProjectionMatrix();
 }
 
 const DUR_VOO = 0.62;
@@ -119,6 +129,7 @@ export class Lascas {
   constructor(raiz: Scene, of: Oficina, quantas: number) {
     for (let i = 0; i < quantas; i++) {
       const m = new Mesh(of.lasca, of.mat);
+      m.castShadow = true;
       m.visible = false;
       raiz.add(m);
       this.itens.push({ m, v: new Vector3(), g: new Vector3(), vida: 0, e: 1 });

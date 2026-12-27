@@ -2,9 +2,9 @@
  * Palco das pedras 3D da home: um único canvas que muda de lugar (topo, "GS." em Sobre e
  * Serviços), porque só uma dessas áreas domina a tela por vez. Carregado sob demanda por PedrasBoot.
  */
-import { Mesh, NeutralToneMapping, type Object3D, PerspectiveCamera, SRGBColorSpace, WebGLRenderer } from "three";
+import { Mesh, NeutralToneMapping, type Object3D, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
 import { estudio, materialPedra } from "./material";
-import { type Cena, limitar, montarOficina, type Ponteiro } from "./cena";
+import { apontar, type Cena, limitar, montarOficina, type Ponteiro } from "./cena";
 import { type Area, type Casa, criarSoltas, type Soltas } from "./soltas";
 import { criarLetras } from "./letras";
 
@@ -44,8 +44,8 @@ const SERVICOS_LARGO: Casa[] = [
   { x: 0.86, y: 0.06, d: 74, forma: GEMA, ouro: true, giro: [0.3, -0.4, 0.2] },
 ];
 const SERVICOS_ESTREITO: Casa[] = [
-  { x: 0.88, y: 0.022, d: 74, forma: GEMA, giro: [0.4, 0.6, 0.2] },
-  { x: 0.66, y: 0.012, d: 44, forma: GEMA, ouro: true, giro: [0.3, -0.4, 0.2] },
+  { x: 0.9, y: 0.014, d: 70, forma: GEMA, giro: [0.4, 0.6, 0.2] },
+  { x: 0.68, y: 0.008, d: 40, forma: GEMA, ouro: true, giro: [0.3, -0.4, 0.2] },
   { x: 0.1, y: 0.972, d: 66, forma: BLOCO, giro: [0.5, 0.2, -0.3] },
   { x: 0.9, y: 0.965, d: 56, forma: BLOCO, ouro: true, giro: [0.2, 0.3, 0.6] },
 ];
@@ -79,6 +79,9 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
   render.toneMapping = NeutralToneMapping;
   render.outputColorSpace = SRGBColorSpace;
   render.setClearColor(0, 0);
+  render.shadowMap.enabled = true;
+  render.shadowMap.type = PCFShadowMap;
+  render.shadowMap.autoUpdate = !leve;
   const camera = new PerspectiveCamera(FOV, 1, 10, 9000);
   await pausa();
 
@@ -88,7 +91,7 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
   const escuro = estudio(render, false, lado);
   await pausa();
   const mat = materialPedra();
-  const of = montarOficina(mat, pausa);
+  const of = montarOficina(mat, pausa, leve);
 
   /* ─── Topo ─── */
   const largo = window.matchMedia("(min-width: 960px)");
@@ -235,6 +238,9 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
 
   /* ─── Quadro a quadro (só com uma área visível e a aba aberta) ─── */
   const visiveis = new Set<Element>();
+  const sol = new Vector3(-0.55, 0.85, 1);
+  let giroLuz = 0;
+  let sombraVez = false;
   let quadro = 0;
   let antes = 0;
   let tempo = 0;
@@ -261,6 +267,8 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
   };
   const lerRolagem = (delta: number) => {
     const r = atual.host.getBoundingClientRect();
+    // o estúdio gira com a rolagem; o "GS." fica de frente para a luz quando está inteiro na tela
+    giroLuz = atual.tipo === "letras" ? (innerHeight - r.bottom) * 0.0007 : -r.top * 0.0009;
     if (atual.tipo === "topo") atual.cena.rolagem(delta, limitar(window.scrollY / Math.max(1, H), 0, 1));
     else if (atual.tipo === "letras") atual.cena.rolagem(delta, limitar((innerHeight * 0.86 - (r.top + H * 0.35)) / (innerHeight * 0.42), 0, 1));
     else atual.cena.rolagem(delta, 0);
@@ -300,12 +308,15 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
     const { luz, raiz } = atual.cena;
     const f = 1 - Math.exp(-dt * 5);
     // as luzes do estúdio seguem o mouse: o brilho corre pelas facetas
-    luz.position.x += (mx * 2.4 - 0.4 - luz.position.x) * f;
-    luz.position.y += (0.75 - my * 1.8 - luz.position.y) * f;
+    sol.x += (mx * 1.5 - 0.55 - sol.x) * f;
+    sol.y += (0.85 - my * 0.9 - sol.y) * f;
+    apontar(luz, sol);
     const amb = raiz.environmentRotation;
-    amb.y += (mx * 1.1 + y * 0.0009 - amb.y) * f;
+    amb.y += (mx * 1.1 + giroLuz - amb.y) * f;
     amb.x += (my * 0.5 - amb.x) * f;
     atual.cena.passo(dt, tempo, mouse);
+    // celular: a sombra se refaz quadro sim, quadro não
+    if (leve) render.shadowMap.needsUpdate = (sombraVez = !sombraVez) || !luz.shadow.map;
     render.render(raiz, camera);
   };
   const conferir = () => {
@@ -355,13 +366,13 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
     document.removeEventListener("visibilitychange", conferir);
     tela.removeEventListener("webglcontextlost", perdeu);
     soltar.forEach((f) => f());
+    alvos.forEach((a) => a.cena.luz.dispose());
     alvos.forEach((a) =>
       a.cena.raiz.traverse((o) => {
         const g = (o as { geometry?: { dispose(): void } }).geometry;
         g?.dispose();
       }),
     );
-    of.sombra.map?.dispose();
     of.sombra.dispose();
     mat.dispose();
     claro.dispose();
@@ -390,6 +401,7 @@ export async function criarPalco({ leve, vivo, aoPronto, aoPerder }: Opcoes): Pr
       });
       lote.forEach((o) => (o.frustumCulled = false));
       render.setViewport(0, 0, 1, 1);
+      render.shadowMap.needsUpdate = true;
       render.render(cena.raiz, camera);
       render.setViewport(0, 0, W, H);
       lote.forEach((o) => (o.frustumCulled = true));

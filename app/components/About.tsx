@@ -223,7 +223,7 @@ export default function About() {
             </div>
             <Image
               className="letras-foto"
-              src="/pedras/gs.webp"
+              src="/pedras/gs-2.webp"
               alt=""
               width={1080}
               height={616}

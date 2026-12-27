@@ -1,7 +1,7 @@
 /** "GS." em pedaços de ouro: caem, se encaixam conforme a rolagem, giram com o arraste e explodem ao toque. */
 import { type DirectionalLight, Group, Mesh, Quaternion, type Scene, type Texture, Vector3 } from "three";
 import { cortar, lapidar, malha, OURO, type P, PRETO, prisma, type Solido, sorteio } from "./geometria";
-import { Caco, type Cena, doGiro, FIM_VOO, Lascas, limitar, macio, novaCena, type Oficina, type Ponteiro } from "./cena";
+import { Caco, type Cena, doGiro, enquadrarSombra, FIM_VOO, Lascas, limitar, macio, novaCena, type Oficina, type Ponteiro } from "./cena";
 
 const G: [number, number][] = [[0.62, 0.4], [0.28, 0.77], [-0.28, 0.77], [-0.62, 0.4], [-0.62, -0.4], [-0.28, -0.77], [0.28, -0.77], [0.62, -0.42], [0.62, -0.02], [0.1, -0.02]];
 const S: [number, number][] = [[0.58, 0.46], [0.28, 0.77], [-0.26, 0.77], [-0.58, 0.5], [-0.58, 0.27], [-0.26, 0], [0.28, 0], [0.58, -0.27], [0.58, -0.5], [0.26, -0.77], [-0.28, -0.77], [-0.58, -0.46]];
@@ -92,7 +92,7 @@ const DR = new Quaternion();
 const TMP = new Vector3();
 
 export async function criarLetras(of: Oficina, ambiente: Texture, livre: () => number): Promise<Cena> {
-  const { raiz, luz } = novaCena(ambiente);
+  const { raiz, luz } = novaCena(ambiente, of.leve);
   const r = sorteio(20);
   const solidos: [Solido, boolean][] = [];
   traco(G, -0.96, r).forEach((s) => solidos.push([s, true]));
@@ -107,7 +107,18 @@ export async function criarLetras(of: Oficina, ambiente: Texture, livre: () => n
   let i = 0;
   for (const [s, ouro] of solidos) {
     const m = malha(s, OURO, PRETO, 0.022, 3);
+    // cada barra assentada com um tiquinho de inclinação: as faces não acendem todas juntas
+    const nor = m.g.attributes.normal;
+    const [ix, iy] = [(r() - 0.5) * 0.2, (r() - 0.5) * 0.2];
+    for (let k = 0; k < nor.count; k++) {
+      TMP.fromBufferAttribute(nor, k);
+      TMP.x += ix;
+      TMP.y += iy;
+      TMP.normalize();
+      nor.setXYZ(k, TMP.x, TMP.y, TMP.z);
+    }
     const peca = new Mesh(m.g, of.mat);
+    peca.castShadow = peca.receiveShadow = true;
     grupo.add(peca);
     const c = new Caco(peca, new Vector3(...m.centro)) as Peca;
     c.de = new Vector3((r() - 0.5) * 1.6, 3.2 + r() * 1.6, (r() - 0.5) * 2);
@@ -147,6 +158,7 @@ class Letras implements Cena {
   medir(w: number, h: number) {
     this.W = w;
     this.H = h;
+    enquadrarSombra(this.luz, w, h);
     // a palavra mora no espaço livre abaixo dos parágrafos
     const vao = this.livre();
     this.s = Math.min((w * 0.88) / LARGURA, vao * 0.39, 190);

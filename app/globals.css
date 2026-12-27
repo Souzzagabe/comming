@@ -669,7 +669,7 @@ button:not(:disabled),
   width: calc(1.4 * var(--u));
   height: calc(1.4 * var(--u));
   translate: -50% -50%;
-  background: url("/pedras/topo-largo.webp") center / 100% 100% no-repeat;
+  background: url("/pedras/topo-largo-2.webp") center / 100% 100% no-repeat;
   transition: opacity 350ms ease 120ms;
 }
 
@@ -725,7 +725,7 @@ button:not(:disabled),
 
 @media (max-width: 959px) {
   .hero-pedras-foto {
-    background-image: url("/pedras/topo-estreito.webp");
+    background-image: url("/pedras/topo-estreito-2.webp");
   }
 }
 

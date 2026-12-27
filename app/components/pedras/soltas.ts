@@ -4,7 +4,7 @@
  */
 import { Euler, type DirectionalLight, Mesh, Quaternion, type Scene, type Texture, Vector3 } from "three";
 import { type Cor, lapidar, malha, OURO, OURO_FUNDO, partir, type P, PRETO, sorteio } from "./geometria";
-import { Caco, type Cena, doGiro, FIM_VOO, Lascas, limitar, macio, novaCena, type Oficina, type Ponteiro } from "./cena";
+import { Caco, type Cena, doGiro, enquadrarSombra, FIM_VOO, Lascas, limitar, macio, novaCena, type Oficina, type Ponteiro } from "./cena";
 
 /** x, y e d (diâmetro) na medida que `lugar` devolver; giro em radianos. */
 export type Casa = { x: number; y: number; d: number; forma: P; ouro?: boolean; giro: P; z?: number };
@@ -23,7 +23,6 @@ class Pedra {
   solta = false;
   constructor(
     public corpo: Mesh,
-    public sombra: Mesh,
     public cacos: Caco[],
     public sorte: number,
     public ouro: boolean,
@@ -42,7 +41,7 @@ export async function criarSoltas(
   casas: () => Casa[],
   area: (w: number, h: number) => Area,
 ): Promise<Cena> {
-  const { raiz, luz } = novaCena(ambiente);
+  const { raiz, luz } = novaCena(ambiente, of.leve);
   const pedras: Pedra[] = [];
   const r = sorteio(semente);
   const modelo = casas();
@@ -53,23 +52,28 @@ export async function criarSoltas(
     const solido = lapidar(semente * 31 + i * 7, c.forma, c.d > 90 || (c.d < 1 && c.d > 0.15) ? 28 : 18);
     const inteira = malha(solido, fora, dentro, 0.06, i);
     const corpo = new Mesh(inteira.g, of.mat);
+    corpo.castShadow = true;
     const cacos = partir(solido, 8, semente + i, c.forma).map((s) => {
       const m = malha(s, fora, dentro, 0.035, i);
       const peca = new Mesh(m.g, of.mat);
+      peca.castShadow = true;
       peca.visible = false;
       raiz.add(peca);
       return new Caco(peca, new Vector3(...m.centro).sub(new Vector3(...inteira.centro)));
     });
-    const sombra = new Mesh(of.plano, of.sombra);
-    sombra.renderOrder = -1;
-    raiz.add(sombra, corpo);
-    const pedra = new Pedra(corpo, sombra, cacos, r(), !!c.ouro);
+    raiz.add(corpo);
+    const pedra = new Pedra(corpo, cacos, r(), !!c.ouro);
     pedra.q.setFromEuler(new Euler(...c.giro));
     pedras.push(pedra);
     await of.pausa();
   }
+  // a "parede" amarela atrás das pedras: só recebe a sombra, a cor é a da página
+  const parede = new Mesh(of.plano, of.sombra);
+  parede.receiveShadow = true;
+  parede.renderOrder = -1;
+  raiz.add(parede);
   const lascas = new Lascas(raiz, of, 18);
-  return new Soltas(raiz, luz, pedras, lascas, casas, area, r);
+  return new Soltas(raiz, luz, parede, pedras, lascas, casas, area, r);
 }
 
 class Soltas implements Cena {
@@ -84,6 +88,7 @@ class Soltas implements Cena {
   constructor(
     public raiz: Scene,
     public luz: DirectionalLight,
+    private parede: Mesh,
     private pedras: Pedra[],
     private lascas: Lascas,
     private casas: () => Casa[],
@@ -109,6 +114,9 @@ class Soltas implements Cena {
       if (!this.pronta) p.p.copy(p.casa);
     });
     this.pronta = true;
+    enquadrarSombra(this.luz, w, h);
+    this.parede.position.z = -1.08 * Math.max(...this.pedras.map((p) => p.r));
+    this.parede.scale.set(w * 1.5, h * 1.5, 1);
   }
 
   private achar(x: number, y: number, folga: number) {
@@ -319,7 +327,6 @@ class Soltas implements Cena {
   private pintar(p: Pedra, dt: number) {
     p.pulso = Math.max(0, p.pulso - dt * 2.4);
     const e = p.r * (1 + Math.sin(p.pulso * 9) * p.pulso * 0.09);
-    let resto = 1;
     if (p.quebra >= 0) {
       p.quebra += dt;
       for (const c of p.cacos) {
@@ -327,7 +334,6 @@ class Soltas implements Cena {
         c.peca.position.copy(c.casa).multiplyScalar(e).applyQuaternion(p.q).add(p.p).addScaledVector(c.off, k);
         c.peca.quaternion.copy(p.q).premultiply(doGiro(DQ, c.giro, k));
         c.peca.scale.setScalar(e);
-        resto = 1 - k;
       }
       if (p.quebra >= FIM_VOO) {
         p.quebra = -1;
@@ -341,10 +347,6 @@ class Soltas implements Cena {
     p.corpo.position.copy(p.p);
     p.corpo.quaternion.copy(p.q);
     p.corpo.scale.setScalar(e);
-    // sombra na "parede" amarela: dá a distância entre a pedra e o fundo
-    const s = e * 2.5 * (0.3 + 0.7 * resto);
-    p.sombra.position.set(p.p.x + p.r * 0.28, p.p.y - p.r * 0.62, p.p.z - p.r * 0.35);
-    p.sombra.scale.set(s, s * 0.86, 1);
   }
 }
 export type { Soltas };
