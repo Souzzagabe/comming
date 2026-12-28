@@ -1,0 +1,92 @@
+{
+ "escala": [
+  0.8779,
+  1.3466,
+  0.7834
+ ],
+ "atlas": [
+  {
+   "nome": "luz-arq",
+   "meshes": [
+    "piso",
+    "marmore",
+    "grafite_lado",
+    "grafite_fundo",
+    "viga",
+    "tijolo",
+    "grama",
+    "teto",
+    "grama_tufos"
+   ]
+  },
+  {
+   "nome": "luz-moveis",
+   "meshes": [
+    "itens",
+    "plastico",
+    "cadeira_frente_plastico",
+    "cadeira_frente_cromado",
+    "cadeira_frente_couro",
+    "cadeira_frente_pinho",
+    "cadeira_frente_couro_liso",
+    "cadeira_frente_itens",
+    "cadeira_frente_viga",
+    "cromado",
+    "couro",
+    "pinho",
+    "couro_liso",
+    "viga_moveis",
+    "espelho",
+    "latao",
+    "tela",
+    "pano",
+    "madeira_escura",
+    "geladeira"
+   ]
+  }
+ ],
+ "texturas": {
+  "piso": [
+   2.4,
+   2.4
+  ],
+  "tijolo": [
+   2.987,
+   2.88
+  ],
+  "marmore": [
+   7.3,
+   3.65
+  ],
+  "teto": [
+   2,
+   2
+  ],
+  "pinho": [
+   1,
+   1
+  ],
+  "couro": [
+   0.35,
+   0.35
+  ],
+  "grama": [
+   0.6,
+   0.6
+  ],
+  "madeira_escura": [
+   0.8,
+   0.8
+  ]
+ },
+ "grafite": {
+  "grafite_fundo": [
+   4.65,
+   2.85
+  ],
+  "grafite_lado": [
+   4.45,
+   2.85
+  ]
+ }
+}
