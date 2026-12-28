@@ -3,7 +3,7 @@ import Aberto, { Semana } from "./Aberto";
 import Agenda from "./Agenda";
 import Barra from "./Barra";
 import { linkWhats, reais } from "./conta";
-import { AVALIACOES, CASA, CORTES, EQUIPE, LINKS, PLANOS } from "./dados";
+import { AVALIACOES, CASA, CORTES, EQUIPE, FOTO_AVALIACOES, LINKS, PLANOS } from "./dados";
 import { numeros, texto, titulo } from "./fontes";
 import Foto from "./Foto";
 import Ganchos from "./Ganchos";
@@ -289,7 +289,7 @@ export default function SiteMazoni() {
               <NovaAba />
             </a>
           </div>
-          <Foto nome="leo-rindo" className="mz-avaliacoes__foto" />
+          <Foto nome={FOTO_AVALIACOES} className="mz-avaliacoes__foto" />
           <ul className="mz-frases">
             {AVALIACOES.map((a) => (
               <li key={a.nome} className={a.frase.length < 14 ? "is-grande" : undefined} data-ver="">

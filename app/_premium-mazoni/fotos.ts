@@ -132,14 +132,6 @@ export const FOTOS: Record<string, Foto> = {
     alt: 'Léo sentado no sofá preto de capitonê, de uniforme, olhando o celular',
     foco: '50% 30%',
   },
-  'leo-navalha': {
-    src: '/modelos/mazoni/fotos/leo-navalha.webp',
-    srcM: '/modelos/mazoni/fotos/leo-navalha-m.webp',
-    w: 1080,
-    h: 1350,
-    alt: 'Léo fazendo o contorno da barba de um cliente com a navalha',
-    foco: '55% 45%',
-  },
   'maquina': {
     src: '/modelos/mazoni/fotos/maquina.webp',
     srcM: '/modelos/mazoni/fotos/maquina-m.webp',

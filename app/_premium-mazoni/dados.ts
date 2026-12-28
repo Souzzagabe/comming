@@ -3,7 +3,7 @@
  * Nada aqui é estimado. Preço, tempo e nota vêm da agenda online; planos, da arte do Instagram.
  */
 
-/** Único lugar do número de WhatsApp. É o do Linktree; a placa mostra outro final, confirmar com o dono. */
+/** Único lugar do número de WhatsApp: trocar aqui troca no site todo. É o do Linktree; a placa e a agenda online mostram o final 7727, e o dono ainda não disse qual vale. */
 export const WHATSAPP = "5551993104246";
 
 const FRESHA_CASA = "studio-mazoni-barber-rio-grande-do-sul-rua-abelardo-marques-180-g3c14hxb";
@@ -97,7 +97,7 @@ export interface Plano {
   conta: string;
 }
 
-/** Arte do Instagram deles. Valem segunda, terça e quarta. Confirmar com o dono se continuam. */
+/** Arte do Instagram deles. Valem segunda, terça e quarta. Confirmado com o dono em 28/12/2026. */
 export const PLANOS: readonly Plano[] = [
   { id: "corte", nome: "Corte", inclui: "4 cortes no mês", preco: 120, avulso: 160, conta: "Quatro cortes degradê avulsos dão R$ 160." },
   { id: "barba", nome: "Barba", inclui: "4 barbas no mês", preco: 85, avulso: 100, conta: "Quatro barbas avulsas dão R$ 100." },
@@ -166,7 +166,8 @@ export interface CorteFoto {
   zoom?: number;
 }
 
-/** Na ordem da grade: a primeira é a principal, a segunda e a terceira são as pequenas (ficam as fotos de menos definição) e a última é deitada. */
+/** Na ordem da grade: a primeira é a principal, a segunda e a terceira são as pequenas (ficam as fotos de menos definição) e a última é deitada.
+ * Mostram rosto de cliente: corte-6, corte-1 e corte-3 (e a FOTO_AVALIACOES). Para trocar, basta pôr aqui outro nome de fotos.ts. */
 export const CORTES: readonly CorteFoto[] = [
   { foto: "corte-6", nome: "Texturizado com barba cheia", quero: ["degrade", "barba"] },
   { foto: "corte-8", nome: "Risca e degradê", quero: ["degrade"] },
@@ -177,3 +178,6 @@ export const CORTES: readonly CorteFoto[] = [
   { foto: "corte-4", nome: "Cacheado com degradê baixo", quero: ["degrade"], foco: "50% 14%" },
   { foto: "corte-7", nome: "Penteado para trás", quero: ["degrade"], foco: "50% 73%" },
 ];
+
+/** Foto ao lado das avaliações. Mostra rosto de cliente; sem cliente há leo-balcao e leo-sofa. */
+export const FOTO_AVALIACOES = "leo-rindo";
