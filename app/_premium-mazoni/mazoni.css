@@ -540,6 +540,8 @@ html[data-mz="pronto"] .mz-poster {
 /* quem chega correndo vê a foto da máquina até a peça ficar pronta, nunca a cena anterior */
 .mz-cena--maquina .mz-poster {
   background: #0a0a0b;
+  /* troca seca: no esmaecer apareciam duas máquinas, a da foto e a viva */
+  transition: none;
 }
 html[data-mz="pronto"]:not([data-mz-corte]) .mz-cena--maquina .mz-poster {
   opacity: 1;
@@ -1740,13 +1742,17 @@ html[data-mz="pronto"] .mz-z__fecho {
 /* no computador os dois são mais compridos, e cada um para numa altura: a escada sobe no sentido do tubo */
 @media (min-width: 901px) {
   .mz-barbeiro:not(.mz-barbeiro--leo) .mz-retrato {
-    aspect-ratio: 11 / 16;
+    aspect-ratio: 3 / 4;
   }
   .mz-barbeiro--leo {
     margin-bottom: 3.5vw;
   }
+  /* o rosto e o nome do Léo cabem juntos na tela */
+  .mz-barbeiro--leo .mz-retrato {
+    max-height: 86svh;
+  }
   .mz-barbeiro--deryck {
-    margin-bottom: 8vw;
+    margin-bottom: 5.5vw;
   }
 }
 .mz-barbeiro__pe {
